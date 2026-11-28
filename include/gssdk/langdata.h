@@ -241,7 +241,7 @@ struct _LANGUAGE {
     /* Returns the null pointer for the optional pronunciation-offset table. */
     u32 *(*exevGetpBeginOfPronunciations)(void *pExevCtx);
     /* Locates the first entry in the extra-event lexicon. */
-    u16 *(*exevGetpBeginOfItems)(struct _EXTRAEVENTCTXINFO *pExevCtx);
+    u16 *(*exevGetpBeginOfItems)(void *pExevCtx);
 };
 
 /* Installs the language accessors in the supplied record. */

@@ -77,7 +77,6 @@ typedef struct {
     f32 time;
     f32 damping;
     f32 preDelay;
-    f32 crosstalk;
 } MSM_AUXPARAM_REVERBSTD;
 
 typedef struct {

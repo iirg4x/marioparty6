@@ -567,7 +567,7 @@ unsigned char cbIsoWordRecognised(
     int NBest = CParam2;
     unsigned int BeginTimeOffset = *pEngine->pBeginTime;
     struct _DYNPROG_RESULT *pRecogResult = (struct _DYNPROG_RESULT *)CParam1;
-    struct _WORDRESULT *pResult = (struct _WORDRESULT *)pRecogResult->pResult;
+    long *pResult = (long *)pRecogResult->pResult;
     struct _CASRRESULT *pCasrResult;
     unsigned long GarbScore;
     unsigned long BeginTime;
@@ -588,9 +588,9 @@ unsigned char cbIsoWordRecognised(
     GarbScore = pRecogResult->pSentenceGarbage[EndTime - BeginTime];
     i = 0;
     while (i < NBest) {
-        long WordID = pResult->WordID;
-        long Score = pResult->Score;
-        pResult++;
+        long WordID = pResult[0];
+        long Score = pResult[1];
+        pResult += 2;
         pCasrResult->pSentences[i].iConf = CalcSentenceConfidence(
             EndTime - BeginTime, Score - pEngine->WordPenalty, GarbScore);
         pCasrResult->pSentences[i].lScore = Score;
@@ -654,8 +654,9 @@ unsigned char cbIsoWordRecognised(
         unsigned long BestNormalScore;
 
         ExtraEventScore = BestNormalScore = 0xFFFFFFFFU;
-        if (pRecogResult->pResult != 0) {
-            BestNormalScore = ((struct _WORDRESULT *)pRecogResult->pResult)->Score;
+        pResult = (long *)pRecogResult->pResult;
+        if (pResult != 0) {
+            BestNormalScore = pResult[1];
         }
         if (_tosControl(&pEngine->Object, 0x63,
                 (u32)&ExtraEventScore, 0) != 0) {

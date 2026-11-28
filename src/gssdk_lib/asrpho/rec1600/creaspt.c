@@ -61,12 +61,12 @@ u8 GetSecondPassInfo(struct _ENGINE *pEngine, struct _ASRSPI_CONTEXT *pCtx,
 }
 
 /* Packs joining translations and appends the two halves of the second-pass word ID. */
-static void putTransWordInDict(u32 **ppBeginOfPron, u32 *pDictIndex, u16 **ppState,
+static void putTransWordInDict(u32 **ppBeginOfPron, u32 *pDictIndex, struct _DICTSTATE **ppState,
                                u32 WordID, u16 *pIndex, u16 *pIndexEnd, u16 *pTransWordLex)
 {
     u16 wordIndexLow = WordID;
     u32 *pBeginOfPron = *ppBeginOfPron;
-    u16 *pState = *ppState;
+    struct _DICTSTATE *pState = *ppState;
     u16 *indexCursor = pIndex;
     u16 *pPhen = pTransWordLex + *indexCursor;
     u16 *pPhenEnd;
@@ -77,11 +77,11 @@ static void putTransWordInDict(u32 **ppBeginOfPron, u32 *pDictIndex, u16 **ppSta
         pPhenEnd = pTransWordLex + *++indexCursor;
         *pDictIndex += pPhenEnd - pPhen + 2;
         while (pPhen < pPhenEnd - 1) {
-            *pState++ = (*pPhen++ * 4) | 2;
+            (pState++)->StateIndex = (*pPhen++ * 4) | 2;
         }
-        pState[0] = (*pPhen++ * 4) | 1;
-        pState[1] = wordIndexLow;
-        pState[2] = WordID;
+        pState[0].StateIndex = (*pPhen++ * 4) | 1;
+        pState[1].StateIndex = wordIndexLow;
+        pState[2].StateIndex = WordID;
         pState += 3;
     }
 
@@ -93,18 +93,19 @@ static void putTransWordInDict(u32 **ppBeginOfPron, u32 *pDictIndex, u16 **ppSta
  * units, skipping the first and last units when there are more than two. Sets bit 0 on the
  * final token and appends the low and high 16-bit halves of its second-pass word index. */
 static void putWordInDict(struct _ENGINE *pEngine, struct _ASRSPI_CONTEXT *pCtx,
-                          unsigned int PronID, u32 *pDictIndex, u16 **ppState, u32 WordID)
+                         unsigned int PronID, u32 *pDictIndex,
+                         struct _DICTSTATE **ppState, u32 WordID)
 {
     const u32 *pSpeechUnitLex = pEngine->pLang->langGetpSpeechUnit(pEngine->pLang);
-    u16 *dictionary = pCtx->contextGetpLex(pCtx);
-    u32 *wordOffsets = pCtx->contextGetpBeginOfWords(pCtx);
+    const u16 *const dictionary = pCtx->contextGetpLex(pCtx);
+    const u32 *const wordOffsets = pCtx->contextGetpBeginOfWords(pCtx);
     u32 offsetBase = *wordOffsets;
-    u32 *pronunciationOffsets = wordOffsets + offsetBase;
-    u16 *pronunciation = dictionary + pronunciationOffsets[PronID];
-    unsigned int wordType = *pronunciation++;
-    u16 *end = dictionary + pronunciationOffsets[PronID + 1];
-    unsigned int length = end - pronunciation;
-    u16 *output = *ppState;
+    const u32 *pronunciationOffsets = wordOffsets + offsetBase;
+    const u16 *pronunciation = dictionary + pronunciationOffsets[PronID];
+    u32 wordType = *pronunciation++;
+    const u16 *end = dictionary + pronunciationOffsets[PronID + 1];
+    u32 length = end - pronunciation;
+    struct _DICTSTATE *pState = *ppState;
     u32 tokensWritten = 0;
 
     if (wordType == 1) {
@@ -115,28 +116,28 @@ static void putWordInDict(struct _ENGINE *pEngine, struct _ASRSPI_CONTEXT *pCtx,
         }
         while (pronunciation <= end) {
             const u32 *bounds = pSpeechUnitLex + *pronunciation;
-            u32 tokenCount = bounds[1] - bounds[0] - 2;
-            u32 tokenIndex = 0;
-            const u16 *pPhenoms = (const u16 *)pSpeechUnitLex + bounds[0] + 2;
+            unsigned int tokenCount = bounds[1] - bounds[0] - 2;
+            unsigned int tokenIndex = 0;
+            u16 *pPhenoms = (u16 *)pSpeechUnitLex + bounds[0] + 2;
 
             for (; tokenIndex < tokenCount; tokenIndex++) {
-                *output++ = (pPhenoms[tokenIndex] * 4) & 0xFFFC;
+                (pState++)->StateIndex = (pPhenoms[tokenIndex] * 4) & 0xFFFC;
             }
             tokensWritten += tokenCount;
             ++pronunciation;
         }
     } else {
-        u32 tokenIndex = 0;
+        unsigned int tokenIndex = 0;
         tokensWritten = length;
         for (; tokenIndex < length; tokenIndex++) {
-            *output++ = (pronunciation[tokenIndex] * 4) & 0xFFFC;
+            (pState++)->StateIndex = (pronunciation[tokenIndex] * 4) & 0xFFFC;
         }
     }
-    output[-1] |= 1;
-    output[0] = WordID;
-    output[1] = WordID >> 16;
+    pState[-1].StateIndex |= 1;
+    pState[0].StateIndex = WordID;
+    pState[1].StateIndex = WordID >> 16;
     *pDictIndex += tokensWritten + 2;
-    *ppState = output + 2;
+    *ppState = pState + 2;
 }
 
 /* Builds the shared-prefix pronunciation graph and packed second-pass context
@@ -162,7 +163,7 @@ u8 CreateSecondPassTreeContext(struct _ENGINE *pEngine)
     NodeWordInfo sourceWordInfo;
     u32 *pronunciationOffsets;
     u32 encodedOffset;
-    u16 *encodedDictionary;
+    struct _DICTSTATE *encodedDictionary;
     struct _SECONDPASSINFO wordInfo;
     struct _NODE *graphNodes;
     struct _VERTEX *edges;
@@ -477,8 +478,8 @@ u8 CreateSecondPassTreeContext(struct _ENGINE *pEngine)
     wordBoundaries = allWordOffsets;
     pronunciationOffsets = allWordOffsets + wordCount + 1;
     tokenCount += pronunciationCount * 2;
-    secondPass->pStateInDict = heap_Alloc(pEngine->hHeap, tokenCount * sizeof(u16));
-    encodedDictionary = (u16 *)secondPass->pStateInDict;
+    secondPass->pStateInDict = heap_Alloc(pEngine->hHeap, tokenCount * sizeof(*encodedDictionary));
+    encodedDictionary = secondPass->pStateInDict;
     pEngine->CtxInfo.pNewWordID2OldWordID =
         heap_Alloc(pEngine->hHeap, wordCount * sizeof(struct _NEWID2OLDID));
     wordMap = pEngine->CtxInfo.pNewWordID2OldWordID;

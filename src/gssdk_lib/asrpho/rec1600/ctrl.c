@@ -1433,375 +1433,375 @@ static const struct _CNTRL5 iARCHI_GOTO_PROMPT = {
 
 /* Asks the application for the current microphone gain while initializing or waiting for
  * recognition. */
-static const struct _CNTRL0 *const VAD_BOOT_DATAREADY_IDLE[] = {
+static struct _CNTRL0 *const VAD_BOOT_DATAREADY_IDLE[] = {
     &iVAD_ASK_CURRENT_GAIN,
     0,
 };
 
 /* Advances after the N-best decoder finds terminal silence while running first-pass recognition. */
-static const struct _CNTRL0 *const NBESTDYNPROG_RUN[] = {
-    (const struct _CNTRL0 *)&iNBESTDYNPROG_TSDETECTED_TONEXTSTATE,
+static struct _CNTRL0 *const NBESTDYNPROG_RUN[] = {
+    (struct _CNTRL0 *)&iNBESTDYNPROG_TSDETECTED_TONEXTSTATE,
     0,
 };
 
 /* Advances recording after the user-word generator detects terminal silence while recording the
  * utterance. */
-static const struct _CNTRL0 *const DPGENUW_RECORD[] = {
-    (const struct _CNTRL0 *)&iDPGENUW_TSDETECTED_TONEXTSTATE,
+static struct _CNTRL0 *const DPGENUW_RECORD[] = {
+    (struct _CNTRL0 *)&iDPGENUW_TSDETECTED_TONEXTSTATE,
     0,
 };
 
 /* Reports a user-word training result while accepting the recorded utterance. */
-static const struct _CNTRL0 *const DPGENUW_ACCEPT[] = {
+static struct _CNTRL0 *const DPGENUW_ACCEPT[] = {
     &iDPGENUW_RESULTREADY,
     0,
 };
 
 /* Reports a user-word score while waiting for a recognition context. */
-static const struct _CNTRL0 *const DPSCOREUW_DATAREADY[] = {
+static struct _CNTRL0 *const DPSCOREUW_DATAREADY[] = {
     &iDPSCOREUW_RESULTREADY,
     0,
 };
 
 /* Architecture commands available while initializing the engine. */
-static const struct _CNTRL0 *const ARCHI_BOOT[] = {
-    (const struct _CNTRL0 *)&iARCHI_LOADLANGUAGE,
-    (const struct _CNTRL0 *)&iARCHI_GET_PSIGNALLEVEL,
-    (const struct _CNTRL0 *)&iARCHI_GET_PBEGINTIME,
-    (const struct _CNTRL0 *)&iARCHI_MIKE_SET,
-    (const struct _CNTRL0 *)&iARCHI_VAD_SET_PARAM,
-    (const struct _CNTRL0 *)&iARCHI_TRIGGER_SET_PARAM,
-    (const struct _CNTRL0 *)&iARCHI_GENDER_SET_PARAM,
-    (const struct _CNTRL0 *)&iARCHI_DISTCALC_SET_PARAM,
-    (const struct _CNTRL0 *)&iARCHI_NBESTDYNPROG_SET_PARAM,
-    (const struct _CNTRL0 *)&iARCHI_VAD_GET_PARAM,
-    (const struct _CNTRL0 *)&iARCHI_GENDER_GET_PARAM,
-    (const struct _CNTRL0 *)&iARCHI_TRIGGER_GET_PARAM,
-    (const struct _CNTRL0 *)&iARCHI_DISTCALC_GET_PARAM,
-    (const struct _CNTRL0 *)&iARCHI_NBESTDYNPROG_GET_PARAM,
-    (const struct _CNTRL0 *)&iARCHI_SILADAPTOFF,
-    (const struct _CNTRL0 *)&iARCHI_CTXDELETED,
-    (const struct _CNTRL0 *)&iARCHI_ENABLE_EXTRAEVENTDETECTION,
-    (const struct _CNTRL0 *)&iARCHI_DISABLE_EXTRAEVENTDETECTION,
+static struct _CNTRL0 *const ARCHI_BOOT[] = {
+    (struct _CNTRL0 *)&iARCHI_LOADLANGUAGE,
+    (struct _CNTRL0 *)&iARCHI_GET_PSIGNALLEVEL,
+    (struct _CNTRL0 *)&iARCHI_GET_PBEGINTIME,
+    (struct _CNTRL0 *)&iARCHI_MIKE_SET,
+    (struct _CNTRL0 *)&iARCHI_VAD_SET_PARAM,
+    (struct _CNTRL0 *)&iARCHI_TRIGGER_SET_PARAM,
+    (struct _CNTRL0 *)&iARCHI_GENDER_SET_PARAM,
+    (struct _CNTRL0 *)&iARCHI_DISTCALC_SET_PARAM,
+    (struct _CNTRL0 *)&iARCHI_NBESTDYNPROG_SET_PARAM,
+    (struct _CNTRL0 *)&iARCHI_VAD_GET_PARAM,
+    (struct _CNTRL0 *)&iARCHI_GENDER_GET_PARAM,
+    (struct _CNTRL0 *)&iARCHI_TRIGGER_GET_PARAM,
+    (struct _CNTRL0 *)&iARCHI_DISTCALC_GET_PARAM,
+    (struct _CNTRL0 *)&iARCHI_NBESTDYNPROG_GET_PARAM,
+    (struct _CNTRL0 *)&iARCHI_SILADAPTOFF,
+    (struct _CNTRL0 *)&iARCHI_CTXDELETED,
+    (struct _CNTRL0 *)&iARCHI_ENABLE_EXTRAEVENTDETECTION,
+    (struct _CNTRL0 *)&iARCHI_DISABLE_EXTRAEVENTDETECTION,
     0,
 };
 
 /* Architecture commands available while waiting for a recognition context. */
-static const struct _CNTRL0 *const ARCHI_DATAREADY[] = {
-    (const struct _CNTRL0 *)&iARCHI_PUT_SESSION,
-    (const struct _CNTRL0 *)&iARCHI_GET_SESSION,
-    (const struct _CNTRL0 *)&iARCHI_NO_PITCH_PROCESSING,
-    (const struct _CNTRL0 *)&iARCHI_DO_PITCH_PROCESSING,
-    (const struct _CNTRL0 *)&iARCHI_LOADLANGUAGE,
-    (const struct _CNTRL0 *)&iARCHI_UNLOADLANGUAGE,
-    (const struct _CNTRL0 *)&iARCHI_SWITCH_TO_NBESTDP,
-    (const struct _CNTRL0 *)&iARCHI_SWITCH_TO_TREEDP,
-    (const struct _CNTRL0 *)&iARCHI_CHANGECTX_TOIDLE,
-    (const struct _CNTRL0 *)&iARCHI_CTXDELETED,
-    (const struct _CNTRL0 *)&iARCHI_MIKE_SET,
-    (const struct _CNTRL0 *)&iARCHI_SILADAPTOFF,
+static struct _CNTRL0 *const ARCHI_DATAREADY[] = {
+    (struct _CNTRL0 *)&iARCHI_PUT_SESSION,
+    (struct _CNTRL0 *)&iARCHI_GET_SESSION,
+    (struct _CNTRL0 *)&iARCHI_NO_PITCH_PROCESSING,
+    (struct _CNTRL0 *)&iARCHI_DO_PITCH_PROCESSING,
+    (struct _CNTRL0 *)&iARCHI_LOADLANGUAGE,
+    (struct _CNTRL0 *)&iARCHI_UNLOADLANGUAGE,
+    (struct _CNTRL0 *)&iARCHI_SWITCH_TO_NBESTDP,
+    (struct _CNTRL0 *)&iARCHI_SWITCH_TO_TREEDP,
+    (struct _CNTRL0 *)&iARCHI_CHANGECTX_TOIDLE,
+    (struct _CNTRL0 *)&iARCHI_CTXDELETED,
+    (struct _CNTRL0 *)&iARCHI_MIKE_SET,
+    (struct _CNTRL0 *)&iARCHI_SILADAPTOFF,
     &iARCHI_START_ARCHI_CONTROL,
     &iARCHI_STOP_ARCHI_CONTROL,
-    (const struct _CNTRL0 *)&iARCHI_SILADATPTON,
-    (const struct _CNTRL0 *)&iARCHI_VAD_SET_PARAM,
-    (const struct _CNTRL0 *)&iARCHI_TRIGGER_SET_PARAM,
-    (const struct _CNTRL0 *)&iARCHI_GENDER_SET_PARAM,
-    (const struct _CNTRL0 *)&iARCHI_DISTCALC_SET_PARAM,
-    (const struct _CNTRL0 *)&iARCHI_NBESTDYNPROG_SET_PARAM,
-    (const struct _CNTRL0 *)&iARCHI_USERWORDTRAININGSTART,
-    (const struct _CNTRL0 *)&iARCHI_USERWORDTRAININGSTOP,
-    (const struct _CNTRL0 *)&iARCHI_INITSCOREUSERWORD,
-    (const struct _CNTRL0 *)&iARCHI_SETPARAMSCOREUSERWORD,
-    (const struct _CNTRL0 *)&iARCHI_GETPARAMSCOREUSERWORD,
-    (const struct _CNTRL0 *)&iARCHI_SWITCH_TO_SCOREUWDP,
-    (const struct _CNTRL0 *)&iARCHI_LABEL_START_UW,
-    (const struct _CNTRL0 *)&iARCHI_LABEL_STOP_UW,
-    (const struct _CNTRL0 *)&iARCHI_DISABLE_M,
-    (const struct _CNTRL0 *)&iARCHI_DISABLE_F,
-    (const struct _CNTRL0 *)&iARCHI_DISABLE_C,
-    (const struct _CNTRL0 *)&iARCHI_DISABLE_INPUT_M,
-    (const struct _CNTRL0 *)&iARCHI_DISABLE_INPUT_F,
-    (const struct _CNTRL0 *)&iARCHI_DISABLE_INPUT_C,
-    (const struct _CNTRL0 *)&iARCHI_ENABLE_M,
-    (const struct _CNTRL0 *)&iARCHI_ENABLE_F,
-    (const struct _CNTRL0 *)&iARCHI_ENABLE_C,
-    (const struct _CNTRL0 *)&iARCHI_GET_DISTCALCFUNCS,
-    (const struct _CNTRL0 *)&iARCHI_SET_DISTCALCFUNCS,
-    (const struct _CNTRL0 *)&iARCHI_CONSTRUCTISODPANDLOADLANG,
-    (const struct _CNTRL0 *)&iARCHI_DESTRUCTISODP,
+    (struct _CNTRL0 *)&iARCHI_SILADATPTON,
+    (struct _CNTRL0 *)&iARCHI_VAD_SET_PARAM,
+    (struct _CNTRL0 *)&iARCHI_TRIGGER_SET_PARAM,
+    (struct _CNTRL0 *)&iARCHI_GENDER_SET_PARAM,
+    (struct _CNTRL0 *)&iARCHI_DISTCALC_SET_PARAM,
+    (struct _CNTRL0 *)&iARCHI_NBESTDYNPROG_SET_PARAM,
+    (struct _CNTRL0 *)&iARCHI_USERWORDTRAININGSTART,
+    (struct _CNTRL0 *)&iARCHI_USERWORDTRAININGSTOP,
+    (struct _CNTRL0 *)&iARCHI_INITSCOREUSERWORD,
+    (struct _CNTRL0 *)&iARCHI_SETPARAMSCOREUSERWORD,
+    (struct _CNTRL0 *)&iARCHI_GETPARAMSCOREUSERWORD,
+    (struct _CNTRL0 *)&iARCHI_SWITCH_TO_SCOREUWDP,
+    (struct _CNTRL0 *)&iARCHI_LABEL_START_UW,
+    (struct _CNTRL0 *)&iARCHI_LABEL_STOP_UW,
+    (struct _CNTRL0 *)&iARCHI_DISABLE_M,
+    (struct _CNTRL0 *)&iARCHI_DISABLE_F,
+    (struct _CNTRL0 *)&iARCHI_DISABLE_C,
+    (struct _CNTRL0 *)&iARCHI_DISABLE_INPUT_M,
+    (struct _CNTRL0 *)&iARCHI_DISABLE_INPUT_F,
+    (struct _CNTRL0 *)&iARCHI_DISABLE_INPUT_C,
+    (struct _CNTRL0 *)&iARCHI_ENABLE_M,
+    (struct _CNTRL0 *)&iARCHI_ENABLE_F,
+    (struct _CNTRL0 *)&iARCHI_ENABLE_C,
+    (struct _CNTRL0 *)&iARCHI_GET_DISTCALCFUNCS,
+    (struct _CNTRL0 *)&iARCHI_SET_DISTCALCFUNCS,
+    (struct _CNTRL0 *)&iARCHI_CONSTRUCTISODPANDLOADLANG,
+    (struct _CNTRL0 *)&iARCHI_DESTRUCTISODP,
     0,
 };
 
 /* Architecture commands available while waiting for a recognition request. */
-static const struct _CNTRL0 *const ARCHI_IDLE[] = {
+static struct _CNTRL0 *const ARCHI_IDLE[] = {
     &iARCHI_FLUSH_IGNORE,
-    (const struct _CNTRL0 *)&iARCHI_SILADATPTON,
-    (const struct _CNTRL0 *)&iARCHI_LOADLANGUAGE,
-    (const struct _CNTRL0 *)&iARCHI_PUT_SESSION,
-    (const struct _CNTRL0 *)&iARCHI_GET_SESSION,
-    (const struct _CNTRL0 *)&iARCHI_MIKE_SET,
-    (const struct _CNTRL0 *)&iARCHI_USERWORDTRAININGSTART,
-    (const struct _CNTRL0 *)&iARCHI_CHANGECTX,
-    (const struct _CNTRL0 *)&iARCHI_SETEXEVCTX,
-    (const struct _CNTRL0 *)&iARCHI_CTXDELETED,
-    (const struct _CNTRL0 *)&iARCHI_GOTOSLEEP,
-    (const struct _CNTRL0 *)&iARCHI_GOTOSPELLSLEEP,
-    (const struct _CNTRL0 *)&iARCHI_GOTOISOWORDSLEEP,
-    (const struct _CNTRL0 *)&iARCHI_SETACTWORDS,
-    (const struct _CNTRL0 *)&iARCHI_GETACTWORDS,
-    (const struct _CNTRL0 *)&iARCHI_VAD_SET_PARAM,
-    (const struct _CNTRL0 *)&iARCHI_TRIGGER_SET_PARAM,
-    (const struct _CNTRL0 *)&iARCHI_GENDER_SET_PARAM,
-    (const struct _CNTRL0 *)&iARCHI_DISTCALC_SET_PARAM,
-    (const struct _CNTRL0 *)&iARCHI_NBESTDYNPROG_SET_PARAM,
-    (const struct _CNTRL0 *)&iARCHI_GET_SNR,
-    (const struct _CNTRL0 *)&iARCHI_SWITCH_TO_NBESTDP,
-    (const struct _CNTRL0 *)&iARCHI_SWITCH_TO_TREEDP,
-    (const struct _CNTRL0 *)&iARCHI_GET_EXTRAEVENTSCORE,
-    (const struct _CNTRL0 *)&iARCHI_ENABLE_EXTRAEVENTDETECTION,
-    (const struct _CNTRL0 *)&iARCHI_DISABLE_EXTRAEVENTDETECTION,
-    (const struct _CNTRL0 *)&iARCHI_DISABLE_M,
-    (const struct _CNTRL0 *)&iARCHI_DISABLE_F,
-    (const struct _CNTRL0 *)&iARCHI_DISABLE_C,
-    (const struct _CNTRL0 *)&iARCHI_DISABLE_INPUT_M,
-    (const struct _CNTRL0 *)&iARCHI_DISABLE_INPUT_F,
-    (const struct _CNTRL0 *)&iARCHI_DISABLE_INPUT_C,
-    (const struct _CNTRL0 *)&iARCHI_ENABLE_M,
-    (const struct _CNTRL0 *)&iARCHI_ENABLE_F,
-    (const struct _CNTRL0 *)&iARCHI_ENABLE_C,
-    (const struct _CNTRL0 *)&iARCHI_GET_DISTCALCFUNCS,
-    (const struct _CNTRL0 *)&iARCHI_SET_DISTCALCFUNCS,
-    (const struct _CNTRL0 *)&iARCHI_CONSTRUCTISODPANDLOADLANG,
-    (const struct _CNTRL0 *)&iARCHI_DESTRUCTISODP,
-    (const struct _CNTRL0 *)&iARCHI_DESTRUCTEXTRAEVENTDP,
+    (struct _CNTRL0 *)&iARCHI_SILADATPTON,
+    (struct _CNTRL0 *)&iARCHI_LOADLANGUAGE,
+    (struct _CNTRL0 *)&iARCHI_PUT_SESSION,
+    (struct _CNTRL0 *)&iARCHI_GET_SESSION,
+    (struct _CNTRL0 *)&iARCHI_MIKE_SET,
+    (struct _CNTRL0 *)&iARCHI_USERWORDTRAININGSTART,
+    (struct _CNTRL0 *)&iARCHI_CHANGECTX,
+    (struct _CNTRL0 *)&iARCHI_SETEXEVCTX,
+    (struct _CNTRL0 *)&iARCHI_CTXDELETED,
+    (struct _CNTRL0 *)&iARCHI_GOTOSLEEP,
+    (struct _CNTRL0 *)&iARCHI_GOTOSPELLSLEEP,
+    (struct _CNTRL0 *)&iARCHI_GOTOISOWORDSLEEP,
+    (struct _CNTRL0 *)&iARCHI_SETACTWORDS,
+    (struct _CNTRL0 *)&iARCHI_GETACTWORDS,
+    (struct _CNTRL0 *)&iARCHI_VAD_SET_PARAM,
+    (struct _CNTRL0 *)&iARCHI_TRIGGER_SET_PARAM,
+    (struct _CNTRL0 *)&iARCHI_GENDER_SET_PARAM,
+    (struct _CNTRL0 *)&iARCHI_DISTCALC_SET_PARAM,
+    (struct _CNTRL0 *)&iARCHI_NBESTDYNPROG_SET_PARAM,
+    (struct _CNTRL0 *)&iARCHI_GET_SNR,
+    (struct _CNTRL0 *)&iARCHI_SWITCH_TO_NBESTDP,
+    (struct _CNTRL0 *)&iARCHI_SWITCH_TO_TREEDP,
+    (struct _CNTRL0 *)&iARCHI_GET_EXTRAEVENTSCORE,
+    (struct _CNTRL0 *)&iARCHI_ENABLE_EXTRAEVENTDETECTION,
+    (struct _CNTRL0 *)&iARCHI_DISABLE_EXTRAEVENTDETECTION,
+    (struct _CNTRL0 *)&iARCHI_DISABLE_M,
+    (struct _CNTRL0 *)&iARCHI_DISABLE_F,
+    (struct _CNTRL0 *)&iARCHI_DISABLE_C,
+    (struct _CNTRL0 *)&iARCHI_DISABLE_INPUT_M,
+    (struct _CNTRL0 *)&iARCHI_DISABLE_INPUT_F,
+    (struct _CNTRL0 *)&iARCHI_DISABLE_INPUT_C,
+    (struct _CNTRL0 *)&iARCHI_ENABLE_M,
+    (struct _CNTRL0 *)&iARCHI_ENABLE_F,
+    (struct _CNTRL0 *)&iARCHI_ENABLE_C,
+    (struct _CNTRL0 *)&iARCHI_GET_DISTCALCFUNCS,
+    (struct _CNTRL0 *)&iARCHI_SET_DISTCALCFUNCS,
+    (struct _CNTRL0 *)&iARCHI_CONSTRUCTISODPANDLOADLANG,
+    (struct _CNTRL0 *)&iARCHI_DESTRUCTISODP,
+    (struct _CNTRL0 *)&iARCHI_DESTRUCTEXTRAEVENTDP,
     0,
 };
 
 /* Architecture commands available while waiting for speech onset. */
-static const struct _CNTRL0 *const ARCHI_SLEEP[] = {
+static struct _CNTRL0 *const ARCHI_SLEEP[] = {
     &iARCHI_GOTONEXTSTATE,
-    (const struct _CNTRL0 *)&iARCHI_FLUSH_SLEEP_TORECOVER,
-    (const struct _CNTRL0 *)&iARCHI_MIKE_SET,
-    (const struct _CNTRL0 *)&iARCHI_GET_SNR,
-    (const struct _CNTRL0 *)&iARCHI_START_DETECTION,
-    (const struct _CNTRL0 *)&iARCHI_GETACTWORDS,
-    (const struct _CNTRL0 *)&iARCHI_STOP_SPECSUB_SIL_QUEUE,
-    (const struct _CNTRL0 *)&iARCHI_START_SPECSUB_SIL_QUEUE,
+    (struct _CNTRL0 *)&iARCHI_FLUSH_SLEEP_TORECOVER,
+    (struct _CNTRL0 *)&iARCHI_MIKE_SET,
+    (struct _CNTRL0 *)&iARCHI_GET_SNR,
+    (struct _CNTRL0 *)&iARCHI_START_DETECTION,
+    (struct _CNTRL0 *)&iARCHI_GETACTWORDS,
+    (struct _CNTRL0 *)&iARCHI_STOP_SPECSUB_SIL_QUEUE,
+    (struct _CNTRL0 *)&iARCHI_START_SPECSUB_SIL_QUEUE,
     0,
 };
 
 /* Architecture commands available while waiting for spelling input. */
-static const struct _CNTRL0 *const ARCHI_SPELLSLEEP[] = {
+static struct _CNTRL0 *const ARCHI_SPELLSLEEP[] = {
     &iARCHI_GOTONEXTSTATE,
-    (const struct _CNTRL0 *)&iARCHI_FLUSH_SLEEP_TOSPELLRECOVER,
-    (const struct _CNTRL0 *)&iARCHI_MIKE_SET,
-    (const struct _CNTRL0 *)&iARCHI_GET_SNR,
-    (const struct _CNTRL0 *)&iARCHI_START_DETECTION,
-    (const struct _CNTRL0 *)&iARCHI_GETACTWORDS,
-    (const struct _CNTRL0 *)&iARCHI_STOP_SPECSUB_SIL_QUEUE,
-    (const struct _CNTRL0 *)&iARCHI_START_SPECSUB_SIL_QUEUE,
+    (struct _CNTRL0 *)&iARCHI_FLUSH_SLEEP_TOSPELLRECOVER,
+    (struct _CNTRL0 *)&iARCHI_MIKE_SET,
+    (struct _CNTRL0 *)&iARCHI_GET_SNR,
+    (struct _CNTRL0 *)&iARCHI_START_DETECTION,
+    (struct _CNTRL0 *)&iARCHI_GETACTWORDS,
+    (struct _CNTRL0 *)&iARCHI_STOP_SPECSUB_SIL_QUEUE,
+    (struct _CNTRL0 *)&iARCHI_START_SPECSUB_SIL_QUEUE,
     0,
 };
 
 /* Architecture commands available while waiting for isolated-word input. */
-static const struct _CNTRL0 *const ARCHI_ISOWORDSLEEP[] = {
+static struct _CNTRL0 *const ARCHI_ISOWORDSLEEP[] = {
     &iARCHI_GOTONEXTSTATE,
-    (const struct _CNTRL0 *)&iARCHI_FLUSH_SLEEP_TOISOWORDRECOVER,
-    (const struct _CNTRL0 *)&iARCHI_MIKE_SET,
-    (const struct _CNTRL0 *)&iARCHI_GET_SNR,
-    (const struct _CNTRL0 *)&iARCHI_START_DETECTION,
-    (const struct _CNTRL0 *)&iARCHI_GETACTWORDS,
-    (const struct _CNTRL0 *)&iARCHI_STOP_SPECSUB_SIL_QUEUE,
-    (const struct _CNTRL0 *)&iARCHI_START_SPECSUB_SIL_QUEUE,
+    (struct _CNTRL0 *)&iARCHI_FLUSH_SLEEP_TOISOWORDRECOVER,
+    (struct _CNTRL0 *)&iARCHI_MIKE_SET,
+    (struct _CNTRL0 *)&iARCHI_GET_SNR,
+    (struct _CNTRL0 *)&iARCHI_START_DETECTION,
+    (struct _CNTRL0 *)&iARCHI_GETACTWORDS,
+    (struct _CNTRL0 *)&iARCHI_STOP_SPECSUB_SIL_QUEUE,
+    (struct _CNTRL0 *)&iARCHI_START_SPECSUB_SIL_QUEUE,
     0,
 };
 
 /* Architecture commands available while running first-pass recognition. */
-static const struct _CNTRL0 *const ARCHI_RUN[] = {
-    (const struct _CNTRL0 *)&iARCHI_FLUSH,
-    (const struct _CNTRL0 *)&iARCHI_MIKE_SET,
-    (const struct _CNTRL0 *)&iARCHI_GET_SNR,
-    (const struct _CNTRL0 *)&iARCHI_NO_START_DETECTION,
-    (const struct _CNTRL0 *)&iARCHI_GETACTWORDS,
-    (const struct _CNTRL0 *)&iARCHI_STOP_SPECSUB_SIL_QUEUE,
-    (const struct _CNTRL0 *)&iARCHI_START_SPECSUB_SIL_QUEUE,
+static struct _CNTRL0 *const ARCHI_RUN[] = {
+    (struct _CNTRL0 *)&iARCHI_FLUSH,
+    (struct _CNTRL0 *)&iARCHI_MIKE_SET,
+    (struct _CNTRL0 *)&iARCHI_GET_SNR,
+    (struct _CNTRL0 *)&iARCHI_NO_START_DETECTION,
+    (struct _CNTRL0 *)&iARCHI_GETACTWORDS,
+    (struct _CNTRL0 *)&iARCHI_STOP_SPECSUB_SIL_QUEUE,
+    (struct _CNTRL0 *)&iARCHI_START_SPECSUB_SIL_QUEUE,
     0,
 };
 
 /* Architecture commands available while finishing the first pass. */
-static const struct _CNTRL0 *const ARCHI_RECOVER[] = {
+static struct _CNTRL0 *const ARCHI_RECOVER[] = {
     &iARCHI_GOTONEXTSTATE,
     &iARCHI_GOTOIDLE,
     &iARCHI_FLUSH_IGNORE,
-    (const struct _CNTRL0 *)&iARCHI_GET_SNR,
+    (struct _CNTRL0 *)&iARCHI_GET_SNR,
     0,
 };
 
 /* Architecture commands available while running the recognition second pass. */
-static const struct _CNTRL0 *const ARCHI_SECONDPASS[] = {
-    (const struct _CNTRL0 *)&iARCHI_LABEL_START_SECONDPASS,
-    (const struct _CNTRL0 *)&iARCHI_LABEL_STOP_SECONDPASS,
-    (const struct _CNTRL0 *)&iARCHI_SILADAPTOFF,
+static struct _CNTRL0 *const ARCHI_SECONDPASS[] = {
+    (struct _CNTRL0 *)&iARCHI_LABEL_START_SECONDPASS,
+    (struct _CNTRL0 *)&iARCHI_LABEL_STOP_SECONDPASS,
+    (struct _CNTRL0 *)&iARCHI_SILADAPTOFF,
     &iARCHI_FLUSH_IGNORE,
-    (const struct _CNTRL0 *)&iARCHI_NBESTDYNPROG_SET_PARAM,
-    (const struct _CNTRL0 *)&iARCHI_TRIGGER_SET_PARAM,
-    (const struct _CNTRL0 *)&iARCHI_GET_SNR,
-    (const struct _CNTRL0 *)&iARCHI_CHANGECTX,
-    (const struct _CNTRL0 *)&iARCHI_SWITCH_TO_NBESTDP,
-    (const struct _CNTRL0 *)&iARCHI_SWITCH_TO_TREEDP,
+    (struct _CNTRL0 *)&iARCHI_NBESTDYNPROG_SET_PARAM,
+    (struct _CNTRL0 *)&iARCHI_TRIGGER_SET_PARAM,
+    (struct _CNTRL0 *)&iARCHI_GET_SNR,
+    (struct _CNTRL0 *)&iARCHI_CHANGECTX,
+    (struct _CNTRL0 *)&iARCHI_SWITCH_TO_NBESTDP,
+    (struct _CNTRL0 *)&iARCHI_SWITCH_TO_TREEDP,
     0,
 };
 
 /* Architecture commands available while running the spelling second pass. */
-static const struct _CNTRL0 *const ARCHI_SPELLSECONDPASS[] = {
-    (const struct _CNTRL0 *)&iARCHI_LABEL_START_SECONDPASS,
-    (const struct _CNTRL0 *)&iARCHI_LABEL_STOP_SECONDPASS,
-    (const struct _CNTRL0 *)&iARCHI_SILADAPTOFF,
+static struct _CNTRL0 *const ARCHI_SPELLSECONDPASS[] = {
+    (struct _CNTRL0 *)&iARCHI_LABEL_START_SECONDPASS,
+    (struct _CNTRL0 *)&iARCHI_LABEL_STOP_SECONDPASS,
+    (struct _CNTRL0 *)&iARCHI_SILADAPTOFF,
     &iARCHI_FLUSH_IGNORE,
-    (const struct _CNTRL0 *)&iARCHI_NBESTDYNPROG_SET_PARAM,
-    (const struct _CNTRL0 *)&iARCHI_TRIGGER_SET_PARAM,
-    (const struct _CNTRL0 *)&iARCHI_CHANGECTX,
-    (const struct _CNTRL0 *)&iARCHI_GET_EXTRAEVENTSCORE,
+    (struct _CNTRL0 *)&iARCHI_NBESTDYNPROG_SET_PARAM,
+    (struct _CNTRL0 *)&iARCHI_TRIGGER_SET_PARAM,
+    (struct _CNTRL0 *)&iARCHI_CHANGECTX,
+    (struct _CNTRL0 *)&iARCHI_GET_EXTRAEVENTSCORE,
     &iARCHI_GOTOIDLE,
-    (const struct _CNTRL0 *)&iARCHI_GET_SNR,
+    (struct _CNTRL0 *)&iARCHI_GET_SNR,
     0,
 };
 
 /* Architecture commands available while prompting for a training utterance. */
-static const struct _CNTRL0 *const ARCHI_PROMPT[] = {
-    (const struct _CNTRL0 *)&iARCHI_INITUSERWORD,
-    (const struct _CNTRL0 *)&iARCHI_USERTRAIN_OK_START,
-    (const struct _CNTRL0 *)&iARCHI_USERTRAIN_OK_LASTUTT_START,
+static struct _CNTRL0 *const ARCHI_PROMPT[] = {
+    (struct _CNTRL0 *)&iARCHI_INITUSERWORD,
+    (struct _CNTRL0 *)&iARCHI_USERTRAIN_OK_START,
+    (struct _CNTRL0 *)&iARCHI_USERTRAIN_OK_LASTUTT_START,
     &iARCHI_USERTRAIN_CANCEL,
     &iARCHI_USERTRAIN_NOK_ONCONFIRMORSTART,
-    (const struct _CNTRL0 *)&iARCHI_SWITCH_TO_GENUWDP,
-    (const struct _CNTRL0 *)&iARCHI_GET_SNR,
-    (const struct _CNTRL0 *)&iARCHI_MIKE_SET,
-    (const struct _CNTRL0 *)&iARCHI_RESIZEDISTANCEQUEUES,
+    (struct _CNTRL0 *)&iARCHI_SWITCH_TO_GENUWDP,
+    (struct _CNTRL0 *)&iARCHI_GET_SNR,
+    (struct _CNTRL0 *)&iARCHI_MIKE_SET,
+    (struct _CNTRL0 *)&iARCHI_RESIZEDISTANCEQUEUES,
     0,
 };
 
 /* Architecture commands available while waiting for the training utterance. */
-static const struct _CNTRL0 *const ARCHI_RECORDSLEEP[] = {
-    (const struct _CNTRL0 *)&iARCHI_FLUSH_RECORDSLEEP,
+static struct _CNTRL0 *const ARCHI_RECORDSLEEP[] = {
+    (struct _CNTRL0 *)&iARCHI_FLUSH_RECORDSLEEP,
     &iARCHI_GOTONEXTSTATE,
-    (const struct _CNTRL0 *)&iARCHI_START_DETECTION,
-    (const struct _CNTRL0 *)&iARCHI_GET_SNR,
-    (const struct _CNTRL0 *)&iARCHI_MIKE_SET,
-    (const struct _CNTRL0 *)&iARCHI_STOP_SPECSUB_SIL_QUEUE,
-    (const struct _CNTRL0 *)&iARCHI_START_SPECSUB_SIL_QUEUE,
+    (struct _CNTRL0 *)&iARCHI_START_DETECTION,
+    (struct _CNTRL0 *)&iARCHI_GET_SNR,
+    (struct _CNTRL0 *)&iARCHI_MIKE_SET,
+    (struct _CNTRL0 *)&iARCHI_STOP_SPECSUB_SIL_QUEUE,
+    (struct _CNTRL0 *)&iARCHI_START_SPECSUB_SIL_QUEUE,
     0,
 };
 
 /* Architecture commands available while recording the utterance. */
-static const struct _CNTRL0 *const ARCHI_RECORD[] = {
-    (const struct _CNTRL0 *)&iARCHI_NO_START_DETECTION,
-    (const struct _CNTRL0 *)&iARCHI_FLUSH,
-    (const struct _CNTRL0 *)&iARCHI_GET_SNR,
-    (const struct _CNTRL0 *)&iARCHI_MIKE_SET,
-    (const struct _CNTRL0 *)&iARCHI_STOP_SPECSUB_SIL_QUEUE,
-    (const struct _CNTRL0 *)&iARCHI_START_SPECSUB_SIL_QUEUE,
+static struct _CNTRL0 *const ARCHI_RECORD[] = {
+    (struct _CNTRL0 *)&iARCHI_NO_START_DETECTION,
+    (struct _CNTRL0 *)&iARCHI_FLUSH,
+    (struct _CNTRL0 *)&iARCHI_GET_SNR,
+    (struct _CNTRL0 *)&iARCHI_MIKE_SET,
+    (struct _CNTRL0 *)&iARCHI_STOP_SPECSUB_SIL_QUEUE,
+    (struct _CNTRL0 *)&iARCHI_START_SPECSUB_SIL_QUEUE,
     0,
 };
 
 /* Architecture commands available while accepting the recorded utterance. */
-static const struct _CNTRL0 *const ARCHI_ACCEPT[] = {
-    (const struct _CNTRL0 *)&iARCHI_GET_SESSION,
+static struct _CNTRL0 *const ARCHI_ACCEPT[] = {
+    (struct _CNTRL0 *)&iARCHI_GET_SESSION,
     &iARCHI_USERTRAIN_OK_ACCEPT,
     &iARCHI_USERTRAIN_OK_LASTUTT_ACCEPT,
     &iARCHI_USERTRAIN_NOK_ONACCEPT,
     &iARCHI_USERTRAIN_CANCEL,
-    (const struct _CNTRL0 *)&iARCHI_GET_SNR,
-    (const struct _CNTRL0 *)&iARCHI_MIKE_SET,
+    (struct _CNTRL0 *)&iARCHI_GET_SNR,
+    (struct _CNTRL0 *)&iARCHI_MIKE_SET,
     0,
 };
 
 /* Architecture commands available while confirming training. */
-static const struct _CNTRL0 *const ARCHI_CONFIRM[] = {
+static struct _CNTRL0 *const ARCHI_CONFIRM[] = {
     &iARCHI_USERTRAIN_OK_LASTUTT_CONFIRM,
     &iARCHI_USERTRAIN_NOK_ONCONFIRMORSTART,
     &iARCHI_USERTRAIN_CANCEL,
-    (const struct _CNTRL0 *)&iARCHI_GET_SNR,
-    (const struct _CNTRL0 *)&iARCHI_MIKE_SET,
-    (const struct _CNTRL0 *)&iARCHI_GOTO_PROMPT,
+    (struct _CNTRL0 *)&iARCHI_GET_SNR,
+    (struct _CNTRL0 *)&iARCHI_MIKE_SET,
+    (struct _CNTRL0 *)&iARCHI_GOTO_PROMPT,
     0,
 };
 
 /* Architecture commands available while making the trained user word available. */
-static const struct _CNTRL0 *const ARCHI_UWTRAINED[] = {
-    (const struct _CNTRL0 *)&iARCHI_PUT_SESSION,
-    (const struct _CNTRL0 *)&iARCHI_GET_SESSION,
-    (const struct _CNTRL0 *)&iARCHI_NO_PITCH_PROCESSING,
-    (const struct _CNTRL0 *)&iARCHI_DO_PITCH_PROCESSING,
-    (const struct _CNTRL0 *)&iARCHI_LOADLANGUAGE,
-    (const struct _CNTRL0 *)&iARCHI_UNLOADLANGUAGE,
-    (const struct _CNTRL0 *)&iARCHI_SWITCH_TO_NBESTDP,
-    (const struct _CNTRL0 *)&iARCHI_SWITCH_TO_TREEDP,
-    (const struct _CNTRL0 *)&iARCHI_CHANGECTX_TOIDLE,
-    (const struct _CNTRL0 *)&iARCHI_CTXDELETED,
-    (const struct _CNTRL0 *)&iARCHI_MIKE_SET,
-    (const struct _CNTRL0 *)&iARCHI_SILADAPTOFF,
+static struct _CNTRL0 *const ARCHI_UWTRAINED[] = {
+    (struct _CNTRL0 *)&iARCHI_PUT_SESSION,
+    (struct _CNTRL0 *)&iARCHI_GET_SESSION,
+    (struct _CNTRL0 *)&iARCHI_NO_PITCH_PROCESSING,
+    (struct _CNTRL0 *)&iARCHI_DO_PITCH_PROCESSING,
+    (struct _CNTRL0 *)&iARCHI_LOADLANGUAGE,
+    (struct _CNTRL0 *)&iARCHI_UNLOADLANGUAGE,
+    (struct _CNTRL0 *)&iARCHI_SWITCH_TO_NBESTDP,
+    (struct _CNTRL0 *)&iARCHI_SWITCH_TO_TREEDP,
+    (struct _CNTRL0 *)&iARCHI_CHANGECTX_TOIDLE,
+    (struct _CNTRL0 *)&iARCHI_CTXDELETED,
+    (struct _CNTRL0 *)&iARCHI_MIKE_SET,
+    (struct _CNTRL0 *)&iARCHI_SILADAPTOFF,
     &iARCHI_START_ARCHI_CONTROL,
     &iARCHI_STOP_ARCHI_CONTROL,
-    (const struct _CNTRL0 *)&iARCHI_SILADATPTON,
-    (const struct _CNTRL0 *)&iARCHI_VAD_SET_PARAM,
-    (const struct _CNTRL0 *)&iARCHI_TRIGGER_SET_PARAM,
-    (const struct _CNTRL0 *)&iARCHI_GENDER_SET_PARAM,
-    (const struct _CNTRL0 *)&iARCHI_DISTCALC_SET_PARAM,
-    (const struct _CNTRL0 *)&iARCHI_NBESTDYNPROG_SET_PARAM,
-    (const struct _CNTRL0 *)&iARCHI_USERWORDTRAININGSTART,
-    (const struct _CNTRL0 *)&iARCHI_USERWORDTRAININGSTOP,
-    (const struct _CNTRL0 *)&iARCHI_INITSCOREUSERWORD,
-    (const struct _CNTRL0 *)&iARCHI_SETPARAMSCOREUSERWORD,
-    (const struct _CNTRL0 *)&iARCHI_GETPARAMSCOREUSERWORD,
-    (const struct _CNTRL0 *)&iARCHI_SWITCH_TO_SCOREUWDP,
-    (const struct _CNTRL0 *)&iARCHI_LABEL_START_UW,
-    (const struct _CNTRL0 *)&iARCHI_LABEL_STOP_UW,
-    (const struct _CNTRL0 *)&iARCHI_DISABLE_M,
-    (const struct _CNTRL0 *)&iARCHI_DISABLE_F,
-    (const struct _CNTRL0 *)&iARCHI_DISABLE_C,
-    (const struct _CNTRL0 *)&iARCHI_ENABLE_M,
-    (const struct _CNTRL0 *)&iARCHI_ENABLE_F,
-    (const struct _CNTRL0 *)&iARCHI_ENABLE_C,
-    (const struct _CNTRL0 *)&iARCHI_GET_DISTCALCFUNCS,
-    (const struct _CNTRL0 *)&iARCHI_SET_DISTCALCFUNCS,
-    (const struct _CNTRL0 *)&iARCHI_GOTO_PROMPT,
-    (const struct _CNTRL0 *)&iARCHI_CONSTRUCTISODPANDLOADLANG,
-    (const struct _CNTRL0 *)&iARCHI_DESTRUCTISODP,
+    (struct _CNTRL0 *)&iARCHI_SILADATPTON,
+    (struct _CNTRL0 *)&iARCHI_VAD_SET_PARAM,
+    (struct _CNTRL0 *)&iARCHI_TRIGGER_SET_PARAM,
+    (struct _CNTRL0 *)&iARCHI_GENDER_SET_PARAM,
+    (struct _CNTRL0 *)&iARCHI_DISTCALC_SET_PARAM,
+    (struct _CNTRL0 *)&iARCHI_NBESTDYNPROG_SET_PARAM,
+    (struct _CNTRL0 *)&iARCHI_USERWORDTRAININGSTART,
+    (struct _CNTRL0 *)&iARCHI_USERWORDTRAININGSTOP,
+    (struct _CNTRL0 *)&iARCHI_INITSCOREUSERWORD,
+    (struct _CNTRL0 *)&iARCHI_SETPARAMSCOREUSERWORD,
+    (struct _CNTRL0 *)&iARCHI_GETPARAMSCOREUSERWORD,
+    (struct _CNTRL0 *)&iARCHI_SWITCH_TO_SCOREUWDP,
+    (struct _CNTRL0 *)&iARCHI_LABEL_START_UW,
+    (struct _CNTRL0 *)&iARCHI_LABEL_STOP_UW,
+    (struct _CNTRL0 *)&iARCHI_DISABLE_M,
+    (struct _CNTRL0 *)&iARCHI_DISABLE_F,
+    (struct _CNTRL0 *)&iARCHI_DISABLE_C,
+    (struct _CNTRL0 *)&iARCHI_ENABLE_M,
+    (struct _CNTRL0 *)&iARCHI_ENABLE_F,
+    (struct _CNTRL0 *)&iARCHI_ENABLE_C,
+    (struct _CNTRL0 *)&iARCHI_GET_DISTCALCFUNCS,
+    (struct _CNTRL0 *)&iARCHI_SET_DISTCALCFUNCS,
+    (struct _CNTRL0 *)&iARCHI_GOTO_PROMPT,
+    (struct _CNTRL0 *)&iARCHI_CONSTRUCTISODPANDLOADLANG,
+    (struct _CNTRL0 *)&iARCHI_DESTRUCTISODP,
     0,
 };
 
 /* Commands from the gender classifier while holding the selected gender model. */
-static const struct _CNTRL0 *const GENDER_FROZEN[] = {
-    (const struct _CNTRL0 *)&iGENDER_DISABLE_M,
-    (const struct _CNTRL0 *)&iGENDER_DISABLE_F,
-    (const struct _CNTRL0 *)&iGENDER_DISABLE_C,
+static struct _CNTRL0 *const GENDER_FROZEN[] = {
+    (struct _CNTRL0 *)&iGENDER_DISABLE_M,
+    (struct _CNTRL0 *)&iGENDER_DISABLE_F,
+    (struct _CNTRL0 *)&iGENDER_DISABLE_C,
     0,
 };
 
 /* Commands from the speech trigger while waiting for a recognition request. */
-static const struct _CNTRL0 *const TRIGGER_IDLE[] = {
+static struct _CNTRL0 *const TRIGGER_IDLE[] = {
     &iTRIGGER_GARBLED_SOUND_DETECTED,
     &iTRIGGER_TS_DETECTED_IGNORE,
     0,
 };
 
 /* Commands from the speech trigger while waiting for speech onset. */
-static const struct _CNTRL0 *const TRIGGER_SLEEP[] = {
-    (const struct _CNTRL0 *)&iTRIGGER_START_DETECTED_TO_NEXTSTATE,
+static struct _CNTRL0 *const TRIGGER_SLEEP[] = {
+    (struct _CNTRL0 *)&iTRIGGER_START_DETECTED_TO_NEXTSTATE,
     &iTRIGGER_GARBLED_SOUND_DETECTED,
     0,
 };
 
 /* Commands from the speech trigger while running first-pass recognition. */
-static const struct _CNTRL0 *const TRIGGER_RUN[] = {
-    (const struct _CNTRL0 *)&iTRIGGER_TS_DETECTED_TO_NEXTSTATE,
+static struct _CNTRL0 *const TRIGGER_RUN[] = {
+    (struct _CNTRL0 *)&iTRIGGER_TS_DETECTED_TO_NEXTSTATE,
     &iTRIGGER_GARBLED_SOUND_DETECTED,
     0,
 };
 
 /* Commands from the speech trigger while finishing the first pass. */
-static const struct _CNTRL0 *const TRIGGER_RECOVER[] = {
+static struct _CNTRL0 *const TRIGGER_RECOVER[] = {
     &iTRIGGER_START_DETECTED_IGNORE,
     &iTRIGGER_TS_DETECTED_IGNORE,
     &iTRIGGER_GARBLED_SOUND_DETECTED,
@@ -1809,21 +1809,21 @@ static const struct _CNTRL0 *const TRIGGER_RECOVER[] = {
 };
 
 /* Commands from the speech trigger while recording the utterance. */
-static const struct _CNTRL0 *const TRIGGER_RECORD[] = {
-    (const struct _CNTRL0 *)&iTRIGGER_TS_DETECTED_TO_NEXTSTATE,
+static struct _CNTRL0 *const TRIGGER_RECORD[] = {
+    (struct _CNTRL0 *)&iTRIGGER_TS_DETECTED_TO_NEXTSTATE,
     &iTRIGGER_GARBLED_SOUND_DETECTED,
     0,
 };
 
 /* Commands from the speech trigger while waiting for the training utterance. */
-static const struct _CNTRL0 *const TRIGGER_RECORDSLEEP[] = {
-    (const struct _CNTRL0 *)&iTRIGGER_START_DETECTED_TO_NEXTSTATE,
+static struct _CNTRL0 *const TRIGGER_RECORDSLEEP[] = {
+    (struct _CNTRL0 *)&iTRIGGER_START_DETECTED_TO_NEXTSTATE,
     &iTRIGGER_GARBLED_SOUND_DETECTED,
     0,
 };
 
 /* Commands from the speech trigger while accepting the recorded utterance. */
-static const struct _CNTRL0 *const TRIGGER_ACCEPT[] = {
+static struct _CNTRL0 *const TRIGGER_ACCEPT[] = {
     &iTRIGGER_START_DETECTED_IGNORE,
     &iTRIGGER_TS_DETECTED_IGNORE,
     &iTRIGGER_GARBLED_SOUND_DETECTED,
@@ -1831,14 +1831,14 @@ static const struct _CNTRL0 *const TRIGGER_ACCEPT[] = {
 };
 
 /* Commands from the voice activity detector while recognizing or training. */
-static const struct _CNTRL0 *const VAD_OTHER_STATES[] = {
+static struct _CNTRL0 *const VAD_OTHER_STATES[] = {
     &iVAD_CHANGE_MIKE,
     &iVAD_EVENTRECEIVED,
     0,
 };
 
 /* Commands from the N-best decoder while finishing the first pass. */
-static const struct _CNTRL0 *const NBESTDYNPROG_RECOVER[] = {
+static struct _CNTRL0 *const NBESTDYNPROG_RECOVER[] = {
     &iNBESTDYNPROG_TSDETECTED_IGNORE,
     &iNBESTDYNPROG_WORDRECOGNISED,
     &iNBESTDYNPROG_NOWORDRECOGNISED,
@@ -1846,7 +1846,7 @@ static const struct _CNTRL0 *const NBESTDYNPROG_RECOVER[] = {
 };
 
 /* Commands from the isolated-word decoder while finishing the first pass. */
-static const struct _CNTRL0 *const ISOWORDTOKENDP_RECOVER[] = {
+static struct _CNTRL0 *const ISOWORDTOKENDP_RECOVER[] = {
     &iNBESTDYNPROG_TSDETECTED_IGNORE,
     &iISOWORDTOKENDP_WORDRECOGNISED,
     &iNBESTDYNPROG_NOWORDRECOGNISED,
@@ -1854,14 +1854,14 @@ static const struct _CNTRL0 *const ISOWORDTOKENDP_RECOVER[] = {
 };
 
 /* Commands from the N-best decoder while running the recognition second pass. */
-static const struct _CNTRL0 *const NBESTDYNPROG_SECONDPASS[] = {
+static struct _CNTRL0 *const NBESTDYNPROG_SECONDPASS[] = {
     &iNBESTDYNPROG_WORDRECOGNISED_SECONDPASS,
     &iNBESTDYNPROG_NOWORDRECOGNISED_SECONDPASS,
     0,
 };
 
 /* Commands from the N-best decoder while running the spelling second pass. */
-static const struct _CNTRL0 *const NBESTDYNPROG_SPELLSECONDPASS[] = {
+static struct _CNTRL0 *const NBESTDYNPROG_SPELLSECONDPASS[] = {
     &iNBESTDYNPROG_WORDRECOGNISED_SPELLSECONDPASS,
     &iNBESTDYNPROG_NOWORDRECOGNISED_SPELLSECONDPASS,
     0,

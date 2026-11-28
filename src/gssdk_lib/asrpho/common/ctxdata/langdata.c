@@ -643,9 +643,11 @@ static u32 _exevGetRejection_NBS_WordIndex(struct _EXTRAEVENTCTXINFO *pExevCtx)
 }
 
 /* Locates the first entry in the extra-event lexicon. */
-static u16 *_exevGetpBeginOfItems(struct _EXTRAEVENTCTXINFO *pExevCtx)
+static u16 *_exevGetpBeginOfItems(void *pExevCtx)
 {
-    return (u16 *)(pExevCtx + 1);
+    struct _EXTRAEVENTCTXINFO *pExEvCtxInfo = pExevCtx;
+
+    return (u16 *)(pExEvCtxInfo + 1);
 }
 
 /* Locates the extra-event context's table of word offsets. */
