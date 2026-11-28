@@ -1,0 +1,700 @@
+{
+ "decision": "dossier-ruling",
+ "measured": "199df3945",
+ "note": "Each row lapses when its site text, the number of identical lines in its file, or a required declaration changes. Regenerate only from a ruling.",
+ "rows": [
+  {
+   "class": "C",
+   "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/float.h",
+   "category": "deref-cast",
+   "text": "#define INFINITY (*(float*)__float_huge)",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/math.h",
+     "text": "extern int __float_huge[];"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "include/dolphin/math.h",
+   "category": "deref-cast",
+   "text": "#define INFINITY (*(float *)__float_huge)",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/math.h",
+     "text": "extern int __float_huge[];"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "include/math.h",
+   "category": "deref-cast",
+   "text": "#define INFINITY (*(float*)__float_huge)",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/math.h",
+     "text": "extern int __float_huge[];"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/REL/m674Dll/effects.c",
+   "category": "primitive-cast",
+   "text": "GXSetArray(GX_VA_POS, (void *)lbl_1_rodata_6C0, 6U);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/REL/m674Dll/effects.c",
+     "text": "static const s16 lbl_1_rodata_6C0[32][3] ATTRIBUTE_ALIGN(32) = {"
+    },
+    {
+     "path": "include/dolphin/gx/GXGeometry.h",
+     "text": "void GXSetArray(GXAttr attr, void* base_ptr, u8 stride);"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/REL/m674Dll/effects.c",
+   "category": "primitive-cast",
+   "text": "GXSetArray(GX_VA_CLR0, (void *)lbl_1_rodata_5A0, 2U);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/REL/m674Dll/effects.c",
+     "text": "static const u16 lbl_1_rodata_5A0[2] = {761, 3360};"
+    },
+    {
+     "path": "include/dolphin/gx/GXGeometry.h",
+     "text": "void GXSetArray(GXAttr attr, void* base_ptr, u8 stride);"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/REL/m674Dll/effects.c",
+   "category": "primitive-cast",
+   "text": "GXSetArray(GX_VA_TEX0, (void *)lbl_1_rodata_780, 4U);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/REL/m674Dll/effects.c",
+     "text": "static const s16 lbl_1_rodata_780[32][2] ATTRIBUTE_ALIGN(32) = {"
+    },
+    {
+     "path": "include/dolphin/gx/GXGeometry.h",
+     "text": "void GXSetArray(GXAttr attr, void* base_ptr, u8 stride);"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/REL/m676Dll/effects.c",
+   "category": "primitive-cast",
+   "text": "GXSetArray(GX_VA_POS, (void *)lbl_1_rodata_800, 6U);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/REL/m676Dll/effects.c",
+     "text": "const M676EffectVertex lbl_1_rodata_800[32] ATTRIBUTE_ALIGN(32) = {"
+    },
+    {
+     "path": "include/dolphin/gx/GXGeometry.h",
+     "text": "void GXSetArray(GXAttr attr, void* base_ptr, u8 stride);"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/REL/m676Dll/effects.c",
+   "category": "primitive-cast",
+   "text": "GXSetArray(GX_VA_CLR0, (void *)lbl_1_rodata_6E0, 2U);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/REL/m676Dll/effects.c",
+     "text": "const u16 lbl_1_rodata_6E0[2] = {1497,597};"
+    },
+    {
+     "path": "include/dolphin/gx/GXGeometry.h",
+     "text": "void GXSetArray(GXAttr attr, void* base_ptr, u8 stride);"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/REL/m676Dll/effects.c",
+   "category": "primitive-cast",
+   "text": "GXSetArray(GX_VA_TEX0, (void *)lbl_1_rodata_8C0, 4U);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/REL/m676Dll/effects.c",
+     "text": "const M676EffectUV lbl_1_rodata_8C0[32] = {"
+    },
+    {
+     "path": "include/dolphin/gx/GXGeometry.h",
+     "text": "void GXSetArray(GXAttr attr, void* base_ptr, u8 stride);"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/gx/GXFifo.c",
+   "category": "typed-cast",
+   "text": "struct __GXFifoObj *realFifo = (struct __GXFifoObj *)fifo;",
+   "count": 7,
+   "requires": [
+    {
+     "path": "src/dolphin/gx/GXFifo.c",
+     "text": "void GXInitFifoBase(GXFifoObj *fifo, void *base, u32 size)"
+    },
+    {
+     "path": "include/dolphin/gx/GXFifo.h",
+     "text": "} GXFifoObj;"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/gx/GXFifo.c",
+   "category": "typed-cast",
+   "text": "struct __GXFifoObj *realFifo = (struct __GXFifoObj *)fifo;",
+   "count": 7,
+   "requires": [
+    {
+     "path": "src/dolphin/gx/GXFifo.c",
+     "text": "void GXInitFifoPtrs(GXFifoObj *fifo, void *readPtr, void *writePtr)"
+    },
+    {
+     "path": "include/dolphin/gx/GXFifo.h",
+     "text": "} GXFifoObj;"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/gx/GXFifo.c",
+   "category": "typed-cast",
+   "text": "struct __GXFifoObj *realFifo = (struct __GXFifoObj *)fifo;",
+   "count": 7,
+   "requires": [
+    {
+     "path": "src/dolphin/gx/GXFifo.c",
+     "text": "void GXInitFifoLimits(GXFifoObj *fifo, u32 hiWatermark, u32 loWatermark)"
+    },
+    {
+     "path": "include/dolphin/gx/GXFifo.h",
+     "text": "} GXFifoObj;"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/gx/GXFifo.c",
+   "category": "typed-cast",
+   "text": "struct __GXFifoObj *realFifo = (struct __GXFifoObj *)fifo;",
+   "count": 7,
+   "requires": [
+    {
+     "path": "src/dolphin/gx/GXFifo.c",
+     "text": "void GXSetCPUFifo(GXFifoObj *fifo)"
+    },
+    {
+     "path": "include/dolphin/gx/GXFifo.h",
+     "text": "} GXFifoObj;"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/gx/GXFifo.c",
+   "category": "typed-cast",
+   "text": "struct __GXFifoObj *realFifo = (struct __GXFifoObj *)fifo;",
+   "count": 7,
+   "requires": [
+    {
+     "path": "src/dolphin/gx/GXFifo.c",
+     "text": "void GXSetGPFifo(GXFifoObj *fifo)"
+    },
+    {
+     "path": "include/dolphin/gx/GXFifo.h",
+     "text": "} GXFifoObj;"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/gx/GXFifo.c",
+   "category": "typed-cast",
+   "text": "struct __GXFifoObj *realFifo = (struct __GXFifoObj *)fifo;",
+   "count": 7,
+   "requires": [
+    {
+     "path": "src/dolphin/gx/GXFifo.c",
+     "text": "void GXSaveCPUFifo(GXFifoObj *fifo)"
+    },
+    {
+     "path": "include/dolphin/gx/GXFifo.h",
+     "text": "} GXFifoObj;"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/gx/GXFifo.c",
+   "category": "typed-cast",
+   "text": "struct __GXFifoObj *realFifo = (struct __GXFifoObj *)fifo;",
+   "count": 7,
+   "requires": [
+    {
+     "path": "src/dolphin/gx/GXFifo.c",
+     "text": "static inline void *GXGetFifoBase(const GXFifoObj *fifo)"
+    },
+    {
+     "path": "include/dolphin/gx/GXFifo.h",
+     "text": "} GXFifoObj;"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/gx/GXFifo.c",
+   "category": "typed-cast",
+   "text": "return (GXFifoObj *)CPUFifo;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/gx/GXFifo.c",
+     "text": "GXFifoObj *GXGetCPUFifo(void)"
+    },
+    {
+     "path": "include/dolphin/gx/GXFifo.h",
+     "text": "} GXFifoObj;"
+    },
+    {
+     "path": "src/dolphin/gx/GXFifo.c",
+     "text": "static struct __GXFifoObj* CPUFifo;"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/gx/GXFifo.c",
+   "category": "typed-cast",
+   "text": "return (GXFifoObj *)GPFifo;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/gx/GXFifo.c",
+     "text": "GXFifoObj *GXGetGPFifo(void)"
+    },
+    {
+     "path": "include/dolphin/gx/GXFifo.h",
+     "text": "} GXFifoObj;"
+    },
+    {
+     "path": "src/dolphin/gx/GXFifo.c",
+     "text": "static struct __GXFifoObj* GPFifo;"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/gx/GXLight.c",
+   "category": "typed-cast",
+   "text": "GXLightObjInt* obj = (GXLightObjInt*)lt_obj;",
+   "count": 8,
+   "requires": [
+    {
+     "path": "src/dolphin/gx/GXLight.c",
+     "text": "void GXInitLightAttn(GXLightObj* lt_obj, f32 a0, f32 a1, f32 a2, f32 k0, f32 k1, f32 k2)"
+    },
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "} GXLightObj;"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/gx/GXLight.c",
+   "category": "typed-cast",
+   "text": "GXLightObjInt* obj = (GXLightObjInt*)lt_obj;",
+   "count": 8,
+   "requires": [
+    {
+     "path": "src/dolphin/gx/GXLight.c",
+     "text": "void GXInitLightAttnA(GXLightObj* lt_obj, f32 a0, f32 a1, f32 a2)"
+    },
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "} GXLightObj;"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/gx/GXLight.c",
+   "category": "typed-cast",
+   "text": "GXLightObjInt* obj = (GXLightObjInt*)lt_obj;",
+   "count": 8,
+   "requires": [
+    {
+     "path": "src/dolphin/gx/GXLight.c",
+     "text": "void GXInitLightSpot(GXLightObj* lt_obj, f32 cutoff, GXSpotFn spot_func)"
+    },
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "} GXLightObj;"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/gx/GXLight.c",
+   "category": "typed-cast",
+   "text": "GXLightObjInt* obj = (GXLightObjInt*)lt_obj;",
+   "count": 8,
+   "requires": [
+    {
+     "path": "src/dolphin/gx/GXLight.c",
+     "text": "void GXInitLightDistAttn(GXLightObj* lt_obj, f32 ref_dist, f32 ref_br, GXDistAttnFn dist_func)"
+    },
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "} GXLightObj;"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/gx/GXLight.c",
+   "category": "typed-cast",
+   "text": "GXLightObjInt* obj = (GXLightObjInt*)lt_obj;",
+   "count": 8,
+   "requires": [
+    {
+     "path": "src/dolphin/gx/GXLight.c",
+     "text": "void GXInitLightPos(GXLightObj* lt_obj, f32 x, f32 y, f32 z)"
+    },
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "} GXLightObj;"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/gx/GXLight.c",
+   "category": "typed-cast",
+   "text": "GXLightObjInt* obj = (GXLightObjInt*)lt_obj;",
+   "count": 8,
+   "requires": [
+    {
+     "path": "src/dolphin/gx/GXLight.c",
+     "text": "void GXInitLightDir(GXLightObj* lt_obj, f32 nx, f32 ny, f32 nz)"
+    },
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "} GXLightObj;"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/gx/GXLight.c",
+   "category": "typed-cast",
+   "text": "GXLightObjInt* obj = (GXLightObjInt*)lt_obj;",
+   "count": 8,
+   "requires": [
+    {
+     "path": "src/dolphin/gx/GXLight.c",
+     "text": "void GXInitSpecularDir(GXLightObj* lt_obj, f32 nx, f32 ny, f32 nz)"
+    },
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "} GXLightObj;"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/gx/GXLight.c",
+   "category": "typed-cast",
+   "text": "GXLightObjInt* obj = (GXLightObjInt*)lt_obj;",
+   "count": 8,
+   "requires": [
+    {
+     "path": "src/dolphin/gx/GXLight.c",
+     "text": "void GXInitLightColor(GXLightObj* lt_obj, GXColor color)"
+    },
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "} GXLightObj;"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/gx/GXLight.c",
+   "category": "typed-cast",
+   "text": "const GXLightObjInt* obj = (const GXLightObjInt*)lt_obj;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/gx/GXLight.c",
+     "text": "void GXLoadLightObjImm(const GXLightObj* lt_obj, GXLightID light)"
+    },
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "} GXLightObj;"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/gx/GXTexture.c",
+   "category": "typed-cast",
+   "text": "__GXTexObjInt *t = (__GXTexObjInt *)obj;",
+   "count": 4,
+   "requires": [
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "void GXInitTexObj(GXTexObj *obj, void *image_ptr, u16 width, u16 height, GXTexFmt format,"
+    },
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "} GXTexObj;"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/gx/GXTexture.c",
+   "category": "typed-cast",
+   "text": "__GXTexObjInt *t = (__GXTexObjInt *)obj;",
+   "count": 4,
+   "requires": [
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "void GXInitTexObj(GXTexObj *obj, void *image_ptr, u16 width, u16 height, GXTexFmt format,"
+    },
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "} GXTexObj;"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/gx/GXTexture.c",
+   "category": "typed-cast",
+   "text": "__GXTexObjInt *t = (__GXTexObjInt *)obj;",
+   "count": 4,
+   "requires": [
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "void GXInitTexObjLOD(GXTexObj *obj, GXTexFilter min_filt, GXTexFilter mag_filt, f32 min_lod,"
+    },
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "} GXTexObj;"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/gx/GXTexture.c",
+   "category": "typed-cast",
+   "text": "__GXTexObjInt *t = (__GXTexObjInt *)obj;",
+   "count": 4,
+   "requires": [
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "void GXLoadTexObjPreLoaded(const GXTexObj *obj, const GXTexRegion *region, GXTexMapID id)"
+    },
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "} GXTexObj;"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/gx/GXTexture.c",
+   "category": "typed-cast",
+   "text": "__GXTlutObjInt *t = (__GXTlutObjInt *)tlut_obj;",
+   "count": 2,
+   "requires": [
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "void GXInitTlutObj(GXTlutObj *tlut_obj, void *lut, GXTlutFmt fmt, u16 n_entries)"
+    },
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "} GXTlutObj;"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/gx/GXTexture.c",
+   "category": "typed-cast",
+   "text": "__GXTlutObjInt *t = (__GXTlutObjInt *)tlut_obj;",
+   "count": 2,
+   "requires": [
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "void GXLoadTlut(const GXTlutObj *tlut_obj, u32 tlut_name)"
+    },
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "} GXTlutObj;"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OSAudioSystem.c",
+   "category": "cast-offset",
+   "text": "memcpy((u8 *)OSGetArenaHi() - 128, __DSPWorkBuffer, 128);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os.h",
+     "text": "void* OSGetArenaHi(void);"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OSAudioSystem.c",
+   "category": "cast-offset",
+   "text": "memcpy(__DSPWorkBuffer, (u8 *)OSGetArenaHi() - 128, 128);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os.h",
+     "text": "void* OSGetArenaHi(void);"
+    }
+   ],
+   "basis": "SDK or MSL interface checked against the July 2004 SDK debugging information"
+  },
+  {
+   "class": "addendum",
+   "path": "include/REL/m657Dll.h",
+   "category": "duplicate-record",
+   "detail": "M657Work: the same 9 fields as M659Work in include/REL/m659/typed-context.h",
+   "basis": "field order differs: retail stores the 30-frame timer at 0x18 in M657 and at 0x10 in M659"
+  },
+  {
+   "class": "addendum",
+   "path": "include/REL/m659/typed-context.h",
+   "category": "duplicate-record",
+   "detail": "M659Work: the same 9 fields as M657Work in include/REL/m657Dll.h",
+   "basis": "field order differs: retail stores the 30-frame timer at 0x18 in M657 and at 0x10 in M659"
+  },
+  {
+   "class": "addendum",
+   "path": "include/REL/m658dll/recovered.h",
+   "category": "duplicate-record",
+   "detail": "M658ResourceEntry: the same 5 fields as M667ModelDescription in include/REL/m667dll/recovered.h, M642ResourceRow in src/REL/m642dll/resource.c",
+   "basis": "end marker 9 against 8 (retail compares at 0x5E7C, 0x7384, 0x8064); the 0xC halfword means different things"
+  },
+  {
+   "class": "addendum",
+   "path": "include/REL/m667dll/recovered.h",
+   "category": "duplicate-record",
+   "detail": "M667ModelDescription: the same 5 fields as M658ResourceEntry in include/REL/m658dll/recovered.h, M642ResourceRow in src/REL/m642dll/resource.c",
+   "basis": "end marker 9 against 8 (retail compares at 0x5E7C, 0x7384, 0x8064); the 0xC halfword means different things"
+  },
+  {
+   "class": "addendum",
+   "path": "src/REL/m642dll/resource.c",
+   "category": "duplicate-record",
+   "detail": "M642ResourceRow: the same 5 fields as M658ResourceEntry in include/REL/m658dll/recovered.h, M667ModelDescription in include/REL/m667dll/recovered.h",
+   "basis": "end marker 9 against 8 (retail compares at 0x5E7C, 0x7384, 0x8064); the 0xC halfword means different things"
+  },
+  {
+   "class": "addendum",
+   "path": "include/REL/m660dll/grid.h",
+   "category": "duplicate-record",
+   "detail": "M660Grid: the same 8 fields as W01_GATE_WORK in src/REL/w01Dll/world01.c",
+   "basis": "grid counts against model ids and a board space id (retail stores at 0x124F8, 0x12580, 0x125D4, 0x12608)"
+  },
+  {
+   "class": "addendum",
+   "path": "src/REL/w01Dll/world01.c",
+   "category": "duplicate-record",
+   "detail": "W01_GATE_WORK: the same 8 fields as M660Grid in include/REL/m660dll/grid.h",
+   "basis": "grid counts against model ids and a board space id (retail stores at 0x124F8, 0x12580, 0x125D4, 0x12608)"
+  },
+  {
+   "class": "addendum",
+   "path": "include/game/msm_data.h",
+   "category": "duplicate-record",
+   "detail": "MSM_AUXPARAM_REVERBHI: the same 7 fields as MSM_AUXPARAM_REVERBSTD in include/game/msm_data.h",
+   "absent": [
+    {
+     "path": "include/game/msm_data.h",
+     "pattern": "\\bcrosstalk\\b"
+    }
+   ],
+   "basis": "the MusyX SDK's two reverb types; retail HI reads 0x1C where STD does not"
+  },
+  {
+   "class": "addendum",
+   "path": "include/game/msm_data.h",
+   "category": "duplicate-record",
+   "detail": "MSM_AUXPARAM_REVERBSTD: the same 7 fields as MSM_AUXPARAM_REVERBHI in include/game/msm_data.h",
+   "absent": [
+    {
+     "path": "include/game/msm_data.h",
+     "pattern": "\\bcrosstalk\\b"
+    }
+   ],
+   "basis": "the MusyX SDK's two reverb types; retail HI reads 0x1C where STD does not"
+  }
+ ]
+}

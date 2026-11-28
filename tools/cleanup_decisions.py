@@ -11,7 +11,9 @@ Two kinds of coverage:
   the raw hex number and raw hex initializer rules; sound ids no header names);
 - by source form, the forms the pinned audit admits under a decision but an older vendored audit may still list:
   `ASSERT(FALSE);` directly under a case label or as the only statement of an if or else body, and a call of a
-  file's empty static inline debug hook with the value retail evaluates.
+  file's empty static inline debug hook with the value retail evaluates;
+- by bound site, the sites a ruling accepted one by one (cleanup_exceptions.json): each is tied to its file, its
+  source text and the declarations the ruling checked, and opens again when any of them changes.
 
 Audit sites carry their rule as "_rule" until `apply` reads it and removes it, so the published sites keep their
 shape; every site gains "status", and decided ones "decision".
@@ -19,6 +21,7 @@ shape; every site gains "status", and decided ones "decision".
 
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 from typing import Dict, Iterable, List, Mapping, Optional, Sequence
@@ -78,6 +81,14 @@ DECISIONS: Sequence[Mapping[str, str]] = (
         "record": "decisions/20261023-debug-hook-register-conversion.json",
         "summary": "A value retail evaluates and drops is passed to an empty static inline debug hook (the user's "
                    "14 Oct \"Allow it\").",
+    },
+    {
+        "id": "dossier-ruling",
+        "label": "Required conversions and distinct records",
+        "date": "2026-11-28",
+        "record": "decisions/20261128-dossier-ruling.json",
+        "summary": "Site by site: a conversion a Nintendo SDK or MSL interface requires, checked against the SDK's "
+                   "debugging information, and records retail proves distinct although their fields match.",
     },
 )
 DECISION_BY_ID = {decision["id"]: decision for decision in DECISIONS}
@@ -353,15 +364,72 @@ def debug_hook_call(text: str, lines: Sequence[str], index: int) -> bool:
     return bool(call) and call.group(1) in set(HOOK_DEFINITION.findall(text))
 
 
+EXCEPTIONS_FILE = Path(__file__).with_name("cleanup_exceptions.json")
+
+
+def load_exceptions(path: Path = EXCEPTIONS_FILE) -> Dict[tuple, List[dict]]:
+    """The ruling's bound sites, keyed by (path, category)."""
+    if not path.is_file():
+        return {}
+    document = json.loads(path.read_text(encoding="utf-8"))
+    rows: Dict[tuple, List[dict]] = {}
+    for row in document["rows"]:
+        rows.setdefault((row["path"], row["category"]), []).append(row)
+    return rows
+
+
+def _stripped_lines(path: str, sources: Mapping[str, str], cache: Dict[str, List[str]]) -> Optional[List[str]]:
+    if path not in cache:
+        text = sources.get(path)
+        cache[path] = None if text is None else [line.strip() for line in text.split("\n")]
+    return cache[path]
+
+
+def bound_site(site: Mapping[str, object], sources: Mapping[str, str], exceptions: Mapping[tuple, List[dict]],
+               cache: Dict[str, List[str]]) -> bool:
+    """Whether a row of the ruling still covers `site`: same file and category, and its source text (or, for a
+    record, its finding) unchanged; the file holding that text as many times as when the ruling read it; every
+    declaration the ruling checked still present; and no forbidden text present."""
+    path = str(site.get("path") or "")
+    rows = exceptions.get((path, site.get("category")))
+    if not rows:
+        return False
+    lines = _stripped_lines(path, sources, cache)
+    if lines is None:
+        return False
+    index = int(site.get("line") or 0) - 1
+    line = lines[index] if 0 <= index < len(lines) else None
+    for row in rows:
+        if "detail" in row:
+            if not str(site.get("detail") or "").startswith(row["detail"]):
+                continue
+        elif line != row["text"] or lines.count(row["text"]) != row["count"]:
+            continue
+        required = row.get("requires", [])
+        if any(row_text["text"] not in (_stripped_lines(row_text["path"], sources, cache) or [])
+               for row_text in required):
+            continue
+        if any(re.search(rule["pattern"], sources.get(rule["path"], "")) for rule in row.get("absent", [])):
+            continue
+        return True
+    return False
+
+
 def classify(site: Mapping[str, object], sources: Mapping[str, str],
              lines_of: Optional[Dict[str, List[str]]] = None,
              fields_of: Optional[Dict[str, Dict[int, str]]] = None,
              readers: Optional[Dict[str, bool]] = None,
-             unread: Optional[Mapping[str, Sequence[str]]] = None) -> Optional[str]:
+             unread: Optional[Mapping[str, Sequence[str]]] = None,
+             exceptions: Optional[Mapping[tuple, List[dict]]] = None,
+             stripped: Optional[Dict[str, List[str]]] = None) -> Optional[str]:
     """The id of the decision covering `site`, or None (open)."""
     by_rule = RULE_DECISIONS.get(str(site.get("_rule") or ""))
     if by_rule:
         return by_rule
+    if exceptions is None:
+        exceptions = load_exceptions()
+    if bound_site(site, sources, exceptions, stripped if stripped is not None else {}):
+        return "dossier-ruling"
     category = site.get("category")
     if category != "invented-assert" and category not in HOOK_CATEGORIES + FIELD_CATEGORIES:
         return None
@@ -403,8 +471,10 @@ def apply(sites: Iterable[dict], sources: Mapping[str, str]) -> None:
     fields_of: Dict[str, Dict[int, str]] = {}
     readers: Dict[str, bool] = {}
     unread = unread_field_names(sources)
+    exceptions = load_exceptions()
+    stripped: Dict[str, List[str]] = {}
     for site in sites:
-        decision = classify(site, sources, lines_of, fields_of, readers, unread)
+        decision = classify(site, sources, lines_of, fields_of, readers, unread, exceptions, stripped)
         site.pop("_rule", None)
         site["status"] = DECIDED if decision else OPEN
         if decision:
@@ -441,7 +511,10 @@ METHODOLOGY_NOTE = ("Every site has a status: decided when a recorded user decis
                     "Decided kinds: hex numbers (hex stays hex), sound ids no header names, ASSERT(FALSE) under a "
                     "do-nothing case or as an -O0 if-body, the debug hook for a dropped evaluation, and offset-named "
                     "field declarations with a never-read comment and no reader under the harness fields check, "
-                    "with the plain stores to those fields.")
+                    "with the plain stores to those fields, and the sites the 28 Nov ruling accepted one by one: "
+                    "conversions a Nintendo SDK or MSL interface requires, and records retail proves distinct. "
+                    "Each of those is bound to its source text and the declarations checked, and opens again "
+                    "when they change.")
 
 
 __all__ = ["DECISIONS", "RULE_DECISIONS", "apply", "classify", "summary", "METHODOLOGY_NOTE", "OPEN", "DECIDED"]
