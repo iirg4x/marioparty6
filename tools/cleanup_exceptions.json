@@ -12636,6 +12636,3330 @@
   },
   {
    "class": "A",
+   "path": "src/dolphin/ar/ar.c",
+   "category": "primitive-cast",
+   "text": "test_data = (u32*)(OSRoundUp32B((u32)(test_data_pad)));",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/ar/ar.c",
+     "text": "u32* test_data;"
+    }
+   ],
+   "basis": "test_data, unsigned long *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/ar/ar.c",
+   "category": "primitive-cast",
+   "text": "dummy_data = (u32*)(OSRoundUp32B((u32)(dummy_data_pad)));",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/ar/ar.c",
+     "text": "u32* dummy_data;"
+    }
+   ],
+   "basis": "dummy_data, unsigned long *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/ar/ar.c",
+   "category": "primitive-cast",
+   "text": "buffer = (u32*)(OSRoundUp32B((u32)(buffer_pad)));",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/ar/ar.c",
+     "text": "u32* buffer;"
+    }
+   ],
+   "basis": "buffer, unsigned long *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/ar/ar.c",
+   "category": "primitive-cast",
+   "text": "save1 = (u32*)(OSRoundUp32B((u32)(save_pad_1)));",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/ar/ar.c",
+     "text": "u32* save1;"
+    }
+   ],
+   "basis": "save1, unsigned long *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/ar/ar.c",
+   "category": "primitive-cast",
+   "text": "save2 = (u32*)(OSRoundUp32B((u32)(save_pad_2)));",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/ar/ar.c",
+     "text": "u32* save2;"
+    }
+   ],
+   "basis": "save2, unsigned long *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/ar/ar.c",
+   "category": "primitive-cast",
+   "text": "save3 = (u32*)(OSRoundUp32B((u32)(save_pad_3)));",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/ar/ar.c",
+     "text": "u32* save3;"
+    }
+   ],
+   "basis": "save3, unsigned long *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/ar/ar.c",
+   "category": "primitive-cast",
+   "text": "save4 = (u32*)(OSRoundUp32B((u32)(save_pad_4)));",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/ar/ar.c",
+     "text": "u32* save4;"
+    }
+   ],
+   "basis": "save4, unsigned long *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/ar/ar.c",
+   "category": "primitive-cast",
+   "text": "save5 = (u32*)(OSRoundUp32B((u32)(save_pad_5)));",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/ar/ar.c",
+     "text": "u32* save5;"
+    }
+   ],
+   "basis": "save5, unsigned long *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/ar/ar.c",
+   "category": "primitive-cast",
+   "text": "memset((void*)buffer, 0, 0x20);",
+   "count": 5,
+   "requires": [
+    {
+     "path": "src/dolphin/ar/ar.c",
+     "text": "u32* buffer;"
+    }
+   ],
+   "basis": "buffer, unsigned long *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/card/CARDBlock.c",
+   "category": "cast-offset",
+   "text": "fat0 = (u16 *)((u8 *)card->workArea + 3 * CARD_SYSTEM_BLOCK_SIZE);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "#define CARD_SYSTEM_BLOCK_SIZE (8 * 1024u)"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "BOOL attached;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback apiCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback eraseCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback exiCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback extCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback txCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback unlockCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback xferCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDDir* currentDir;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDFileInfo* fileInfo;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "DSPTaskInfo task;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "OSAlarm alarm;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "OSThreadQueue threadQueue;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "const DVDDiskID* diskID;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int formatStep;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int mountStep;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int repeat;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int retry;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 cmdlen;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 latency;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 result;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 sectorSize;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 xferred;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "typedef struct CARDControl {"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 cBlock;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 freeNo;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 pageSize;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 size;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 startBlock;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 vendorID;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16* currentFat;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 addr;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 cid;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 scramble;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 cmd[9];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 id[12];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "void* buffer;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "void* workArea;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "vu32 mode;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "} CARDControl;"
+    },
+    {
+     "path": "src/dolphin/card/CARDBlock.c",
+     "text": "CARDControl *card;"
+    },
+    {
+     "path": "src/dolphin/card/CARDBlock.c",
+     "text": "u16 *fat0;"
+    }
+   ],
+   "basis": "CARDControl.workArea, void *; fat0, unsigned short *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/card/CARDBlock.c",
+   "category": "cast-offset",
+   "text": "fat1 = (u16 *)((u8 *)card->workArea + 4 * CARD_SYSTEM_BLOCK_SIZE);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "#define CARD_SYSTEM_BLOCK_SIZE (8 * 1024u)"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "BOOL attached;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback apiCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback eraseCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback exiCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback extCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback txCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback unlockCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback xferCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDDir* currentDir;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDFileInfo* fileInfo;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "DSPTaskInfo task;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "OSAlarm alarm;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "OSThreadQueue threadQueue;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "const DVDDiskID* diskID;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int formatStep;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int mountStep;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int repeat;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int retry;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 cmdlen;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 latency;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 result;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 sectorSize;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 xferred;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "typedef struct CARDControl {"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 cBlock;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 freeNo;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 pageSize;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 size;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 startBlock;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 vendorID;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16* currentFat;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 addr;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 cid;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 scramble;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 cmd[9];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 id[12];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "void* buffer;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "void* workArea;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "vu32 mode;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "} CARDControl;"
+    },
+    {
+     "path": "src/dolphin/card/CARDBlock.c",
+     "text": "CARDControl *card;"
+    },
+    {
+     "path": "src/dolphin/card/CARDBlock.c",
+     "text": "u16 *fat1;"
+    }
+   ],
+   "basis": "CARDControl.workArea, void *; fat1, unsigned short *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/card/CARDCheck.c",
+   "category": "deref-cast",
+   "text": "rand = *(OSTime *)&id->serial[12];",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "typedef struct CARDID {"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 checkSum;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 checkSumInv;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 deviceID;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 encode; // character set -- 0: S-JIS, 1: ANSI"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 size;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 padding[512 - 32 - 5 * 2];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 serial[32]; // flashID[12] + timebase[8] + counterBias[4] + language[4] + XXX[4]"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "} CARDID;"
+    },
+    {
+     "path": "include/dolphin/os.h",
+     "text": "typedef s64 OSTime;"
+    },
+    {
+     "path": "include/dolphin/types.h",
+     "text": "typedef signed long long int s64;"
+    },
+    {
+     "path": "src/dolphin/card/CARDCheck.c",
+     "text": "CARDID *id;"
+    }
+   ],
+   "basis": "CARDID.serial, unsigned char[32]"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/card/CARDCheck.c",
+   "category": "typed-cast",
+   "text": "dir[i] = (CARDDir *)((u8 *)card->workArea + (1 + i) * CARD_SYSTEM_BLOCK_SIZE);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "BOOL attached;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback apiCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback eraseCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback exiCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback extCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback txCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback unlockCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback xferCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDDir* currentDir;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDFileInfo* fileInfo;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "DSPTaskInfo task;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "OSAlarm alarm;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "OSThreadQueue threadQueue;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "const DVDDiskID* diskID;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int formatStep;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int mountStep;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int repeat;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int retry;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 cmdlen;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 latency;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 result;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 sectorSize;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 xferred;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "typedef struct CARDControl {"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "typedef struct CARDDir {"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 cBlock;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 freeNo;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 iconFormat;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 iconSpeed;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 length;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 pageSize;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 size;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 startBlock;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 vendorID;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16* currentFat;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 addr;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 cid;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 commentAddr; // 0xffffffff if not used"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 iconAddr; // 0xffffffff if not used"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 scramble;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 time; // seconds since 01/01/2000 midnight"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 _padding0;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 _padding1[2];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 bannerFormat;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 cmd[9];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 company[2];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 copyTimes;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 fileName[CARD_FILENAME_MAX];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 gameName[4];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 id[12];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 permission;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "void* buffer;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "void* workArea;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "vu32 mode;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "} CARDControl;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "} CARDDir;"
+    },
+    {
+     "path": "src/dolphin/card/CARDCheck.c",
+     "text": "CARDDir *dir[2];"
+    },
+    {
+     "path": "src/dolphin/card/CARDCheck.c",
+     "text": "static s32 VerifyDir(CARDControl *card, int *pcurrent)"
+    }
+   ],
+   "basis": "CARDControl.workArea, void *; dir, CARDDir *[2]"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/card/CARDCheck.c",
+   "category": "primitive-cast",
+   "text": "fatp = fat[i] = (u16 *)((u8 *)card->workArea + (3 + i) * CARD_SYSTEM_BLOCK_SIZE);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "BOOL attached;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback apiCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback eraseCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback exiCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback extCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback txCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback unlockCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback xferCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDDir* currentDir;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDFileInfo* fileInfo;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "DSPTaskInfo task;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "OSAlarm alarm;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "OSThreadQueue threadQueue;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "const DVDDiskID* diskID;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int formatStep;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int mountStep;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int repeat;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int retry;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 cmdlen;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 latency;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 result;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 sectorSize;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 xferred;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "typedef struct CARDControl {"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 cBlock;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 freeNo;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 pageSize;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 size;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 startBlock;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 vendorID;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16* currentFat;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 addr;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 cid;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 scramble;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 cmd[9];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 id[12];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "void* buffer;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "void* workArea;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "vu32 mode;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "} CARDControl;"
+    },
+    {
+     "path": "src/dolphin/card/CARDCheck.c",
+     "text": "static s32 VerifyFAT(CARDControl *card, int *pcurrent)"
+    },
+    {
+     "path": "src/dolphin/card/CARDCheck.c",
+     "text": "u16 *fat[2];"
+    },
+    {
+     "path": "src/dolphin/card/CARDCheck.c",
+     "text": "u16 *fatp;"
+    }
+   ],
+   "basis": "CARDControl.workArea, void *; fat, unsigned short *[2]; fatp, unsigned short *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/card/CARDDir.c",
+   "category": "typed-cast",
+   "text": "CARDDir *dir0 = (CARDDir *)((u8 *)card->workArea + CARD_SYSTEM_BLOCK_SIZE);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "BOOL attached;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback apiCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback eraseCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback exiCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback extCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback txCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback unlockCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback xferCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDDir* currentDir;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDFileInfo* fileInfo;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "DSPTaskInfo task;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "OSAlarm alarm;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "OSThreadQueue threadQueue;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "const DVDDiskID* diskID;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int formatStep;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int mountStep;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int repeat;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int retry;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 cmdlen;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 latency;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 result;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 sectorSize;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 xferred;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "typedef struct CARDControl {"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "typedef struct CARDDir {"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 cBlock;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 freeNo;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 iconFormat;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 iconSpeed;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 length;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 pageSize;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 size;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 startBlock;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 vendorID;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16* currentFat;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 addr;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 cid;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 commentAddr; // 0xffffffff if not used"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 iconAddr; // 0xffffffff if not used"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 scramble;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 time; // seconds since 01/01/2000 midnight"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 _padding0;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 _padding1[2];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 bannerFormat;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 cmd[9];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 company[2];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 copyTimes;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 fileName[CARD_FILENAME_MAX];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 gameName[4];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 id[12];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 permission;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "void* buffer;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "void* workArea;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "vu32 mode;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "} CARDControl;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "} CARDDir;"
+    },
+    {
+     "path": "src/dolphin/card/CARDDir.c",
+     "text": "CARDControl *card;"
+    },
+    {
+     "path": "src/dolphin/card/CARDDir.c",
+     "text": "CARDDir *dir0 = (CARDDir *)((u8 *)card->workArea + CARD_SYSTEM_BLOCK_SIZE);"
+    }
+   ],
+   "basis": "CARDControl.workArea, void *; dir0, CARDDir *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/card/CARDDir.c",
+   "category": "cast-offset",
+   "text": "CARDDir *dir1 = (CARDDir *)((u8 *)card->workArea + 2 * CARD_SYSTEM_BLOCK_SIZE);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "#define CARD_SYSTEM_BLOCK_SIZE (8 * 1024u)"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "BOOL attached;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback apiCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback eraseCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback exiCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback extCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback txCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback unlockCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback xferCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDDir* currentDir;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDFileInfo* fileInfo;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "DSPTaskInfo task;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "OSAlarm alarm;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "OSThreadQueue threadQueue;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "const DVDDiskID* diskID;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int formatStep;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int mountStep;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int repeat;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int retry;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 cmdlen;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 latency;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 result;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 sectorSize;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 xferred;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "typedef struct CARDControl {"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "typedef struct CARDDir {"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 cBlock;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 freeNo;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 iconFormat;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 iconSpeed;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 length;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 pageSize;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 size;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 startBlock;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 vendorID;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16* currentFat;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 addr;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 cid;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 commentAddr; // 0xffffffff if not used"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 iconAddr; // 0xffffffff if not used"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 scramble;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 time; // seconds since 01/01/2000 midnight"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 _padding0;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 _padding1[2];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 bannerFormat;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 cmd[9];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 company[2];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 copyTimes;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 fileName[CARD_FILENAME_MAX];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 gameName[4];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 id[12];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 permission;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "void* buffer;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "void* workArea;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "vu32 mode;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "} CARDControl;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "} CARDDir;"
+    },
+    {
+     "path": "src/dolphin/card/CARDDir.c",
+     "text": "CARDControl *card;"
+    },
+    {
+     "path": "src/dolphin/card/CARDDir.c",
+     "text": "CARDDir *dir1 = (CARDDir *)((u8 *)card->workArea + 2 * CARD_SYSTEM_BLOCK_SIZE);"
+    }
+   ],
+   "basis": "CARDControl.workArea, void *; dir1, CARDDir *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/card/CARDNet.c",
+   "category": "deref-cast",
+   "text": "code ^= *(u64 *)&id->serial[sizeof(u64) * i];",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "typedef struct CARDID {"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 checkSum;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 checkSumInv;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 deviceID;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 encode; // character set -- 0: S-JIS, 1: ANSI"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 size;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 padding[512 - 32 - 5 * 2];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 serial[32]; // flashID[12] + timebase[8] + counterBias[4] + language[4] + XXX[4]"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "} CARDID;"
+    },
+    {
+     "path": "include/dolphin/types.h",
+     "text": "typedef unsigned long long int u64;"
+    },
+    {
+     "path": "src/dolphin/card/CARDNet.c",
+     "text": "CARDID *id;"
+    }
+   ],
+   "basis": "CARDID.serial, unsigned char[32]"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/card/CARDOpen.c",
+   "category": "primitive-cast",
+   "text": "entName = (char *)ent->fileName;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "typedef struct CARDDir {"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 iconFormat;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 iconSpeed;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 length;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 startBlock;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 commentAddr; // 0xffffffff if not used"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 iconAddr; // 0xffffffff if not used"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 time; // seconds since 01/01/2000 midnight"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 _padding0;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 _padding1[2];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 bannerFormat;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 company[2];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 copyTimes;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 fileName[CARD_FILENAME_MAX];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 gameName[4];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 permission;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "} CARDDir;"
+    },
+    {
+     "path": "src/dolphin/card/CARDOpen.c",
+     "text": "BOOL __CARDCompareFileName(CARDDir *ent, const char *fileName)"
+    },
+    {
+     "path": "src/dolphin/card/CARDOpen.c",
+     "text": "char *entName;"
+    }
+   ],
+   "basis": "CARDDir.fileName, unsigned char[32]; entName, char *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/card/CARDUnlock.c",
+   "category": "primitive-cast",
+   "text": "dp = (u32 *)rbuf;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/card/CARDUnlock.c",
+     "text": "u32 *dp;"
+    },
+    {
+     "path": "src/dolphin/card/CARDUnlock.c",
+     "text": "u8 rbuf[64];"
+    }
+   ],
+   "basis": "rbuf, unsigned char[64]; dp, unsigned long *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/card/CARDUnlock.c",
+   "category": "deref-cast",
+   "text": "*(u32 *)&input[0] = para2A;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/card/CARDUnlock.c",
+     "text": "u8 *input;"
+    }
+   ],
+   "basis": "input, unsigned char *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/card/CARDUnlock.c",
+   "category": "deref-cast",
+   "text": "*(u32 *)&input[4] = para2B;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/card/CARDUnlock.c",
+     "text": "u8 *input;"
+    }
+   ],
+   "basis": "input, unsigned char *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/card/CARDUnlock.c",
+   "category": "deref-cast",
+   "text": "Ans2 = *(u32 *)output;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/card/CARDUnlock.c",
+     "text": "u8 *output;"
+    }
+   ],
+   "basis": "output, unsigned char *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/dvd/dvdfs.c",
+   "category": "primitive-cast",
+   "text": "FstStringStart = (char*)&(FstStart[MaxEntryNum]);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/dvd/dvdfs.c",
+     "text": "static FSTEntry* FstStart;"
+    },
+    {
+     "path": "src/dolphin/dvd/dvdfs.c",
+     "text": "static char* FstStringStart;"
+    },
+    {
+     "path": "src/dolphin/dvd/dvdfs.c",
+     "text": "typedef struct FSTEntry FSTEntry;"
+    }
+   ],
+   "basis": "FstStart, FSTEntry *; FstStringStart, char *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/dvd/dvdfs.c",
+   "category": "typed-cast",
+   "text": "fileInfo = (DVDFileInfo*)block;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/dvd.h",
+     "text": "typedef struct DVDCommandBlock DVDCommandBlock;"
+    },
+    {
+     "path": "include/dolphin/dvd.h",
+     "text": "typedef struct DVDFileInfo DVDFileInfo;"
+    },
+    {
+     "path": "src/dolphin/dvd/dvdfs.c",
+     "text": "DVDFileInfo* fileInfo;"
+    },
+    {
+     "path": "src/dolphin/dvd/dvdfs.c",
+     "text": "static void cbForReadAsync(s32 result, DVDCommandBlock* block) {"
+    }
+   ],
+   "basis": "block, DVDCommandBlock *; fileInfo, DVDFileInfo *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/dvd/dvdfs.c",
+   "category": "typed-cast",
+   "text": "state = ((volatile DVDCommandBlock*)block)->state;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/dvd.h",
+     "text": "typedef struct DVDCommandBlock DVDCommandBlock;"
+    },
+    {
+     "path": "src/dolphin/dvd/dvdfs.c",
+     "text": "DVDCommandBlock* block;"
+    }
+   ],
+   "basis": "block, DVDCommandBlock *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/dvd/dvdqueue.c",
+   "category": "typed-cast",
+   "text": "q = (DVDCommandBlock*)&(WaitingQueue[i]);",
+   "count": 3,
+   "requires": [
+    {
+     "path": "include/dolphin/dvd.h",
+     "text": "typedef struct DVDCommandBlock DVDCommandBlock;"
+    },
+    {
+     "path": "src/dolphin/dvd/dvdqueue.c",
+     "text": "DVDCommandBlock* next;"
+    },
+    {
+     "path": "src/dolphin/dvd/dvdqueue.c",
+     "text": "DVDCommandBlock* prev;"
+    },
+    {
+     "path": "src/dolphin/dvd/dvdqueue.c",
+     "text": "DVDCommandBlock* q;"
+    },
+    {
+     "path": "src/dolphin/dvd/dvdqueue.c",
+     "text": "static DVDQueue WaitingQueue[MAX_QUEUES];"
+    },
+    {
+     "path": "src/dolphin/dvd/dvdqueue.c",
+     "text": "typedef struct {"
+    },
+    {
+     "path": "src/dolphin/dvd/dvdqueue.c",
+     "text": "} DVDQueue;"
+    }
+   ],
+   "basis": "WaitingQueue, struct[4]; q, DVDCommandBlock *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/dvd/dvdqueue.c",
+   "category": "typed-cast",
+   "text": "q = (DVDCommandBlock*)&(WaitingQueue[prio]);",
+   "count": 2,
+   "requires": [
+    {
+     "path": "include/dolphin/dvd.h",
+     "text": "typedef struct DVDCommandBlock DVDCommandBlock;"
+    },
+    {
+     "path": "src/dolphin/dvd/dvdqueue.c",
+     "text": "DVDCommandBlock* next;"
+    },
+    {
+     "path": "src/dolphin/dvd/dvdqueue.c",
+     "text": "DVDCommandBlock* prev;"
+    },
+    {
+     "path": "src/dolphin/dvd/dvdqueue.c",
+     "text": "DVDCommandBlock* q;"
+    },
+    {
+     "path": "src/dolphin/dvd/dvdqueue.c",
+     "text": "static DVDQueue WaitingQueue[MAX_QUEUES];"
+    },
+    {
+     "path": "src/dolphin/dvd/dvdqueue.c",
+     "text": "typedef struct {"
+    },
+    {
+     "path": "src/dolphin/dvd/dvdqueue.c",
+     "text": "} DVDQueue;"
+    }
+   ],
+   "basis": "WaitingQueue, struct[4]; q, DVDCommandBlock *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/exi/EXIUart.c",
+   "category": "primitive-cast",
+   "text": "for (ptr = buf; ptr - (char *)buf < len; ptr++) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/exi/EXIUart.c",
+     "text": "u32 WriteUARTN(void *buf, unsigned long len)"
+    }
+   ],
+   "basis": "buf, void *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/gx/GXFifo.c",
+   "category": "primitive-cast",
+   "text": "realFifo->count = (u8 *)writePtr - (u8 *)readPtr;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/gx/GXPriv.h",
+     "text": "s32 count;"
+    },
+    {
+     "path": "include/dolphin/gx/GXPriv.h",
+     "text": "struct __GXFifoObj {"
+    },
+    {
+     "path": "src/dolphin/gx/GXFifo.c",
+     "text": "struct __GXFifoObj *realFifo = (struct __GXFifoObj *)fifo;"
+    },
+    {
+     "path": "src/dolphin/gx/GXFifo.c",
+     "text": "void GXInitFifoPtrs(GXFifoObj *fifo, void *readPtr, void *writePtr)"
+    }
+   ],
+   "basis": "writePtr, void *; __GXFifoObj.count, long"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/gx/GXFifo.c",
+   "category": "primitive-cast",
+   "text": "realFifo->count = (u8 *)realFifo->wrPtr - (u8 *)realFifo->rdPtr;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/gx/GXPriv.h",
+     "text": "s32 count;"
+    },
+    {
+     "path": "include/dolphin/gx/GXPriv.h",
+     "text": "struct __GXFifoObj {"
+    },
+    {
+     "path": "include/dolphin/gx/GXPriv.h",
+     "text": "void *rdPtr;"
+    },
+    {
+     "path": "include/dolphin/gx/GXPriv.h",
+     "text": "void *wrPtr;"
+    },
+    {
+     "path": "src/dolphin/gx/GXFifo.c",
+     "text": "void __GXSaveCPUFifoAux(struct __GXFifoObj *realFifo)"
+    }
+   ],
+   "basis": "__GXFifoObj.wrPtr, void *; __GXFifoObj.count, long"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/gx/GXPixel.c",
+   "category": "deref-cast",
+   "text": "a_hex = *(u32 *)&a;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/gx/GXPixel.c",
+     "text": "f32 a;"
+    }
+   ],
+   "basis": "a, float"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/gx/GXPixel.c",
+   "category": "deref-cast",
+   "text": "c_hex = *(u32 *)&c;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/gx/GXPixel.c",
+     "text": "f32 c;"
+    }
+   ],
+   "basis": "c, float"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/gx/GXTev.c",
+   "category": "primitive-cast",
+   "text": "ctmp = (u32*)TEVCOpTableST0 + mode;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/gx/GXEnum.h",
+     "text": "GX_BLEND,"
+    },
+    {
+     "path": "include/dolphin/gx/GXEnum.h",
+     "text": "GX_DECAL,"
+    },
+    {
+     "path": "include/dolphin/gx/GXEnum.h",
+     "text": "GX_MODULATE,"
+    },
+    {
+     "path": "include/dolphin/gx/GXEnum.h",
+     "text": "GX_PASSCLR,"
+    },
+    {
+     "path": "include/dolphin/gx/GXEnum.h",
+     "text": "GX_REPLACE,"
+    },
+    {
+     "path": "include/dolphin/gx/GXEnum.h",
+     "text": "typedef enum _GXTevMode {"
+    },
+    {
+     "path": "include/dolphin/gx/GXEnum.h",
+     "text": "} GXTevMode;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "static struct {"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 bias : 2;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 clamp : 1;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 dest : 2;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 rid : 8;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 sela : 4;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 selb : 4;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 selc : 4;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 seld : 4;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 shift : 2;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 sub : 1;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32* ctmp;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "void GXSetTevOp(GXTevStageID id, GXTevMode mode)"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "} TEVCOpTableST0[5] = {"
+    }
+   ],
+   "basis": "TEVCOpTableST0, struct[5]; ctmp, unsigned long *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/gx/GXTev.c",
+   "category": "primitive-cast",
+   "text": "atmp = (u32*)TEVAOpTableST0 + mode;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/gx/GXEnum.h",
+     "text": "GX_BLEND,"
+    },
+    {
+     "path": "include/dolphin/gx/GXEnum.h",
+     "text": "GX_DECAL,"
+    },
+    {
+     "path": "include/dolphin/gx/GXEnum.h",
+     "text": "GX_MODULATE,"
+    },
+    {
+     "path": "include/dolphin/gx/GXEnum.h",
+     "text": "GX_PASSCLR,"
+    },
+    {
+     "path": "include/dolphin/gx/GXEnum.h",
+     "text": "GX_REPLACE,"
+    },
+    {
+     "path": "include/dolphin/gx/GXEnum.h",
+     "text": "typedef enum _GXTevMode {"
+    },
+    {
+     "path": "include/dolphin/gx/GXEnum.h",
+     "text": "} GXTevMode;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "static struct {"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 bias : 2;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 clamp : 1;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 dest : 2;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 mode : 2;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 rid : 8;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 sela : 3;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 selb : 3;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 selc : 3;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 seld : 3;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 shift : 2;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 sub : 1;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 swap : 2;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32* atmp;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "void GXSetTevOp(GXTevStageID id, GXTevMode mode)"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "} TEVAOpTableST0[5] = {"
+    }
+   ],
+   "basis": "TEVAOpTableST0, struct[5]; atmp, unsigned long *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/gx/GXTev.c",
+   "category": "primitive-cast",
+   "text": "ctmp = (u32*)TEVCOpTableST1 + mode;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/gx/GXEnum.h",
+     "text": "GX_BLEND,"
+    },
+    {
+     "path": "include/dolphin/gx/GXEnum.h",
+     "text": "GX_DECAL,"
+    },
+    {
+     "path": "include/dolphin/gx/GXEnum.h",
+     "text": "GX_MODULATE,"
+    },
+    {
+     "path": "include/dolphin/gx/GXEnum.h",
+     "text": "GX_PASSCLR,"
+    },
+    {
+     "path": "include/dolphin/gx/GXEnum.h",
+     "text": "GX_REPLACE,"
+    },
+    {
+     "path": "include/dolphin/gx/GXEnum.h",
+     "text": "typedef enum _GXTevMode {"
+    },
+    {
+     "path": "include/dolphin/gx/GXEnum.h",
+     "text": "} GXTevMode;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "static struct {"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 bias : 2;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 clamp : 1;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 dest : 2;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 rid : 8;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 sela : 4;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 selb : 4;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 selc : 4;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 seld : 4;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 shift : 2;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 sub : 1;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32* ctmp;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "void GXSetTevOp(GXTevStageID id, GXTevMode mode)"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "} TEVCOpTableST1[5] = {"
+    }
+   ],
+   "basis": "TEVCOpTableST1, struct[5]; ctmp, unsigned long *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/gx/GXTev.c",
+   "category": "primitive-cast",
+   "text": "atmp = (u32*)TEVAOpTableST1 + mode;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/gx/GXEnum.h",
+     "text": "GX_BLEND,"
+    },
+    {
+     "path": "include/dolphin/gx/GXEnum.h",
+     "text": "GX_DECAL,"
+    },
+    {
+     "path": "include/dolphin/gx/GXEnum.h",
+     "text": "GX_MODULATE,"
+    },
+    {
+     "path": "include/dolphin/gx/GXEnum.h",
+     "text": "GX_PASSCLR,"
+    },
+    {
+     "path": "include/dolphin/gx/GXEnum.h",
+     "text": "GX_REPLACE,"
+    },
+    {
+     "path": "include/dolphin/gx/GXEnum.h",
+     "text": "typedef enum _GXTevMode {"
+    },
+    {
+     "path": "include/dolphin/gx/GXEnum.h",
+     "text": "} GXTevMode;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "static struct {"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 bias : 2;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 clamp : 1;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 dest : 2;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 mode : 2;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 rid : 8;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 sela : 3;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 selb : 3;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 selc : 3;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 seld : 3;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 shift : 2;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 sub : 1;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32 swap : 2;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "u32* atmp;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "void GXSetTevOp(GXTevStageID id, GXTevMode mode)"
+    },
+    {
+     "path": "src/dolphin/gx/GXTev.c",
+     "text": "} TEVAOpTableST1[5] = {"
+    }
+   ],
+   "basis": "TEVAOpTableST1, struct[5]; atmp, unsigned long *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/gx/GXTexture.c",
+   "category": "typed-cast",
+   "text": "__GXTexObjInt *t = (__GXTexObjInt *)to;",
+   "count": 2,
+   "requires": [
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "typedef struct _GXTexObj {"
+    },
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "u32 dummy[8];"
+    },
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "} GXTexObj;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "GXBool GXGetTexObjMipMap(const GXTexObj *to)"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "GXTexFmt GXGetTexObjFmt(const GXTexObj *to)"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "GXTexFmt fmt;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "__GXTexObjInt *t = (__GXTexObjInt *)to;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "typedef struct __GXTexObjInt_struct {"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "u16 loadCnt;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "u32 image0;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "u32 image3;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "u32 mode0;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "u32 mode1;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "u32 tlutName;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "u8 flags;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "u8 loadFmt;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "void *userData;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "} __GXTexObjInt;"
+    }
+   ],
+   "basis": "to, _GXTexObj const *; t, __GXTexObjInt_struct *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/gx/GXTexture.c",
+   "category": "typed-cast",
+   "text": "__GXTexRegionInt *r = (__GXTexRegionInt *)region;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "typedef struct _GXTexRegion {"
+    },
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "u32 dummy[4];"
+    },
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "} GXTexRegion;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "__GXTexRegionInt *r = (__GXTexRegionInt *)region;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "typedef struct __GXTexRegionInt_struct {"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "u16 sizeEven;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "u16 sizeOdd;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "u32 image1;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "u32 image2;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "u8 is32bMipmap;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "u8 isCached;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "void GXLoadTexObjPreLoaded(const GXTexObj *obj, const GXTexRegion *region, GXTexMapID id)"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "} __GXTexRegionInt;"
+    }
+   ],
+   "basis": "region, _GXTexRegion const *; r, __GXTexRegionInt_struct *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/gx/GXTexture.c",
+   "category": "typed-cast",
+   "text": "__GXTexRegionInt *t = (__GXTexRegionInt *)region;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "typedef struct _GXTexRegion {"
+    },
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "u32 dummy[4];"
+    },
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "} GXTexRegion;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "__GXTexRegionInt *t = (__GXTexRegionInt *)region;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "typedef struct __GXTexRegionInt_struct {"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "u16 sizeEven;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "u16 sizeOdd;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "u32 image1;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "u32 image2;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "u8 is32bMipmap;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "u8 isCached;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "void GXInitTexCacheRegion(GXTexRegion *region, u8 is_32b_mipmap, u32 tmem_even,"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "} __GXTexRegionInt;"
+    }
+   ],
+   "basis": "region, _GXTexRegion *; t, __GXTexRegionInt_struct *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/gx/GXTexture.c",
+   "category": "typed-cast",
+   "text": "__GXTlutRegionInt *t = (__GXTlutRegionInt *)region;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "typedef struct _GXTlutRegion {"
+    },
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "u32 dummy[4];"
+    },
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "} GXTlutRegion;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "__GXTlutObjInt tlutObj;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "__GXTlutRegionInt *t = (__GXTlutRegionInt *)region;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "typedef struct __GXTlutRegionInt_struct {"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "u32 loadTlut1;"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "void GXInitTlutRegion(GXTlutRegion *region, u32 tmem_addr, GXTlutSize tlut_size)"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "} __GXTlutRegionInt;"
+    }
+   ],
+   "basis": "region, _GXTlutRegion *; t, __GXTlutRegionInt_struct *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/os/OSAlloc.c",
+   "category": "primitive-cast",
+   "text": "if ((u8 *)cell + cell->size == (u8 *)next) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/os/OSAlloc.c",
+     "text": "long size;"
+    },
+    {
+     "path": "src/dolphin/os/OSAlloc.c",
+     "text": "static struct Cell *DLInsert(struct Cell *list, struct Cell *cell)"
+    },
+    {
+     "path": "src/dolphin/os/OSAlloc.c",
+     "text": "struct Cell *next;"
+    },
+    {
+     "path": "src/dolphin/os/OSAlloc.c",
+     "text": "struct Cell {"
+    }
+   ],
+   "basis": "cell, Cell *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/os/OSAlloc.c",
+   "category": "primitive-cast",
+   "text": "if ((u8 *)prev + prev->size == (u8 *)cell) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/os/OSAlloc.c",
+     "text": "long size;"
+    },
+    {
+     "path": "src/dolphin/os/OSAlloc.c",
+     "text": "static struct Cell *DLInsert(struct Cell *list, struct Cell *cell)"
+    },
+    {
+     "path": "src/dolphin/os/OSAlloc.c",
+     "text": "struct Cell *prev;"
+    },
+    {
+     "path": "src/dolphin/os/OSAlloc.c",
+     "text": "struct Cell {"
+    }
+   ],
+   "basis": "prev, Cell *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/os/OSAlloc.c",
+   "category": "primitive-cast",
+   "text": "if (((start <= cell) && (cell < end)) || ((start < ((u8 *)cell + cell->size)) && (((u8 *)cell + cell->size) <= end))) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/os/OSAlloc.c",
+     "text": "long size;"
+    },
+    {
+     "path": "src/dolphin/os/OSAlloc.c",
+     "text": "struct Cell *cell = list;"
+    },
+    {
+     "path": "src/dolphin/os/OSAlloc.c",
+     "text": "struct Cell {"
+    }
+   ],
+   "basis": "cell, Cell *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/os/OSAlloc.c",
+   "category": "typed-cast",
+   "text": "newCell = (struct Cell *)((u8 *)cell + size);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/os/OSAlloc.c",
+     "text": "struct Cell *cell;"
+    },
+    {
+     "path": "src/dolphin/os/OSAlloc.c",
+     "text": "struct Cell *newCell;"
+    }
+   ],
+   "basis": "cell, Cell *; newCell, Cell *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/os/OSAlloc.c",
+   "category": "typed-cast",
+   "text": "cell = (struct Cell *)((u8 *)ptr - HEADERSIZE);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/os/OSAlloc.c",
+     "text": "struct Cell *cell;"
+    },
+    {
+     "path": "src/dolphin/os/OSAlloc.c",
+     "text": "void OSFreeToHeap(int heap, void *ptr)"
+    }
+   ],
+   "basis": "ptr, void *; cell, Cell *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/os/OSAlloc.c",
+   "category": "primitive-cast",
+   "text": "ASSERTREPORT(0x3A2, cell->next == NULL || (char*) cell + cell->size < (char*) cell->next);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/os/OSAlloc.c",
+     "text": "long size;"
+    },
+    {
+     "path": "src/dolphin/os/OSAlloc.c",
+     "text": "struct Cell *cell;"
+    },
+    {
+     "path": "src/dolphin/os/OSAlloc.c",
+     "text": "struct Cell *next;"
+    },
+    {
+     "path": "src/dolphin/os/OSAlloc.c",
+     "text": "struct Cell {"
+    }
+   ],
+   "basis": "cell, Cell *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/os/OSError.c",
+   "category": "deref-cast",
+   "text": "*(u64 *)&thread->context.fpr[i] = (u64)0xffffffffffffffffLL;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "f64 fpr[32];"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "f64 psf[32];"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "typedef struct OSContext {"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u16 mode;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u16 state;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 cr;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 ctr;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 fpscr;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 fpscr_pad;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 gpr[32];"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 gqr[8];"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 lr;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 psf_pad;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 srr0;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 srr1;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 xer;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "} OSContext;"
+    },
+    {
+     "path": "include/dolphin/os/OSThread.h",
+     "text": "OSContext context;"
+    },
+    {
+     "path": "include/dolphin/os/OSThread.h",
+     "text": "struct OSThread {"
+    },
+    {
+     "path": "include/dolphin/os/OSThread.h",
+     "text": "typedef struct OSThread OSThread;"
+    },
+    {
+     "path": "include/dolphin/types.h",
+     "text": "typedef unsigned long long int u64;"
+    },
+    {
+     "path": "src/dolphin/os/OSError.c",
+     "text": "OSThread *thread;"
+    }
+   ],
+   "basis": "OSContext.fpr, double[32]"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/os/OSError.c",
+   "category": "deref-cast",
+   "text": "*(u64 *)&thread->context.psf[i] = (u64)0xffffffffffffffffLL;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "f64 fpr[32];"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "f64 psf[32];"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "typedef struct OSContext {"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u16 mode;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u16 state;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 cr;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 ctr;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 fpscr;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 fpscr_pad;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 gpr[32];"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 gqr[8];"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 lr;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 psf_pad;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 srr0;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 srr1;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 xer;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "} OSContext;"
+    },
+    {
+     "path": "include/dolphin/os/OSThread.h",
+     "text": "OSContext context;"
+    },
+    {
+     "path": "include/dolphin/os/OSThread.h",
+     "text": "struct OSThread {"
+    },
+    {
+     "path": "include/dolphin/os/OSThread.h",
+     "text": "typedef struct OSThread OSThread;"
+    },
+    {
+     "path": "include/dolphin/types.h",
+     "text": "typedef unsigned long long int u64;"
+    },
+    {
+     "path": "src/dolphin/os/OSError.c",
+     "text": "OSThread *thread;"
+    }
+   ],
+   "basis": "OSContext.psf, double[32]"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/os/OSExec.c",
+   "category": "primitive-cast",
+   "text": "bootInfo2 = (char*)addr;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/os/OSExec.c",
+     "text": "char* bootInfo2;"
+    },
+    {
+     "path": "src/dolphin/os/OSExec.c",
+     "text": "static int PackArgs(void* addr, s32 argc, char** argv) {"
+    }
+   ],
+   "basis": "addr, void *; bootInfo2, char *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/os/OSExec.c",
+   "category": "typed-cast",
+   "text": "((BI2Debug*)bootInfo2)->argOffset = 0;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "int trackLocation; // 0x10"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "int trackSize;     // 0x14"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "s32 debugMonSize;  // 0x0"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "s32 simMemSize;    // 0x4"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "typedef struct BI2Debug {"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "u32 argOffset;     // 0x8"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "u32 countryCode;   // 0x18"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "u32 debugFlag;     // 0xC"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "u32 padSpec;       // 0x24"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "u8 unk[8];         // 0x1C"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "} BI2Debug;"
+    },
+    {
+     "path": "src/dolphin/os/OSExec.c",
+     "text": "char* bootInfo2;"
+    }
+   ],
+   "basis": "bootInfo2, char *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/os/OSExec.c",
+   "category": "primitive-cast",
+   "text": "argv[argc] = (char*)(ptr - bootInfo2);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/os/OSExec.c",
+     "text": "char* ptr;"
+    },
+    {
+     "path": "src/dolphin/os/OSExec.c",
+     "text": "static int PackArgs(void* addr, s32 argc, char** argv) {"
+    }
+   ],
+   "basis": "ptr, char *; argv, char * *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/os/OSExec.c",
+   "category": "primitive-cast",
+   "text": "list = (char**)ptr;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/os/OSExec.c",
+     "text": "char* ptr;"
+    },
+    {
+     "path": "src/dolphin/os/OSExec.c",
+     "text": "char** list;"
+    }
+   ],
+   "basis": "ptr, char *; list, char * *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/os/OSExec.c",
+   "category": "deref-cast",
+   "text": "*(u32*)ptr = numArgs;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/os/OSExec.c",
+     "text": "char* ptr;"
+    }
+   ],
+   "basis": "ptr, char *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/os/OSExec.c",
+   "category": "typed-cast",
+   "text": "((BI2Debug*)bootInfo2)->argOffset = ptr - bootInfo2;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "int trackLocation; // 0x10"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "int trackSize;     // 0x14"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "s32 debugMonSize;  // 0x0"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "s32 simMemSize;    // 0x4"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "typedef struct BI2Debug {"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "u32 argOffset;     // 0x8"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "u32 countryCode;   // 0x18"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "u32 debugFlag;     // 0xC"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "u32 padSpec;       // 0x24"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "u8 unk[8];         // 0x1C"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "} BI2Debug;"
+    },
+    {
+     "path": "src/dolphin/os/OSExec.c",
+     "text": "char* bootInfo2;"
+    }
+   ],
+   "basis": "bootInfo2, char *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/os/OSThread.c",
+   "category": "cast-index",
+   "text": "((u32*)sp)[0] = 0;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/os/OSThread.c",
+     "text": "u32 sp;"
+    }
+   ],
+   "basis": "sp, unsigned long"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/os/OSThread.c",
+   "category": "cast-index",
+   "text": "((u32*)sp)[1] = 0;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/os/OSThread.c",
+     "text": "u32 sp;"
+    }
+   ],
+   "basis": "sp, unsigned long"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/os/OSThread.c",
+   "category": "primitive-cast",
+   "text": "thread->stackEnd = (u32*)((u8*)stack - stackSize);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os/OSThread.h",
+     "text": "struct OSThread {"
+    },
+    {
+     "path": "include/dolphin/os/OSThread.h",
+     "text": "typedef struct OSThread OSThread;"
+    },
+    {
+     "path": "include/dolphin/os/OSThread.h",
+     "text": "u32* stackEnd;"
+    },
+    {
+     "path": "src/dolphin/os/OSThread.c",
+     "text": "BOOL OSCreateThread(OSThread* thread, void* (*func)(void*), void* param, void* stack, u32 stackSize, OSPriority priority, u16 attr) {"
+    }
+   ],
+   "basis": "stack, void *; OSThread.stackEnd, unsigned long *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/os/OSThread.c",
+   "category": "deref-cast",
+   "text": "*(u64*)&thread->context.fpr[i] = (u64)0xffffffffffffffffLL;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "f64 fpr[32];"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "f64 psf[32];"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "typedef struct OSContext {"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u16 mode;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u16 state;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 cr;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 ctr;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 fpscr;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 fpscr_pad;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 gpr[32];"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 gqr[8];"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 lr;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 psf_pad;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 srr0;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 srr1;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 xer;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "} OSContext;"
+    },
+    {
+     "path": "include/dolphin/os/OSThread.h",
+     "text": "OSContext context;"
+    },
+    {
+     "path": "include/dolphin/os/OSThread.h",
+     "text": "struct OSThread {"
+    },
+    {
+     "path": "include/dolphin/os/OSThread.h",
+     "text": "typedef struct OSThread OSThread;"
+    },
+    {
+     "path": "include/dolphin/types.h",
+     "text": "typedef unsigned long long int u64;"
+    },
+    {
+     "path": "src/dolphin/os/OSThread.c",
+     "text": "BOOL OSCreateThread(OSThread* thread, void* (*func)(void*), void* param, void* stack, u32 stackSize, OSPriority priority, u16 attr) {"
+    }
+   ],
+   "basis": "OSContext.fpr, double[32]"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/os/OSThread.c",
+   "category": "deref-cast",
+   "text": "*(u64*)&thread->context.psf[i] = (u64)0xffffffffffffffffLL;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "f64 fpr[32];"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "f64 psf[32];"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "typedef struct OSContext {"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u16 mode;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u16 state;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 cr;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 ctr;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 fpscr;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 fpscr_pad;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 gpr[32];"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 gqr[8];"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 lr;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 psf_pad;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 srr0;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 srr1;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "u32 xer;"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "} OSContext;"
+    },
+    {
+     "path": "include/dolphin/os/OSThread.h",
+     "text": "OSContext context;"
+    },
+    {
+     "path": "include/dolphin/os/OSThread.h",
+     "text": "struct OSThread {"
+    },
+    {
+     "path": "include/dolphin/os/OSThread.h",
+     "text": "typedef struct OSThread OSThread;"
+    },
+    {
+     "path": "include/dolphin/types.h",
+     "text": "typedef unsigned long long int u64;"
+    },
+    {
+     "path": "src/dolphin/os/OSThread.c",
+     "text": "BOOL OSCreateThread(OSThread* thread, void* (*func)(void*), void* param, void* stack, u32 stackSize, OSPriority priority, u16 attr) {"
+    }
+   ],
+   "basis": "OSContext.psf, double[32]"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/si/SIBios.c",
+   "category": "deref-cast",
+   "text": "*(u32 *)input = __SIRegs[32 + i];",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/si/SIBios.c",
+     "text": "u8 *input;"
+    }
+   ],
+   "basis": "input, unsigned char *"
+  },
+  {
+   "class": "A",
    "path": "src/gssdk_lib/asrpho/rec1600/ctrl.c",
    "category": "typed-cast",
    "text": "(struct _CNTRL0 *)&iNBESTDYNPROG_TSDETECTED_TONEXTSTATE,",
