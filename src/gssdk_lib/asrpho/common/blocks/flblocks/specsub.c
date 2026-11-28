@@ -65,40 +65,40 @@ static void Reset(SpecSub *This)
 }
 
 /* Restores the noise estimates and delayed spectra from a saved session. */
-static void SpecSubPutSession(SpecSub *This, const void *pSpecSubSession)
+static void SpecSubPutSession(SpecSub *This, void *pSpecSubSession)
 {
-    const f32 *pFlt;
-    u32 i;
-    u32 spectrumSize;
-    const u32 *pDWord = pSpecSubSession;
-    const f32 *pIn = (const f32 *) (pDWord + 3);
+    f32 *pFlt;
+    unsigned int i;
+    unsigned int nbs;
+    u32 *pDWord = pSpecSubSession;
+    f32 *pIn = (f32 *) (pDWord + 3);
 
-    spectrumSize = This->NbOutputBins;
+    nbs = This->NbOutputBins;
 
     This->DelayCtr = *pDWord;
     This->NoiseUpdateCtr = pDWord[1];
-    pFlt = (const f32 *) (pDWord + 2);
+    pFlt = (f32 *) (pDWord + 2);
     This->LR = *pFlt;
 
-    memcpy(This->pNoiseSpec, pIn, spectrumSize * sizeof(f32));
-    pIn += spectrumSize;
-    memcpy(This->pSnrPrio, pIn, spectrumSize * sizeof(f32));
-    pIn += spectrumSize;
-    memcpy(This->pSnrPost, pIn, spectrumSize * sizeof(f32));
-    pIn += spectrumSize;
-    memcpy(This->Gain, pIn, spectrumSize * sizeof(f32));
-    pIn += spectrumSize;
+    memcpy(This->pNoiseSpec, pIn, nbs * sizeof(f32));
+    pIn += nbs;
+    memcpy(This->pSnrPrio, pIn, nbs * sizeof(f32));
+    pIn += nbs;
+    memcpy(This->pSnrPost, pIn, nbs * sizeof(f32));
+    pIn += nbs;
+    memcpy(This->Gain, pIn, nbs * sizeof(f32));
+    pIn += nbs;
 
-    for (i = 0; i < spectrumSize; i++) {
+    for (i = 0; i < nbs; i++) {
         This->pLogNoiseSpec[i] = 0.5f * logf_check(This->pNoiseSpec[i]);
     }
 
-    pDWord = (const u32 *) pIn;
+    pDWord = (u32 *) pIn;
     This->pFifoBufWr = This->pFifoBufStart + *pDWord;
     This->pFifoBufRd = This->pFifoBufStart + pDWord[1];
     pIn += 2;
-    spectrumSize *= This->Delay + 1;
-    memcpy(This->pFifoBufStart, pIn, spectrumSize * sizeof(f32));
+    nbs *= This->Delay + 1;
+    memcpy(This->pFifoBufStart, pIn, nbs * sizeof(f32));
 }
 
 /* Saves the noise estimates and delayed spectra into the session buffer. */
@@ -377,7 +377,7 @@ static u8 ControlSpecSub(struct _BLOCK *_This, u8 ControlId, u32 CParam, u32 DPa
     switch (ControlId) {
     case 2:
         if (CParam != 0) {
-            SpecSubPutSession(This, (const u8 *) CParam + *(u32 *) DParam);
+            SpecSubPutSession(This, (u8 *) CParam + *(u32 *) DParam);
             *(u32 *) DParam += (((This->Delay + 5) * This->NbOutputBins) + 5) * sizeof(u32);
         } else {
             ResetSpecSub(This);

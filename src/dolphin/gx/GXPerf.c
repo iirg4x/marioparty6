@@ -464,7 +464,7 @@ void GXClearGPMetric(void)
 
     ASSERTMSGLINE(0x322, !gx->inDispList, "GXClearGPMetric: don't use in a display list");
     reg = 4;
-    __cpReg[2] = reg;
+    GX_SET_CP_REG(2, reg);
 }
 
 u32 GXReadGP0Metric(void)

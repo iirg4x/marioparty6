@@ -573,8 +573,8 @@ static u8 FrameDPacoust(struct _ISOWORDTOKENDP *This)
     struct _ISOWORD_TOKEN *pFolToken;
     struct _ISOWORD_NODE *pCurNode;
     struct _ISOWORD_NODE *pFolNode;
-    const u16 *pCurStateID;
-    const u16 *pCurStateIDEnd;
+    u16 *pCurStateID;
+    u16 *pCurStateIDEnd;
     int BestScore;
     int tempd;
     s16 *pCurScore;
@@ -616,9 +616,9 @@ static u8 FrameDPacoust(struct _ISOWORDTOKENDP *This)
         CurActivated = 0;
         if (pCurNode->PhoID < LngNbrSpeechUnits) {
             pCurStateID =
-                (const u16 *) pLngSpeechUnitLex + pLngSpeechUnitLex[pCurNode->PhoID] + CurState + 2;
+                (u16 *) pLngSpeechUnitLex + pLngSpeechUnitLex[pCurNode->PhoID] + CurState + 2;
             pCurStateIDEnd =
-                (const u16 *) pLngSpeechUnitLex + pLngSpeechUnitLex[pCurNode->PhoID + 1] - 1;
+                (u16 *) pLngSpeechUnitLex + pLngSpeechUnitLex[pCurNode->PhoID + 1] - 1;
         } else {
             UserWordSuID = pCurNode->PhoID - LngNbrSpeechUnits - 1;
             pCurStateID = pUserWordLngSuLex + pFirstPhenomOfUwSu[UserWordSuID] + CurState;
@@ -1044,7 +1044,7 @@ static u8 ControlIsoWordTokenDp(struct _BLOCK *_This, u8 ControlId, u32 CParam1,
         }
         break;
     case 0x24: {
-        const struct _DISTCALCFUNCS *pFuncs = (const struct _DISTCALCFUNCS *) CParam1;
+        struct _DISTCALCFUNCS *pFuncs = (struct _DISTCALCFUNCS *) CParam1;
 
         This->InitCalculateDistances = pFuncs->InitCalculateDistances;
         This->CalculateDistance = pFuncs->CalculateDistance;

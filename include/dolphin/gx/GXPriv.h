@@ -566,10 +566,10 @@ typedef struct __GXData_struct {
 } GXData;
 
 extern GXData* const __GXData;
-extern u16 *__memReg;
-extern u16 *__peReg;
-extern u16 *__cpReg;
-extern u32 *__piReg;
+extern void *__memReg;
+extern void *__peReg;
+extern void *__cpReg;
+extern void *__piReg;
 #define gx __GXData
 
 /* GXMisc.c */

@@ -45,7 +45,7 @@ unsigned long GXEndDisplayList(void)
     CHECK_GXBEGIN(0xB5, "GXEndDisplayList");
     ASSERTMSGLINE(0xB6, gx->inDispList == TRUE, "GXEndDisplayList: no display list in progress");
     GXFlush();
-    ov = (__piReg[5] >> 26) & 1;
+    ov = (GX_GET_PI_REG(5) >> 26) & 1;
     __GXSaveCPUFifoAux(&DisplayListFifo);
     ASSERTMSGLINE(0xC3, !ov, "GXEndDisplayList: display list commands overflowed buffer");
     GXSetCPUFifo(OldCPUFifo);

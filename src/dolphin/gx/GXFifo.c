@@ -54,7 +54,7 @@ static inline void GXBreakPointHandler(s16 interrupt, OSContext *context)
 	OSContext exceptionContext;
 
 	SOME_SET_REG_MACRO(gx->cpEnable, 1, 5, 0);
-	__cpReg[1]   = gx->cpEnable;
+	GX_SET_CP_REG(1, gx->cpEnable);
 	if (BreakPointCB != NULL) {
 		OSClearContext(&exceptionContext);
 		OSSetCurrentContext(&exceptionContext);
@@ -143,11 +143,11 @@ void GXSetCPUFifo(GXFifoObj *fifo)
     {
         u32 reg = 0;
 
-        __piReg[3] = (u32)realFifo->base & 0x3FFFFFFF;
-        __piReg[4] = (u32)realFifo->top & 0x3FFFFFFF;
+        GX_SET_PI_REG(3, (u32)realFifo->base & 0x3FFFFFFF);
+        GX_SET_PI_REG(4, (u32)realFifo->top & 0x3FFFFFFF);
         SET_REG_FIELD(0x294, reg, 21, 5, ((u32)realFifo->wrPtr & 0x3FFFFFFF) >> 5);
         SET_REG_FIELD(0x295, reg, 1, 26, 0);
-        __piReg[5] = reg;
+        GX_SET_PI_REG(5, reg);
         CPGPLinked = GX_TRUE;
         __GXWriteFifoIntReset(1, 1);
         __GXWriteFifoIntEnable(1, 0);
@@ -164,11 +164,11 @@ void GXSetCPUFifo(GXFifoObj *fifo)
         }
         __GXWriteFifoIntEnable(0, 0);
         reg = 0;
-        __piReg[3] = (u32)realFifo->base & 0x3FFFFFFF;
-        __piReg[4] = (u32)realFifo->top & 0x3FFFFFFF;
+        GX_SET_PI_REG(3, (u32)realFifo->base & 0x3FFFFFFF);
+        GX_SET_PI_REG(4, (u32)realFifo->top & 0x3FFFFFFF);
         SET_REG_FIELD(0x2B7, reg, 21, 5, ((u32)realFifo->wrPtr & 0x3FFFFFFF) >> 5);
         SET_REG_FIELD(0x2B8, reg, 1, 26, 0);
-        __piReg[5] = reg;
+        GX_SET_PI_REG(5, reg);
     }
 
     PPCSync();
@@ -243,9 +243,9 @@ void __GXSaveCPUFifoAux(struct __GXFifoObj *realFifo)
 {
     BOOL enabled = OSDisableInterrupts();
 
-    realFifo->base = OSPhysicalToCached(__piReg[3]);
-    realFifo->top = OSPhysicalToCached(__piReg[4]);
-    realFifo->wrPtr = OSPhysicalToCached(__piReg[5] & 0xFBFFFFFF);
+    realFifo->base = OSPhysicalToCached(GX_GET_PI_REG(3));
+    realFifo->top = OSPhysicalToCached(GX_GET_PI_REG(4));
+    realFifo->wrPtr = OSPhysicalToCached(GX_GET_PI_REG(5) & 0xFBFFFFFF);
     if (CPGPLinked) {
         SOME_MACRO1(realFifo);
         SOME_MACRO2(realFifo);
