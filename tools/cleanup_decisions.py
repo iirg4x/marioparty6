@@ -87,8 +87,9 @@ DECISIONS: Sequence[Mapping[str, str]] = (
         "label": "Required conversions and distinct records",
         "date": "2026-11-28",
         "record": "decisions/20261128-dossier-ruling.json",
-        "summary": "Site by site: a conversion a Nintendo SDK or MSL interface requires, checked against the SDK's "
-                   "debugging information, and records retail proves distinct although their fields match.",
+        "summary": "Site by site: a conversion the original debugging information requires, where every "
+                   "declaration involved has that information's type; a conversion a Nintendo SDK or MSL "
+                   "interface requires; and records retail proves distinct although their fields match.",
     },
 )
 DECISION_BY_ID = {decision["id"]: decision for decision in DECISIONS}
@@ -512,7 +513,9 @@ METHODOLOGY_NOTE = ("Every site has a status: decided when a recorded user decis
                     "do-nothing case or as an -O0 if-body, the debug hook for a dropped evaluation, and offset-named "
                     "field declarations with a never-read comment and no reader under the harness fields check, "
                     "with the plain stores to those fields, and the sites the 28 Nov ruling accepted one by one: "
-                    "conversions a Nintendo SDK or MSL interface requires, and records retail proves distinct. "
+                    "conversions the original debugging information requires where every declaration involved "
+                    "has that information's type, conversions a Nintendo SDK or MSL interface requires, and "
+                    "records retail proves distinct. "
                     "Each of those is bound to its source text and the declarations checked, and opens again "
                     "when they change.")
 
