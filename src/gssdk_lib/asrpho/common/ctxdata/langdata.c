@@ -564,23 +564,27 @@ static char *_cdbGetpSmoothMatrix(struct _LANGUAGE *pLang, void *pCdb)
 }
 
 /* Computes the size of the codebook's probability matrix. */
-static u32 _cdbGetProbMatrixSize(struct _LANGUAGE *pLang, struct _CDBINFO *pCdb)
+static u32 _cdbGetProbMatrixSize(struct _LANGUAGE *pLang, void *pCdb)
 {
     struct _LANGUAGEINFO *pLanguage = pLang->pLang;
+    struct _CDBINFO *pCdbInfo = pCdb;
     u32 Size;
 
     if (pLanguage->BitField & 1) {
-        Size = (pCdb->NbrGastone + 1) >> 1;
+        Size = (pCdbInfo->NbrGastone + 1) >> 1;
     } else {
-        Size = pCdb->NbrGastone;
+        Size = pCdbInfo->NbrGastone;
     }
-    return pCdb->SecondCdbSize * Size;
+    return pCdbInfo->SecondCdbSize * Size;
 }
 
 /* Computes the byte size of the square codebook smoothing matrix. */
-static u32 _cdbGetSmoothMatrixSize(struct _CDBINFO *pCdb)
+static u32 _cdbGetSmoothMatrixSize(void *pCdb)
 {
-    return pCdb->SecondCdbSize * pCdb->SecondCdbSize * sizeof(f32);
+    struct _CDBINFO *pCdbInfo = pCdb;
+    u32 Size = pCdbInfo->SecondCdbSize;
+
+    return Size * Size * sizeof(f32);
 }
 
 /* Reads the penalty for a leading NBS event. */

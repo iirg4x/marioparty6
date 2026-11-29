@@ -652,12 +652,12 @@ static void _GetWordsInTree(struct _ISOWORD_BACKTRACE *pArr, struct _ISOWORD_NOD
 }
 
 /* Compares word IDs by value. */
-int CompareIDs(const void *A, const void *B)
+int CompareIDs(void *A, void *B)
 {
-    const long *idA = A;
-    const long *idB = B;
+    unsigned long *p1 = A;
+    unsigned long *p2 = B;
 
-    return *idA - *idB;
+    return *p1 - *p2;
 }
 
 /* Counts the words whose terminal flag is clear. */
@@ -717,7 +717,8 @@ int GetIsolatedWordDpActiveWords(struct _ENGINE *pEngine, unsigned long **ppidWo
             pidWordsTemp = pidWords;
             CopyNonTerminalWords(&Ctx, &pidWordsTemp);
             _GetWordsInTree(pArr, pEngine->CtxInfo.pCtxTree, &pidWordsTemp);
-            qsort(pidWords, NbrWords, sizeof(*pidWords), CompareIDs);
+            qsort(pidWords, NbrWords, sizeof(*pidWords),
+                  (int (*)(const void *, const void *))CompareIDs);
             pRead = pWrite = pidWords;
             OldNbrWords = NbrWords;
             for (i = 0; i < OldNbrWords - 1; i++) {

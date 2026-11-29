@@ -534,6 +534,6 @@ u8 casrInitSampleFormat(struct _ENGINE *pEngine, enum _CSAMPLEFORMAT SampleForma
 void FreeTree(struct _ENGINE *pEngine);
 
 /* Compares word IDs by value. */
-int CompareIDs(const void *A, const void *B);
+int CompareIDs(void *A, void *B);
 
 #endif

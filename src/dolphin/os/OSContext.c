@@ -7,185 +7,185 @@
 volatile OSContext *__OSCurrentContext : (OS_BASE_CACHED | 0x00D4);
 volatile OSContext *__OSFPUContext : (OS_BASE_CACHED | 0x00D8);
 
-static asm void __OSLoadFPUContext(register u32, register OSContext *fpuContext)
+static asm void __OSLoadFPUContext(register u32 dummy, register OSContext *fpucontext)
 {
     // clang-format off
   nofralloc
-  lhz r5, fpuContext->state;
+  lhz r5, fpucontext->state;
   clrlwi. r5, r5, 31
   beq _return
 
-  lfd fp0, OS_CONTEXT_FPSCR(fpuContext)
+  lfd fp0, OS_CONTEXT_FPSCR(fpucontext)
   mtfsf 0xFF, fp0
   mfspr r5, HID2
   rlwinm. r5, r5, 3, 31, 31
   beq _regular_FPRs
 
-  psq_l fp0, OS_CONTEXT_PSF0(fpuContext), 0, 0
-  psq_l fp1, OS_CONTEXT_PSF1(fpuContext), 0, 0
-  psq_l fp2, OS_CONTEXT_PSF2(fpuContext), 0, 0
-  psq_l fp3, OS_CONTEXT_PSF3(fpuContext), 0, 0
-  psq_l fp4, OS_CONTEXT_PSF4(fpuContext), 0, 0
-  psq_l fp5, OS_CONTEXT_PSF5(fpuContext), 0, 0
-  psq_l fp6, OS_CONTEXT_PSF6(fpuContext), 0, 0
-  psq_l fp7, OS_CONTEXT_PSF7(fpuContext), 0, 0
-  psq_l fp8, OS_CONTEXT_PSF8(fpuContext), 0, 0
-  psq_l fp9, OS_CONTEXT_PSF9(fpuContext), 0, 0
-  psq_l fp10, OS_CONTEXT_PSF10(fpuContext), 0, 0
-  psq_l fp11, OS_CONTEXT_PSF11(fpuContext), 0, 0
-  psq_l fp12, OS_CONTEXT_PSF12(fpuContext), 0, 0
-  psq_l fp13, OS_CONTEXT_PSF13(fpuContext), 0, 0
-  psq_l fp14, OS_CONTEXT_PSF14(fpuContext), 0, 0
-  psq_l fp15, OS_CONTEXT_PSF15(fpuContext), 0, 0
-  psq_l fp16, OS_CONTEXT_PSF16(fpuContext), 0, 0
-  psq_l fp17, OS_CONTEXT_PSF17(fpuContext), 0, 0
-  psq_l fp18, OS_CONTEXT_PSF18(fpuContext), 0, 0
-  psq_l fp19, OS_CONTEXT_PSF19(fpuContext), 0, 0
-  psq_l fp20, OS_CONTEXT_PSF20(fpuContext), 0, 0
-  psq_l fp21, OS_CONTEXT_PSF21(fpuContext), 0, 0
-  psq_l fp22, OS_CONTEXT_PSF22(fpuContext), 0, 0
-  psq_l fp23, OS_CONTEXT_PSF23(fpuContext), 0, 0
-  psq_l fp24, OS_CONTEXT_PSF24(fpuContext), 0, 0
-  psq_l fp25, OS_CONTEXT_PSF25(fpuContext), 0, 0
-  psq_l fp26, OS_CONTEXT_PSF26(fpuContext), 0, 0
-  psq_l fp27, OS_CONTEXT_PSF27(fpuContext), 0, 0
-  psq_l fp28, OS_CONTEXT_PSF28(fpuContext), 0, 0
-  psq_l fp29, OS_CONTEXT_PSF29(fpuContext), 0, 0
-  psq_l fp30, OS_CONTEXT_PSF30(fpuContext), 0, 0
-  psq_l fp31, OS_CONTEXT_PSF31(fpuContext), 0, 0
+  psq_l fp0, OS_CONTEXT_PSF0(fpucontext), 0, 0
+  psq_l fp1, OS_CONTEXT_PSF1(fpucontext), 0, 0
+  psq_l fp2, OS_CONTEXT_PSF2(fpucontext), 0, 0
+  psq_l fp3, OS_CONTEXT_PSF3(fpucontext), 0, 0
+  psq_l fp4, OS_CONTEXT_PSF4(fpucontext), 0, 0
+  psq_l fp5, OS_CONTEXT_PSF5(fpucontext), 0, 0
+  psq_l fp6, OS_CONTEXT_PSF6(fpucontext), 0, 0
+  psq_l fp7, OS_CONTEXT_PSF7(fpucontext), 0, 0
+  psq_l fp8, OS_CONTEXT_PSF8(fpucontext), 0, 0
+  psq_l fp9, OS_CONTEXT_PSF9(fpucontext), 0, 0
+  psq_l fp10, OS_CONTEXT_PSF10(fpucontext), 0, 0
+  psq_l fp11, OS_CONTEXT_PSF11(fpucontext), 0, 0
+  psq_l fp12, OS_CONTEXT_PSF12(fpucontext), 0, 0
+  psq_l fp13, OS_CONTEXT_PSF13(fpucontext), 0, 0
+  psq_l fp14, OS_CONTEXT_PSF14(fpucontext), 0, 0
+  psq_l fp15, OS_CONTEXT_PSF15(fpucontext), 0, 0
+  psq_l fp16, OS_CONTEXT_PSF16(fpucontext), 0, 0
+  psq_l fp17, OS_CONTEXT_PSF17(fpucontext), 0, 0
+  psq_l fp18, OS_CONTEXT_PSF18(fpucontext), 0, 0
+  psq_l fp19, OS_CONTEXT_PSF19(fpucontext), 0, 0
+  psq_l fp20, OS_CONTEXT_PSF20(fpucontext), 0, 0
+  psq_l fp21, OS_CONTEXT_PSF21(fpucontext), 0, 0
+  psq_l fp22, OS_CONTEXT_PSF22(fpucontext), 0, 0
+  psq_l fp23, OS_CONTEXT_PSF23(fpucontext), 0, 0
+  psq_l fp24, OS_CONTEXT_PSF24(fpucontext), 0, 0
+  psq_l fp25, OS_CONTEXT_PSF25(fpucontext), 0, 0
+  psq_l fp26, OS_CONTEXT_PSF26(fpucontext), 0, 0
+  psq_l fp27, OS_CONTEXT_PSF27(fpucontext), 0, 0
+  psq_l fp28, OS_CONTEXT_PSF28(fpucontext), 0, 0
+  psq_l fp29, OS_CONTEXT_PSF29(fpucontext), 0, 0
+  psq_l fp30, OS_CONTEXT_PSF30(fpucontext), 0, 0
+  psq_l fp31, OS_CONTEXT_PSF31(fpucontext), 0, 0
 
 _regular_FPRs:
-  lfd fp0,  fpuContext->fpr[0]
-  lfd fp1,  fpuContext->fpr[1]
-  lfd fp2,  fpuContext->fpr[2]
-  lfd fp3,  fpuContext->fpr[3]
-  lfd fp4,  fpuContext->fpr[4]
-  lfd fp5,  fpuContext->fpr[5]
-  lfd fp6,  fpuContext->fpr[6]
-  lfd fp7,  fpuContext->fpr[7]
-  lfd fp8,  fpuContext->fpr[8]
-  lfd fp9,  fpuContext->fpr[9]
-  lfd fp10, fpuContext->fpr[10]
-  lfd fp11, fpuContext->fpr[11]
-  lfd fp12, fpuContext->fpr[12]
-  lfd fp13, fpuContext->fpr[13]
-  lfd fp14, fpuContext->fpr[14]
-  lfd fp15, fpuContext->fpr[15]
-  lfd fp16, fpuContext->fpr[16]
-  lfd fp17, fpuContext->fpr[17]
-  lfd fp18, fpuContext->fpr[18]
-  lfd fp19, fpuContext->fpr[19]
-  lfd fp20, fpuContext->fpr[20]
-  lfd fp21, fpuContext->fpr[21]
-  lfd fp22, fpuContext->fpr[22]
-  lfd fp23, fpuContext->fpr[23]
-  lfd fp24, fpuContext->fpr[24]
-  lfd fp25, fpuContext->fpr[25]
-  lfd fp26, fpuContext->fpr[26]
-  lfd fp27, fpuContext->fpr[27]
-  lfd fp28, fpuContext->fpr[28]
-  lfd fp29, fpuContext->fpr[29]
-  lfd fp30, fpuContext->fpr[30]
-  lfd fp31, fpuContext->fpr[31]
+  lfd fp0,  fpucontext->fpr[0]
+  lfd fp1,  fpucontext->fpr[1]
+  lfd fp2,  fpucontext->fpr[2]
+  lfd fp3,  fpucontext->fpr[3]
+  lfd fp4,  fpucontext->fpr[4]
+  lfd fp5,  fpucontext->fpr[5]
+  lfd fp6,  fpucontext->fpr[6]
+  lfd fp7,  fpucontext->fpr[7]
+  lfd fp8,  fpucontext->fpr[8]
+  lfd fp9,  fpucontext->fpr[9]
+  lfd fp10, fpucontext->fpr[10]
+  lfd fp11, fpucontext->fpr[11]
+  lfd fp12, fpucontext->fpr[12]
+  lfd fp13, fpucontext->fpr[13]
+  lfd fp14, fpucontext->fpr[14]
+  lfd fp15, fpucontext->fpr[15]
+  lfd fp16, fpucontext->fpr[16]
+  lfd fp17, fpucontext->fpr[17]
+  lfd fp18, fpucontext->fpr[18]
+  lfd fp19, fpucontext->fpr[19]
+  lfd fp20, fpucontext->fpr[20]
+  lfd fp21, fpucontext->fpr[21]
+  lfd fp22, fpucontext->fpr[22]
+  lfd fp23, fpucontext->fpr[23]
+  lfd fp24, fpucontext->fpr[24]
+  lfd fp25, fpucontext->fpr[25]
+  lfd fp26, fpucontext->fpr[26]
+  lfd fp27, fpucontext->fpr[27]
+  lfd fp28, fpucontext->fpr[28]
+  lfd fp29, fpucontext->fpr[29]
+  lfd fp30, fpucontext->fpr[30]
+  lfd fp31, fpucontext->fpr[31]
 _return:
   blr
     // clang-format on
 }
 
-static asm void __OSSaveFPUContext(register u32, register u32, register OSContext *fpuContext)
+static asm void __OSSaveFPUContext(register u32 dummy1, register u32 dummy2, register OSContext *fpucontext)
 {
     // clang-format off
   nofralloc
 
-  lhz     r3,   fpuContext->state
+  lhz     r3,   fpucontext->state
   ori     r3,   r3, 1
-  sth     r3,   fpuContext->state
+  sth     r3,   fpucontext->state
 
-  stfd    fp0,  fpuContext->fpr[0]
-  stfd    fp1,  fpuContext->fpr[1]
-  stfd    fp2,  fpuContext->fpr[2]
-  stfd    fp3,  fpuContext->fpr[3]
-  stfd    fp4,  fpuContext->fpr[4]
-  stfd    fp5,  fpuContext->fpr[5]
-  stfd    fp6,  fpuContext->fpr[6]
-  stfd    fp7,  fpuContext->fpr[7]
-  stfd    fp8,  fpuContext->fpr[8]
-  stfd    fp9,  fpuContext->fpr[9]
-  stfd    fp10, fpuContext->fpr[10]
-  stfd    fp11, fpuContext->fpr[11]
-  stfd    fp12, fpuContext->fpr[12]
-  stfd    fp13, fpuContext->fpr[13]
-  stfd    fp14, fpuContext->fpr[14]
-  stfd    fp15, fpuContext->fpr[15]
-  stfd    fp16, fpuContext->fpr[16]
-  stfd    fp17, fpuContext->fpr[17]
-  stfd    fp18, fpuContext->fpr[18]
-  stfd    fp19, fpuContext->fpr[19]
-  stfd    fp20, fpuContext->fpr[20]
-  stfd    fp21, fpuContext->fpr[21]
-  stfd    fp22, fpuContext->fpr[22]
-  stfd    fp23, fpuContext->fpr[23]
-  stfd    fp24, fpuContext->fpr[24]
-  stfd    fp25, fpuContext->fpr[25]
-  stfd    fp26, fpuContext->fpr[26]
-  stfd    fp27, fpuContext->fpr[27]
-  stfd    fp28, fpuContext->fpr[28]
-  stfd    fp29, fpuContext->fpr[29]
-  stfd    fp30, fpuContext->fpr[30]
-  stfd    fp31, fpuContext->fpr[31]
+  stfd    fp0,  fpucontext->fpr[0]
+  stfd    fp1,  fpucontext->fpr[1]
+  stfd    fp2,  fpucontext->fpr[2]
+  stfd    fp3,  fpucontext->fpr[3]
+  stfd    fp4,  fpucontext->fpr[4]
+  stfd    fp5,  fpucontext->fpr[5]
+  stfd    fp6,  fpucontext->fpr[6]
+  stfd    fp7,  fpucontext->fpr[7]
+  stfd    fp8,  fpucontext->fpr[8]
+  stfd    fp9,  fpucontext->fpr[9]
+  stfd    fp10, fpucontext->fpr[10]
+  stfd    fp11, fpucontext->fpr[11]
+  stfd    fp12, fpucontext->fpr[12]
+  stfd    fp13, fpucontext->fpr[13]
+  stfd    fp14, fpucontext->fpr[14]
+  stfd    fp15, fpucontext->fpr[15]
+  stfd    fp16, fpucontext->fpr[16]
+  stfd    fp17, fpucontext->fpr[17]
+  stfd    fp18, fpucontext->fpr[18]
+  stfd    fp19, fpucontext->fpr[19]
+  stfd    fp20, fpucontext->fpr[20]
+  stfd    fp21, fpucontext->fpr[21]
+  stfd    fp22, fpucontext->fpr[22]
+  stfd    fp23, fpucontext->fpr[23]
+  stfd    fp24, fpucontext->fpr[24]
+  stfd    fp25, fpucontext->fpr[25]
+  stfd    fp26, fpucontext->fpr[26]
+  stfd    fp27, fpucontext->fpr[27]
+  stfd    fp28, fpucontext->fpr[28]
+  stfd    fp29, fpucontext->fpr[29]
+  stfd    fp30, fpucontext->fpr[30]
+  stfd    fp31, fpucontext->fpr[31]
 
   mffs    fp0
-  stfd    fp0,  OS_CONTEXT_FPSCR(fpuContext)
+  stfd    fp0,  OS_CONTEXT_FPSCR(fpucontext)
 
-  lfd     fp0,  fpuContext->fpr[0]
+  lfd     fp0,  fpucontext->fpr[0]
 
   mfspr   r3, HID2
   rlwinm. r3, r3, 3, 31, 31
   bc      12, 2, _return
 
-  psq_st  fp0, OS_CONTEXT_PSF0(fpuContext), 0, 0
-  psq_st  fp1, OS_CONTEXT_PSF1(fpuContext), 0, 0
-  psq_st  fp2, OS_CONTEXT_PSF2(fpuContext), 0, 0
-  psq_st  fp3, OS_CONTEXT_PSF3(fpuContext), 0, 0
-  psq_st  fp4, OS_CONTEXT_PSF4(fpuContext), 0, 0
-  psq_st  fp5, OS_CONTEXT_PSF5(fpuContext), 0, 0
-  psq_st  fp6, OS_CONTEXT_PSF6(fpuContext), 0, 0
-  psq_st  fp7, OS_CONTEXT_PSF7(fpuContext), 0, 0
-  psq_st  fp8, OS_CONTEXT_PSF8(fpuContext), 0, 0
-  psq_st  fp9, OS_CONTEXT_PSF9(fpuContext), 0, 0
-  psq_st  fp10, OS_CONTEXT_PSF10(fpuContext), 0, 0
-  psq_st  fp11, OS_CONTEXT_PSF11(fpuContext), 0, 0
-  psq_st  fp12, OS_CONTEXT_PSF12(fpuContext), 0, 0
-  psq_st  fp13, OS_CONTEXT_PSF13(fpuContext), 0, 0
-  psq_st  fp14, OS_CONTEXT_PSF14(fpuContext), 0, 0
-  psq_st  fp15, OS_CONTEXT_PSF15(fpuContext), 0, 0
-  psq_st  fp16, OS_CONTEXT_PSF16(fpuContext), 0, 0
-  psq_st  fp17, OS_CONTEXT_PSF17(fpuContext), 0, 0
-  psq_st  fp18, OS_CONTEXT_PSF18(fpuContext), 0, 0
-  psq_st  fp19, OS_CONTEXT_PSF19(fpuContext), 0, 0
-  psq_st  fp20, OS_CONTEXT_PSF20(fpuContext), 0, 0
-  psq_st  fp21, OS_CONTEXT_PSF21(fpuContext), 0, 0
-  psq_st  fp22, OS_CONTEXT_PSF22(fpuContext), 0, 0
-  psq_st  fp23, OS_CONTEXT_PSF23(fpuContext), 0, 0
-  psq_st  fp24, OS_CONTEXT_PSF24(fpuContext), 0, 0
-  psq_st  fp25, OS_CONTEXT_PSF25(fpuContext), 0, 0
-  psq_st  fp26, OS_CONTEXT_PSF26(fpuContext), 0, 0
-  psq_st  fp27, OS_CONTEXT_PSF27(fpuContext), 0, 0
-  psq_st  fp28, OS_CONTEXT_PSF28(fpuContext), 0, 0
-  psq_st  fp29, OS_CONTEXT_PSF29(fpuContext), 0, 0
-  psq_st  fp30, OS_CONTEXT_PSF30(fpuContext), 0, 0
-  psq_st  fp31, OS_CONTEXT_PSF31(fpuContext), 0, 0
+  psq_st  fp0, OS_CONTEXT_PSF0(fpucontext), 0, 0
+  psq_st  fp1, OS_CONTEXT_PSF1(fpucontext), 0, 0
+  psq_st  fp2, OS_CONTEXT_PSF2(fpucontext), 0, 0
+  psq_st  fp3, OS_CONTEXT_PSF3(fpucontext), 0, 0
+  psq_st  fp4, OS_CONTEXT_PSF4(fpucontext), 0, 0
+  psq_st  fp5, OS_CONTEXT_PSF5(fpucontext), 0, 0
+  psq_st  fp6, OS_CONTEXT_PSF6(fpucontext), 0, 0
+  psq_st  fp7, OS_CONTEXT_PSF7(fpucontext), 0, 0
+  psq_st  fp8, OS_CONTEXT_PSF8(fpucontext), 0, 0
+  psq_st  fp9, OS_CONTEXT_PSF9(fpucontext), 0, 0
+  psq_st  fp10, OS_CONTEXT_PSF10(fpucontext), 0, 0
+  psq_st  fp11, OS_CONTEXT_PSF11(fpucontext), 0, 0
+  psq_st  fp12, OS_CONTEXT_PSF12(fpucontext), 0, 0
+  psq_st  fp13, OS_CONTEXT_PSF13(fpucontext), 0, 0
+  psq_st  fp14, OS_CONTEXT_PSF14(fpucontext), 0, 0
+  psq_st  fp15, OS_CONTEXT_PSF15(fpucontext), 0, 0
+  psq_st  fp16, OS_CONTEXT_PSF16(fpucontext), 0, 0
+  psq_st  fp17, OS_CONTEXT_PSF17(fpucontext), 0, 0
+  psq_st  fp18, OS_CONTEXT_PSF18(fpucontext), 0, 0
+  psq_st  fp19, OS_CONTEXT_PSF19(fpucontext), 0, 0
+  psq_st  fp20, OS_CONTEXT_PSF20(fpucontext), 0, 0
+  psq_st  fp21, OS_CONTEXT_PSF21(fpucontext), 0, 0
+  psq_st  fp22, OS_CONTEXT_PSF22(fpucontext), 0, 0
+  psq_st  fp23, OS_CONTEXT_PSF23(fpucontext), 0, 0
+  psq_st  fp24, OS_CONTEXT_PSF24(fpucontext), 0, 0
+  psq_st  fp25, OS_CONTEXT_PSF25(fpucontext), 0, 0
+  psq_st  fp26, OS_CONTEXT_PSF26(fpucontext), 0, 0
+  psq_st  fp27, OS_CONTEXT_PSF27(fpucontext), 0, 0
+  psq_st  fp28, OS_CONTEXT_PSF28(fpucontext), 0, 0
+  psq_st  fp29, OS_CONTEXT_PSF29(fpucontext), 0, 0
+  psq_st  fp30, OS_CONTEXT_PSF30(fpucontext), 0, 0
+  psq_st  fp31, OS_CONTEXT_PSF31(fpucontext), 0, 0
 
 _return:
     blr
     // clang-format on
 }
 
-asm void OSSaveFPUContext(register OSContext *fpuContext)
+asm void OSSaveFPUContext(register OSContext *fpucontext)
 {
     // clang-format off
   nofralloc
-  addi    r5, fpuContext, 0
+  addi    r5, fpucontext, 0
   b       __OSSaveFPUContext
     // clang-format on
 }
@@ -433,7 +433,8 @@ void OSDumpContext(OSContext *context)
 
     OSReport("\nGQRs----------\n");
     for (i = 0; i < 4; ++i) {
-        OSReport("gqr%d = 0x%08x \t gqr%d = 0x%08x\n", i, context->gqr[i], i + 4, context->gqr[i + 4]);
+        OSReport("gqr%d = 0x%08x \t gqr%d = 0x%08x\n",
+                 i, context->gqr[i], i + 4, context->gqr[i + 4]);
     }
 
     if (context->state & OS_CONTEXT_STATE_FPSAVED) {
