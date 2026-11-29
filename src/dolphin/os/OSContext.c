@@ -424,8 +424,9 @@ void OSDumpContext(OSContext *context)
     OSReport("------------------------- Context 0x%08x -------------------------\n", context);
 
     for (i = 0; i < 16; ++i) {
-        OSReport("r%-2d  = 0x%08x (%14d)  r%-2d  = 0x%08x (%14d)\n", i, context->gpr[i], context->gpr[i], i + 16, context->gpr[i + 16],
-            context->gpr[i + 16]);
+        OSReport("r%-2d  = 0x%08x (%14d)  r%-2d  = 0x%08x (%14d)\n",
+            i, context->gpr[i], context->gpr[i],
+            i + 16, context->gpr[i + 16], context->gpr[i + 16]);
     }
 
     OSReport("LR   = 0x%08x                   CR   = 0x%08x\n", context->lr, context->cr);
@@ -433,8 +434,7 @@ void OSDumpContext(OSContext *context)
 
     OSReport("\nGQRs----------\n");
     for (i = 0; i < 4; ++i) {
-        OSReport("gqr%d = 0x%08x \t gqr%d = 0x%08x\n",
-                 i, context->gqr[i], i + 4, context->gqr[i + 4]);
+        OSReport("gqr%d = 0x%08x \t gqr%d = 0x%08x\n", i, context->gqr[i], i + 4, context->gqr[i + 4]);
     }
 
     if (context->state & OS_CONTEXT_STATE_FPSAVED) {

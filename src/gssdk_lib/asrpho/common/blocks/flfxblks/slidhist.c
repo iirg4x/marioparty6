@@ -69,8 +69,8 @@ void SlidingHisto_NewItem(TriggerLR *This, f32 LogE)
 f32 SlidingHisto_LowerQuantile(TriggerLR *This, f32 Quantile)
 {
     unsigned int *pHisto = This->pHisto;
-    unsigned int CumSum = 0;
     unsigned int QuantThr;
+    unsigned int CumSum = 0;
 
     // The small bias makes a zero Quantile select the first occupied bin.
     QuantThr = (u32)ceilf((f32)(0.001 + Quantile * This->NbInHisto));
@@ -85,8 +85,8 @@ f32 SlidingHisto_LowerQuantile(TriggerLR *This, f32 Quantile)
 // ControlTriggerLR calls this while resetting or loading saved trigger state.
 void SlidingHisto_Clear(TriggerLR *This)
 {
-    unsigned int *pEnd = This->pHisto + This->NbBins;
     int *pFifo;
+    unsigned int *pEnd = This->pHisto + This->NbBins;
 
     while (pEnd > This->pHisto) {
         *--pEnd = 0;
@@ -103,10 +103,10 @@ void SlidingHisto_Clear(TriggerLR *This)
 // InitTriggerLR calls this while constructing the speech trigger block.
 int SlidingHisto_Init(TriggerLR *This)
 {
+    int RetVal = 0;
     struct _TOS *pTos = This->BaseBlock.Object.pTos;
     f32 lowerLogE;
     f32 upperLogE;
-    int RetVal = 0;
 
     lowerLogE = _tosGetProfileFloat(&This->BaseBlock.Object, 12, 6.5f);
     upperLogE = _tosGetProfileFloat(&This->BaseBlock.Object, 13, 27.0f);

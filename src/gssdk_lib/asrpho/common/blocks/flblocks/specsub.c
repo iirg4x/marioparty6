@@ -47,8 +47,8 @@ typedef struct SpecSub {
 /* Resets the SNR arrays, delay counter and LR value. */
 static void Reset(SpecSub *This)
 {
-    u32 NrBands = This->NbOutputBins;
     f32 *pTmp;
+    u32 NrBands = This->NbOutputBins;
 
     pTmp = This->pSnrPost;
     while (pTmp < This->pSnrPost + NrBands) {
@@ -67,10 +67,10 @@ static void Reset(SpecSub *This)
 /* Restores the noise estimates and delayed spectra from a saved session. */
 static void SpecSubPutSession(SpecSub *This, void *pSpecSubSession)
 {
-    f32 *pFlt;
     unsigned int i;
     unsigned int nbs;
     u32 *pDWord = pSpecSubSession;
+    f32 *pFlt;
     f32 *pIn = (f32 *) (pDWord + 3);
 
     nbs = This->NbOutputBins;
@@ -104,35 +104,32 @@ static void SpecSubPutSession(SpecSub *This, void *pSpecSubSession)
 /* Saves the noise estimates and delayed spectra into the session buffer. */
 static void SpecSubGetSession(SpecSub *This, void *pSpecSubSession)
 {
-    u32 *pFifoOffsets;
-    f32 *pFlt;
-    u32 arraySize;
-    u32 spectrumSize;
-    u8 *session = (u8 *) pSpecSubSession + 2 * sizeof(u32) + sizeof(f32);
+    unsigned int nbs;
     u32 *pDWord = pSpecSubSession;
+    f32 *pFlt;
+    f32 *pIn = (f32 *) (pDWord + 3);
 
-    spectrumSize = This->NbOutputBins;
-    arraySize = spectrumSize * sizeof(f32);
+    nbs = This->NbOutputBins;
 
     *pDWord = This->DelayCtr;
     pDWord[1] = This->NoiseUpdateCtr;
     pFlt = (f32 *) (pDWord + 2);
     *pFlt = This->LR;
-    memcpy(session, This->pNoiseSpec, arraySize);
-    session += arraySize;
-    memcpy(session, This->pSnrPrio, arraySize);
-    session += arraySize;
-    memcpy(session, This->pSnrPost, arraySize);
-    session += arraySize;
-    memcpy(session, This->Gain, arraySize);
-    session += arraySize;
+    memcpy(pIn, This->pNoiseSpec, nbs * sizeof(f32));
+    pIn += nbs;
+    memcpy(pIn, This->pSnrPrio, nbs * sizeof(f32));
+    pIn += nbs;
+    memcpy(pIn, This->pSnrPost, nbs * sizeof(f32));
+    pIn += nbs;
+    memcpy(pIn, This->Gain, nbs * sizeof(f32));
+    pIn += nbs;
 
-    pFifoOffsets = (u32 *) session;
-    pFifoOffsets[0] = This->pFifoBufWr - This->pFifoBufStart;
-    pFifoOffsets[1] = This->pFifoBufRd - This->pFifoBufStart;
-    session += 2 * sizeof(u32);
-    spectrumSize *= This->Delay + 1;
-    memcpy(session, This->pFifoBufStart, spectrumSize * sizeof(f32));
+    pDWord = (u32 *) pIn;
+    pDWord[0] = This->pFifoBufWr - This->pFifoBufStart;
+    pDWord[1] = This->pFifoBufRd - This->pFifoBufStart;
+    pIn += 2;
+    nbs *= This->Delay + 1;
+    memcpy(pIn, This->pFifoBufStart, nbs * sizeof(f32));
 }
 
 /* Estimates noise and applies spectral gain to suppress it. */
@@ -330,12 +327,12 @@ static void SpectralSubtraction(SpecSub *This, u8 FrameType, f32 *pInSpec, f32 *
 static void ProcessSpecSub(struct _BLOCK *_This, void *pInputs, int NbrInputs)
 {
     SpecSub *This = (SpecSub *) _This;
+    u8 *pFrameType;
     f32 *pSpecIn;
     f32 *pSpecOut;
     f32 *pNoiseSpecOut;
     f32 *pEnergyOut;
     f32 *pLogLR;
-    u8 *pFrameType;
 
     if (((void **) pInputs)[0] == NULL) {
         return;
