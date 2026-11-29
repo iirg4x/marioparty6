@@ -992,7 +992,7 @@ void mbTutorialMgCallExec(int type)
             mgData = &MgDataTbl[list[i]];
         }
         data->obj[i] = fn_8003AB38(mbObjMan, 257, 0, 0, -1, TutorialMgCallOMExec);
-        work = ((TUTORIALMGCALLWORK *)(&(data->obj[i]->work[0])));
+        work = ((TUTORIALMGCALLWORK *)&data->obj[i]->work[0]);
         work->dispF = TRUE;
         work->cursorNo = i;
         data->obj[i]->trans.y = mgCallWinYOfsTbl[listNum][i];
@@ -1069,7 +1069,7 @@ static void TutorialMgCallListGet(int type, int num, s16 *list)
  * frame. */
 static void TutorialMgCallOMExec(OMOBJ *obj)
 {
-    TUTORIALMGCALLWORK *work = ((TUTORIALMGCALLWORK *)(&(obj->work[0])));
+    TUTORIALMGCALLWORK *work = ((TUTORIALMGCALLWORK *)&obj->work[0]);
     HuVec2f size;
     float weight;
     float sinValue;
@@ -1144,7 +1144,7 @@ static void TutorialMgCallOMExec(OMOBJ *obj)
 /* Starts a choice's 30-frame slide-in animation. */
 static void TutorialMgCallSlideInSet(OMOBJ *obj)
 {
-    TUTORIALMGCALLWORK *work = ((TUTORIALMGCALLWORK *)(&(obj->work[0])));
+    TUTORIALMGCALLWORK *work = ((TUTORIALMGCALLWORK *)&obj->work[0]);
 
     work->slideInF = TRUE;
     work->state = 0;
@@ -1155,7 +1155,7 @@ static void TutorialMgCallSlideInSet(OMOBJ *obj)
 /* Reports whether a roulette choice has completed its slide-in. */
 static BOOL TutorialMgCallSlideInCheck(OMOBJ *obj)
 {
-    TUTORIALMGCALLWORK *work = ((TUTORIALMGCALLWORK *)(&(obj->work[0])));
+    TUTORIALMGCALLWORK *work = ((TUTORIALMGCALLWORK *)&obj->work[0]);
 
     if (work->slideInF) {
         return FALSE;
@@ -1167,7 +1167,7 @@ static BOOL TutorialMgCallSlideInCheck(OMOBJ *obj)
  * available. */
 static void TutorialMgCallGrowSet(OMOBJ *obj)
 {
-    TUTORIALMGCALLWORK *work = ((TUTORIALMGCALLWORK *)(&(obj->work[0])));
+    TUTORIALMGCALLWORK *work = ((TUTORIALMGCALLWORK *)&obj->work[0]);
 
     work->state = 4;
     work->time = 0;
@@ -1181,7 +1181,7 @@ static void TutorialMgCallGrowSet(OMOBJ *obj)
 /* Marks a roulette choice for removal by its object callback. */
 static void TutorialMgCallKill(OMOBJ *obj)
 {
-    TUTORIALMGCALLWORK *work = ((TUTORIALMGCALLWORK *)(&(obj->work[0])));
+    TUTORIALMGCALLWORK *work = ((TUTORIALMGCALLWORK *)&obj->work[0]);
 
     work->killF = TRUE;
 }

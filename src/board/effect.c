@@ -69,7 +69,7 @@ void mbEffFadeOutSet(s16 maxTime)
     if(maxTime <= 0) {
         maxTime = 1;
     }
-    work = ((FADEEFFWORK *)(&(fadeOMObj->work[0])));
+    work = ((FADEEFFWORK *)&fadeOMObj->work[0]);
     work->maxTime = maxTime;
     OSs16tof32(&maxTime, &maxTimeFloat);
     work->alphaStep = -work->color.a/maxTimeFloat;
@@ -82,7 +82,7 @@ void mbEffFadeCreate(s16 maxTime, u8 targetAlpha)
 {
     FADEEFFWORK *work;
     if(fadeOMObj) {
-        work = ((FADEEFFWORK *)(&(fadeOMObj->work[0])));
+        work = ((FADEEFFWORK *)&fadeOMObj->work[0]);
         work->killF = TRUE;
         while(fadeOMObj) {
             HuPrcVSleep();
@@ -93,7 +93,7 @@ void mbEffFadeCreate(s16 maxTime, u8 targetAlpha)
     if(maxTime <= 0) {
         maxTime = 1;
     }
-    work = ((FADEEFFWORK *)(&(fadeOMObj->work[0])));
+    work = ((FADEEFFWORK *)&fadeOMObj->work[0]);
     work->killF = FALSE;
     work->pauseF = FALSE;
     work->color.r = 0;
@@ -116,7 +116,7 @@ BOOL mbEffFadeDoneCheck(void)
     if(!fadeOMObj) {
         return TRUE;
     }
-    work = ((FADEEFFWORK *)(&(fadeOMObj->work[0])));
+    work = ((FADEEFFWORK *)&fadeOMObj->work[0]);
     return (work->pauseF) ? TRUE : FALSE;
 }
 
@@ -124,7 +124,7 @@ BOOL mbEffFadeDoneCheck(void)
 void mbEffFadeCameraSet(u16 cameraBit)
 {
     if(fadeOMObj) {
-        FADEEFFWORK *work = ((FADEEFFWORK *)(&(fadeOMObj->work[0])));
+        FADEEFFWORK *work = ((FADEEFFWORK *)&fadeOMObj->work[0]);
         fn_80026B64(work->modelId, cameraBit);
     }
 }
@@ -138,7 +138,7 @@ BOOL mbEffFadeCheck(void)
 // Object-manager callback: animate overlay alpha and remove completed fade-outs.
 static void FadeOMExec(OMOBJ *obj)
 {
-    FADEEFFWORK *work = ((FADEEFFWORK *)(&(obj->work[0])));
+    FADEEFFWORK *work = ((FADEEFFWORK *)&obj->work[0]);
     float overlayAlpha;
     if(work->killF || mbExitCheck()) {
         if(work->modelId != -1) {
@@ -178,7 +178,7 @@ static void FadeDraw(HU3D_MODEL *modelP, Mtx *mtx)
 	if(!fadeOMObj) {
 		return;
 	}
-	work = ((FADEEFFWORK *)(&(fadeOMObj->work[0])));
+	work = ((FADEEFFWORK *)&fadeOMObj->work[0]);
 	x1 = 0.0f;
 	x2 = HU_FB_WIDTH;
 	y1 = 0.0f;
@@ -254,7 +254,7 @@ void mbEffConfettiCreate(HuVecF *origin, s16 maxCnt, float radialSpread)
         HuPrcSleep(17);
     }
     confettiOMObj = obj = fn_8003AB38(mbObjMan, 257, 0, 0, -1, EffConfettiOMExec);
-    work = ((CONFETTIEFFWORK *)(&(obj->work[0])));
+    work = ((CONFETTIEFFWORK *)&obj->work[0]);
     work->killF = FALSE;
     work->pauseF = FALSE;
     work->maxCnt = maxCnt;
@@ -281,7 +281,7 @@ void mbEffConfettiCreate(HuVecF *origin, s16 maxCnt, float radialSpread)
 void mbEffConfettiKill(void)
 {
     if(confettiOMObj) {
-        ((CONFETTIEFFWORK *)(&(confettiOMObj->work[0])))->killF = TRUE;
+        ((CONFETTIEFFWORK *)&confettiOMObj->work[0])->killF = TRUE;
     }
 }
 
@@ -294,7 +294,7 @@ void mbEffConfettiReset(void)
     if(!confettiOMObj) {
         return;
     }
-    work = ((CONFETTIEFFWORK *)(&(confettiOMObj->work[0])));
+    work = ((CONFETTIEFFWORK *)&confettiOMObj->work[0]);
     work->pauseF = TRUE;
     for(data=work->data, i=0; i<work->maxCnt; i++, data++) {
         if(data->time != -1 && data->time > 16) {
@@ -306,7 +306,7 @@ void mbEffConfettiReset(void)
 // Object-manager callback: run emission and particle updates once per board update.
 static void EffConfettiOMExec(OMOBJ *obj)
 {
-    CONFETTIEFFWORK *work = ((CONFETTIEFFWORK *)(&(obj->work[0])));
+    CONFETTIEFFWORK *work = ((CONFETTIEFFWORK *)&obj->work[0]);
     if(work->killF || mbExitCheck()) {
         mbObjKill(work->modelId);
         fn_800262D0(work->hookMdlId);
@@ -322,7 +322,7 @@ static void EffConfettiOMExec(OMOBJ *obj)
 // Emit pieces into free slots, increasing the count during effect startup.
 static void EffConfettiAdd(OMOBJ *obj)
 {
-    CONFETTIEFFWORK *work = ((CONFETTIEFFWORK *)(&(obj->work[0])));
+    CONFETTIEFFWORK *work = ((CONFETTIEFFWORK *)&obj->work[0]);
     int j, i;
     CONFETTIEFFDATA *data;
     if(work->pauseF) {
@@ -369,7 +369,7 @@ static void EffConfettiUpdate(OMOBJ *obj)
     int i;
     BOOL noKillF = FALSE;
     CONFETTIEFFDATA *data;
-    CONFETTIEFFWORK *work = ((CONFETTIEFFWORK *)(&(obj->work[0])));
+    CONFETTIEFFWORK *work = ((CONFETTIEFFWORK *)&obj->work[0]);
 
     for(data=work->data, i=0; i<work->maxCnt; i++, data++) {
         if(data->time == -1) {
@@ -416,7 +416,7 @@ static void EffConfettiDraw(HU3D_MODEL *modelP, Mtx *mtx)
     if(!confettiOMObj || mbExitCheck()) {
         return;
     } else {
-        CONFETTIEFFWORK *work = ((CONFETTIEFFWORK *)(&(confettiOMObj->work[0])));
+        CONFETTIEFFWORK *work = ((CONFETTIEFFWORK *)&confettiOMObj->work[0]);
         HU3D_MODEL *modelDataP = &lbl_802C01C8[mbObjModelIDGet(work->modelId)];
         int i;
         CONFETTIEFFDATA *data;

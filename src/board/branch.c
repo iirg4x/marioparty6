@@ -86,7 +86,7 @@ static void BranchGuideCreate(int playerNo, int masuId, s16 *linkTbl, int linkNu
     guideOMObj[playerNo] = obj = fn_8003AB38(mbObjMan, 0x100, 0, 0, -1, BranchGuideOMExec);
     omSetStatBit(obj, (1 << 8));
     obj->scale.x = obj->scale.y = obj->scale.z = 3.0f;
-    work = ((BRANCHGUIDEWORK *)(&(obj->work[0])));
+    work = ((BRANCHGUIDEWORK *)&obj->work[0]);
     work->linkNum = linkNum;
     work->killF = FALSE;
     work->flag = FALSE;
@@ -118,7 +118,7 @@ static void BranchGuideCreate(int playerNo, int masuId, s16 *linkTbl, int linkNu
 
 static void BranchGuideOMExec(OMOBJ *obj)
 {
-    BRANCHGUIDEWORK *work = ((BRANCHGUIDEWORK *)(&(obj->work[0])));
+    BRANCHGUIDEWORK *work = ((BRANCHGUIDEWORK *)&obj->work[0]);
 
     if (work->killF || mbExitCheck()) {
         int i;
@@ -148,7 +148,7 @@ static void BranchGuideOMExec(OMOBJ *obj)
 static inline void BranchGuideChoiceSet(int playerNo, int choice)
 {
     if (guideOMObj[playerNo]) {
-        BRANCHGUIDEWORK *work = ((BRANCHGUIDEWORK *)(&(guideOMObj[playerNo]->work[0])));
+        BRANCHGUIDEWORK *work = ((BRANCHGUIDEWORK *)&guideOMObj[playerNo]->work[0]);
         work->choice = choice;
     }
 }
@@ -156,7 +156,7 @@ static inline void BranchGuideChoiceSet(int playerNo, int choice)
 static inline void BranchGuideKill(int playerNo)
 {
     if (guideOMObj[playerNo]) {
-        BRANCHGUIDEWORK *work = ((BRANCHGUIDEWORK *)(&(guideOMObj[playerNo]->work[0])));
+        BRANCHGUIDEWORK *work = ((BRANCHGUIDEWORK *)&guideOMObj[playerNo]->work[0]);
         work->killF = TRUE;
         HuPrcSleep(10);
     }

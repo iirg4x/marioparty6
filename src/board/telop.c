@@ -300,7 +300,7 @@ void mbTelopCreate(int playerNo, int telopNo, BOOL waitF)
 
     telopOMObj = fn_8003AB38(mbObjMan, 262, 1, 0, -1, TelopInitOMExec);
     omSetStatBit(telopOMObj, (1 << 8));
-    telopWork = ((TELOP_WORK *)(&(telopOMObj->work[0])));
+    telopWork = ((TELOP_WORK *)&telopOMObj->work[0]);
     telopWork->killF = FALSE;
     telopWork->playerNo = playerNo;
     telopWork->mode = 0;
@@ -340,7 +340,7 @@ static void TelopInitOMExec(OMOBJ *obj)
 {
     TELOP_WORK *telopWork;
 
-    telopWork = ((TELOP_WORK *)(&(obj->work[0])));
+    telopWork = ((TELOP_WORK *)&obj->work[0]);
     telopWork->mode = 0;
     telopWork->time = 0;
     telopWork->maxTime = telopWork->telopNo >= 16 ? 60 : 15;
@@ -357,7 +357,7 @@ static void TelopOMExec(OMOBJ *obj)
     TELOP_WORK *telopWork;
     float animationProgress;
 
-    telopWork = ((TELOP_WORK *)(&(obj->work[0])));
+    telopWork = ((TELOP_WORK *)&obj->work[0]);
     if (telopWork->killF || mbExitCheck()) {
         espKill(obj->mdlId[0]);
         telopOMObj = NULL;
@@ -429,7 +429,7 @@ void mbTelopLastTurnCreate(void)
 
     turnsRemaining = lbl_80265B70.turnMax - lbl_80265B70.turnNo;
     telopLastTurnOMObj = turnNoticeObj = fn_8003AB38(mbObjMan, 0, 0, 0, -1, TelopLastTurnOMExec);
-    turnNoticeWork = ((TELOP_LAST_TURN_WORK *)(&(turnNoticeObj->work[0])));
+    turnNoticeWork = ((TELOP_LAST_TURN_WORK *)&turnNoticeObj->work[0]);
     turnNoticeWork->killF = FALSE;
     turnNoticeWork->delay = 0;
     turnNoticeWork->angle = 0;
@@ -487,7 +487,7 @@ static void TelopLastTurnOMExec(OMOBJ *obj)
     float sineValue;
     float animationProgress;
 
-    turnNoticeWork = ((TELOP_LAST_TURN_WORK *)(&(obj->work[0])));
+    turnNoticeWork = ((TELOP_LAST_TURN_WORK *)&obj->work[0]);
     if (turnNoticeWork->killF || mbExitCheck()) {
         HuSprGrpKill(turnNoticeWork->grpId);
         mbPauseHookPop(TelopLastTurnPauseHook);
@@ -543,7 +543,7 @@ static void TelopLastTurnPauseHook(BOOL dispF)
     TELOP_LAST_TURN_WORK *turnNoticeWork;
     s32 spriteIndex;
 
-    turnNoticeWork = ((TELOP_LAST_TURN_WORK *)(&(telopLastTurnOMObj->work[0])));
+    turnNoticeWork = ((TELOP_LAST_TURN_WORK *)&telopLastTurnOMObj->work[0]);
     for (spriteIndex = 0; spriteIndex < 3; spriteIndex++) {
         if (dispF) {
             HuSprAttrReset(turnNoticeWork->grpId, spriteIndex, HUSPR_ATTR_DISPOFF);
@@ -564,7 +564,7 @@ void mbTelopTimeCreate(void)
 
     telopTimeOMObj = timerObj = fn_8003AB38(mbObjMan, 0, 1, 0, -1, TelopTimeOMExec);
     omSetStatBit(timerObj, (1 << 8));
-    timerWork = ((TELOP_TIME_WORK *)(&(timerObj->work[0])));
+    timerWork = ((TELOP_TIME_WORK *)&timerObj->work[0]);
     timerWork->killF = FALSE;
     timerWork->time = timerWork->maxTime = 0;
     timerWork->mode = 0;
@@ -582,7 +582,7 @@ static void TelopTimeOMExec(OMOBJ *obj)
     float rotation;
     float fadeProgress;
 
-    timerWork = ((TELOP_TIME_WORK *)(&(obj->work[0])));
+    timerWork = ((TELOP_TIME_WORK *)&obj->work[0]);
     if (timerWork->killF || mbExitCheck()) {
         mbTelopTimeSprKill(obj->mdlId[0]);
         obj->mdlId[0] = -1;
@@ -866,7 +866,7 @@ void mbTauntInit(void)
 void mbTauntClose(void)
 {
     if (tauntOMObj) {
-        TAUNT_WORK *tauntWork = ((TAUNT_WORK *)(&(tauntOMObj->work[0])));
+        TAUNT_WORK *tauntWork = ((TAUNT_WORK *)&tauntOMObj->work[0]);
         tauntWork->killF = TRUE;
         fn_8006A1C4(FLAG_BOARD_WALKDONE);
     }
@@ -882,7 +882,7 @@ static void TauntOMExec(OMOBJ *obj)
     BOOL characterEnabled;
     int playerIndex;
 
-    tauntWork = ((TAUNT_WORK *)(&(obj->work[0])));
+    tauntWork = ((TAUNT_WORK *)&obj->work[0]);
     if (tauntWork->killF || mbExitCheck()) {
         for (playerIndex = 0; playerIndex < 4; playerIndex++) {
             if (tauntSeNo[playerIndex] >= 0) {
@@ -1067,7 +1067,7 @@ void mbTelopTimeChangeCreate(void)
     telopTimeChangeOMObj = timeChangeObj = fn_8003AB38(mbObjMan, 0, 8, 0, -1,
         TelopTimeChangeOMExec);
     omSetStatBit(timeChangeObj, (1 << 8));
-    timeChangeWork = ((TELOP_TIME_CHANGE_WORK *)(&(timeChangeObj->work[0])));
+    timeChangeWork = ((TELOP_TIME_CHANGE_WORK *)&timeChangeObj->work[0]);
     timeChangeWork->killF = FALSE;
     timeChangeWork->mode = 0;
     timeChangeWork->time = 0;
@@ -1137,7 +1137,7 @@ static void TelopTimeChangeOMExec(OMOBJ *obj)
     float spritePosY;
     s32 languageIndex;
 
-    timeChangeWork = ((TELOP_TIME_CHANGE_WORK *)(&(obj->work[0])));
+    timeChangeWork = ((TELOP_TIME_CHANGE_WORK *)&obj->work[0]);
     if (timeChangeWork->killF || mbExitCheck()) {
         s32 spriteIndex;
 
@@ -1273,7 +1273,7 @@ void mbTelopTimeChangeKill(void)
 {
     if (telopTimeChangeOMObj) {
         TELOP_TIME_CHANGE_WORK *timeChangeWork =
-            ((TELOP_TIME_CHANGE_WORK *)(&(telopTimeChangeOMObj->work[0])));
+            ((TELOP_TIME_CHANGE_WORK *)&telopTimeChangeOMObj->work[0]);
         timeChangeWork->killF = TRUE;
     }
 }
@@ -1286,6 +1286,6 @@ BOOL mbTelopTimeChangeCheck(void)
     if (telopTimeChangeOMObj == NULL) {
         return FALSE;
     }
-    timeChangeWork = ((TELOP_TIME_CHANGE_WORK *)(&(telopTimeChangeOMObj->work[0])));
+    timeChangeWork = ((TELOP_TIME_CHANGE_WORK *)&telopTimeChangeOMObj->work[0]);
     return timeChangeWork->completeF == FALSE;
 }

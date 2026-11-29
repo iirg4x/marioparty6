@@ -961,7 +961,7 @@ static int MgRouletteExec(int type, MGCALLWORK *workP)
         mgData = &MgDataTbl[mgTbl[i]];
         mgListObj[i] = fn_8003AB38(mbObjMan, MGCALL_ROULETTE_OBJECT_PRIORITY,
             0, 0, -1, MgRouletteOMExec);
-        listWork = ((MGLISTWORK *)(&(mgListObj[i]->work[0])));
+        listWork = ((MGLISTWORK *)&mgListObj[i]->work[0]);
         listWork->dispF = TRUE;
         listWork->no = i;
         mgListObj[i]->trans.y = posYTbl[listNum][i] + 32;
@@ -1511,7 +1511,7 @@ static int MgRouletteNumMicSingleGet(int type, int height, s16 *noTbl)
 
 static void MgRouletteOMExec(OMOBJ *obj)
 {
-    MGLISTWORK *work = ((MGLISTWORK *)(&(obj->work[0])));
+    MGLISTWORK *work = ((MGLISTWORK *)&obj->work[0]);
     float weight;
     float time;
     HuVec2f winSize;
@@ -1587,7 +1587,7 @@ static void MgRouletteOMExec(OMOBJ *obj)
 
 static void MgRouletteSlide(OMOBJ *obj)
 {
-    MGLISTWORK *work = ((MGLISTWORK *)(&(obj->work[0])));
+    MGLISTWORK *work = ((MGLISTWORK *)&obj->work[0]);
 
     work->slideF = TRUE;
     work->mode = 0;
@@ -1597,7 +1597,7 @@ static void MgRouletteSlide(OMOBJ *obj)
 
 static void MgRouletteFocus(OMOBJ *obj)
 {
-    MGLISTWORK *work = ((MGLISTWORK *)(&(obj->work[0])));
+    MGLISTWORK *work = ((MGLISTWORK *)&obj->work[0]);
 
     work->mode = 4;
     work->time = 0;
@@ -1610,7 +1610,7 @@ static void MgRouletteFocus(OMOBJ *obj)
 
 static BOOL MgRouletteSlideCheck(OMOBJ *obj)
 {
-    MGLISTWORK *work = ((MGLISTWORK *)(&(obj->work[0])));
+    MGLISTWORK *work = ((MGLISTWORK *)&obj->work[0]);
 
     if (work->slideF) {
         return FALSE;
@@ -1621,7 +1621,7 @@ static BOOL MgRouletteSlideCheck(OMOBJ *obj)
 
 void mbMgRouletteFocusKill(BOOL killF)
 {
-    MGLISTWORK *work = ((MGLISTWORK *)(&(mgListObj[mgCallFocus]->work[0])));
+    MGLISTWORK *work = ((MGLISTWORK *)&mgListObj[mgCallFocus]->work[0]);
 
     work->dispF = killF;
 }
@@ -2806,7 +2806,7 @@ void mbev_MgCallTutorial(void)
     for (i = 0; i < 4; i++) {
         if ((u32)mgListObj[i] != 0) {
             listObj = mgListObj[i];
-            listWork = ((MGLISTWORK *)(&(listObj->work[0])));
+            listWork = ((MGLISTWORK *)&listObj->work[0]);
             listWork->killF = TRUE;
         }
     }

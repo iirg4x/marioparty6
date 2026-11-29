@@ -1127,7 +1127,7 @@ static BOOL SNpcMoveExec(void)
         otherPlayerTbl[otherCount] = -1;
         snpcWork->rotateObj = fn_8003AB38(mbObjMan, SNPC_MOVE_OBJ_PRIORITY, 0, 0,
             -1, SNpcMoveOMExec);
-        ((SNPCMOVEOMWORK *)(&(snpcWork->rotateObj->work[0])))->masuId =
+        ((SNPCMOVEOMWORK *)&snpcWork->rotateObj->work[0])->masuId =
             (s16)nextMasu;
         while (snpcWork->rotateObj) {
             HuPrcVSleep();
@@ -1552,7 +1552,7 @@ static void SNpcMoveOMExec(OMOBJ *obj)
     float weight;
     BOOL endF;
 
-    work = ((SNPCMOVEOMWORK *)(&(obj->work[0])));
+    work = ((SNPCMOVEOMWORK *)&obj->work[0]);
     endF = FALSE;
     if (mbExitCheck() || work->killF) {
         omDelObjEx(fn_8000DD9C(), obj);
@@ -1655,7 +1655,7 @@ static void SNpcTargetAngleSet(float angle)
 {
     snpcWork->rotateObj = fn_8003AB38(mbObjMan, SNPC_MOVE_OBJ_PRIORITY, 0,
         0, -1, SNpcRotateUpdate);
-    ((SNPCROTATEWORK *)(&(snpcWork->rotateObj->work[0])))->targetAngle = angle;
+    ((SNPCROTATEWORK *)&snpcWork->rotateObj->work[0])->targetAngle = angle;
 }
 
 // Waits for the turn update and model-motion blend after a movement or event turn.
@@ -1690,7 +1690,7 @@ static void SNpcRotateUpdate(OMOBJ *obj)
     float angle;
     float magnitudeResult;
 
-    work = ((SNPCROTATEWORK *)(&(obj->work[0])));
+    work = ((SNPCROTATEWORK *)&obj->work[0]);
     endF = FALSE;
     if (mbExitCheck() || work->killF) {
         omDelObjEx(fn_8000DD9C(), obj);
@@ -1754,7 +1754,7 @@ static void SNpcPosFixUpdate(OMOBJ *obj)
     float time;
     float angle;
 
-    work = ((SNPCROTATEWORK *)(&(obj->work[0])));
+    work = ((SNPCROTATEWORK *)&obj->work[0]);
     endF = FALSE;
     if (mbExitCheck() || work->killF) {
         omDelObjEx(fn_8000DD9C(), obj);
@@ -1833,9 +1833,9 @@ static void SNpcZoomSet(float zoom)
         snpcWork->zoomObj = fn_8003AB38(mbObjMan, SNPC_MOVE_OBJ_PRIORITY, 0,
             0, -1, SNpcZoomUpdate);
     }
-    ((SNPCZOOMWORK *)(&(snpcWork->zoomObj->work[0])))->initF = FALSE;
-    ((SNPCZOOMWORK *)(&(snpcWork->zoomObj->work[0])))->killF = FALSE;
-    ((SNPCZOOMWORK *)(&(snpcWork->zoomObj->work[0])))->targetZoom = zoom;
+    ((SNPCZOOMWORK *)&snpcWork->zoomObj->work[0])->initF = FALSE;
+    ((SNPCZOOMWORK *)&snpcWork->zoomObj->work[0])->killF = FALSE;
+    ((SNPCZOOMWORK *)&snpcWork->zoomObj->work[0])->targetZoom = zoom;
 }
 
 static BOOL SNpcZoomCheck(void)
@@ -1858,7 +1858,7 @@ static void SNpcZoomUpdate(OMOBJ *obj)
     BOOL endF;
     float time;
 
-    work = ((SNPCZOOMWORK *)(&(obj->work[0])));
+    work = ((SNPCZOOMWORK *)&obj->work[0]);
     endF = FALSE;
     if (mbExitCheck() || work->killF) {
         omDelObjEx(fn_8000DD9C(), obj);
@@ -2472,7 +2472,7 @@ static void SNpcPlayerMoveFunc(int playerNo)
     obj = snpcWork->moveObj = fn_8003AB38(mbObjMan, SNPC_MOVE_OBJ_PRIORITY, 0,
         0, -1,
         SNpcPlayerMoveObjExec);
-    work = ((SNPCMOVEWORK *)(&(obj->work[0])));
+    work = ((SNPCMOVEWORK *)&obj->work[0]);
     masuIdNext = lbl_80265750[playerNo].masuIdNext;
     masuIdPrev = lbl_80265750[playerNo].masuIdPrev;
     mbPlayerPosGet(playerNo, &obj->trans);
@@ -2571,7 +2571,7 @@ static void SNpcPlayerMoveObjExec(OMOBJ *obj)
     SNPCMOVEWORK *work;
     float time;
 
-    work = ((SNPCMOVEWORK *)(&(obj->work[0])));
+    work = ((SNPCMOVEWORK *)&obj->work[0]);
     if (mbExitCheck() || work->killF) {
         lbl_80265750[work->playerNo].moveF = FALSE;
         omDelObjEx(fn_8000DD9C(), obj);
@@ -3530,17 +3530,17 @@ static void SNpcStarCreate(int type, BOOL lowerStarF, HuVecF *pos)
         obj = fn_8003AB38(mbObjMan, SNPC_MOVE_OBJ_PRIORITY,
             SNPC_STAR_MODEL_SLOT_COUNT, 0, -1, SNpcStarObjExec);
         snpcWork->starObj = obj;
-        ((SNPCSTAREFFWORK *)(&(snpcWork->starObj->work[0])))->isKoopa = FALSE;
+        ((SNPCSTAREFFWORK *)&snpcWork->starObj->work[0])->isKoopa = FALSE;
     } else {
         obj = fn_8003AB38(mbObjMan, SNPC_MOVE_OBJ_PRIORITY,
             SNPC_STAR_MODEL_SLOT_COUNT, 0, -1, SNpcStarObjExec);
         snpcWork->starObj = obj;
-        ((SNPCSTAREFFWORK *)(&(snpcWork->starObj->work[0])))->isKoopa = TRUE;
+        ((SNPCSTAREFFWORK *)&snpcWork->starObj->work[0])->isKoopa = TRUE;
     }
 
     omSetStatBit(obj, (1 << 8));
     if (lowerStarF) {
-        ((SNPCSTAREFFWORK *)(&(snpcWork->starObj->work[0])))->lowerStarF = TRUE;
+        ((SNPCSTAREFFWORK *)&snpcWork->starObj->work[0])->lowerStarF = TRUE;
     }
     MBBoardVecCopy(pos, &obj->trans);
 
@@ -3567,7 +3567,7 @@ static void SNpcStarObjExec(OMOBJ *obj)
     SNPCSTAREFFWORK *work;
     float phase;
 
-    work = ((SNPCSTAREFFWORK *)(&(obj->work[0])));
+    work = ((SNPCSTAREFFWORK *)&obj->work[0]);
     if (mbExitCheck() || work->killF) {
         mbObjKill(obj->mdlId[0]);
         SNpcStarEffKill(obj->mdlId[1]);

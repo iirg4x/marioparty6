@@ -601,7 +601,7 @@ static void DiceObjCreate(DICE_WORK *work)
     time = mbRandMod(work->valueNum) + 0.5f;
     mbObjMotionTimeSet(obj->mdlId[0], time);
     mbObjAlphaSet(obj->mdlId[0], 0);
-    objWork = ((DICE_OBJ_WORK *)(&(obj->work[0])));
+    objWork = ((DICE_OBJ_WORK *)&obj->work[0]);
     objWork->killF = FALSE;
     objWork->lockF = FALSE;
     objWork->fadeF = diceFadeFlagTbl[work->diceType];
@@ -641,7 +641,7 @@ static void DiceObjCreate(DICE_WORK *work)
 // Object-manager callback that advances and removes the animated die each frame.
 static void DiceObjOMExec(OMOBJ *obj)
 {
-    DICE_OBJ_WORK *objWork = ((DICE_OBJ_WORK *)(&(obj->work[0])));
+    DICE_OBJ_WORK *objWork = ((DICE_OBJ_WORK *)&obj->work[0]);
     DICE_WORK *work = obj->data;
     int i;
     float time;
@@ -786,7 +786,7 @@ static void DiceObjOMExec(OMOBJ *obj)
 
 static void DiceObjKillSet(OMOBJ *obj)
 {
-    ((DICE_OBJ_WORK *)(&(obj->work[0])))->killF = TRUE;
+    ((DICE_OBJ_WORK *)&obj->work[0])->killF = TRUE;
 }
 
 static const float lbl_802C3868 = 0.033333335f;
@@ -796,7 +796,7 @@ static const float lbl_802C3870 = 0.15f;
 // Object-manager callback that scales and optionally fades a die model each frame.
 static void DiceFadeOMExec(OMOBJ *obj)
 {
-    DICE_FADE_WORK *work = ((DICE_FADE_WORK *)(&(obj->work[0])));
+    DICE_FADE_WORK *work = ((DICE_FADE_WORK *)&obj->work[0]);
     float time;
     float scale;
 
@@ -840,7 +840,7 @@ void mbDiceFadeSet(int playerNo)
     }
     obj = diceFadeOMObj[playerNo];
     if (obj != NULL) {
-        work = ((DICE_FADE_WORK *)(&(obj->work[0])));
+        work = ((DICE_FADE_WORK *)&obj->work[0]);
         work->fadeF = TRUE;
         work->time = 0;
     }
@@ -962,7 +962,7 @@ static u16 DicePlayerPadBtn(int playerNo)
 // Waits until DiceObjOMExec has finished revealing the die and accepts input.
 static void DiceReadyWait(DICE_WORK *work)
 {
-    DICE_OBJ_WORK *objWork = ((DICE_OBJ_WORK *)(&(work->obj->work[0])));
+    DICE_OBJ_WORK *objWork = ((DICE_OBJ_WORK *)&work->obj->work[0]);
 
     while (objWork->mode != 1) {
         HuPrcVSleep();
@@ -973,7 +973,7 @@ static void DiceReadyWait(DICE_WORK *work)
 static void DiceObjHit(DICE_WORK *work)
 {
     OMOBJ *obj = work->obj;
-    DICE_OBJ_WORK *objWork = ((DICE_OBJ_WORK *)(&(work->obj->work[0])));
+    DICE_OBJ_WORK *objWork = ((DICE_OBJ_WORK *)&work->obj->work[0]);
 
     objWork->mode = 2;
     objWork->lockF = TRUE;
@@ -1137,7 +1137,7 @@ int mbDiceValueNoGet(int playerNo)
         playerNo = DICE_PLAYERNO_NULL;
     }
     work = diceProc[playerNo]->property;
-    objWork = ((DICE_OBJ_WORK *)(&(work->obj->work[0])));
+    objWork = ((DICE_OBJ_WORK *)&work->obj->work[0]);
     return objWork->valueNo;
 }
 
@@ -1208,7 +1208,7 @@ OMOBJ *mbDiceNumObjCreate(int playerNo, HuVecF *startPos, HuVecF *targetPos,
     obj->data = vtx = HuMemDirectMallocNum(HEAP_HEAP,
         sizeof(*vtx) * 2, 0x10000000);
     memset(obj->data, 0, sizeof(*vtx) * 2);
-    objWork = ((DICE_NUM_WORK *)(&(obj->work[0])));
+    objWork = ((DICE_NUM_WORK *)&obj->work[0]);
     objWork->killF = FALSE;
     objWork->rotF = FALSE;
     objWork->updateF = TRUE;
@@ -1277,7 +1277,7 @@ OMOBJ *mbDiceNumObjCreate(int playerNo, HuVecF *startPos, HuVecF *targetPos,
 // Object-manager callback that moves, rotates, updates, and removes result numbers.
 static void DiceNumObjOMExec(OMOBJ *obj)
 {
-    DICE_NUM_WORK *objWork = ((DICE_NUM_WORK *)(&(obj->work[0])));
+    DICE_NUM_WORK *objWork = ((DICE_NUM_WORK *)&obj->work[0]);
     DICE_NUM_VTX **vtx = obj->data;
     float time;
     HuVecF modelPos;
@@ -1376,7 +1376,7 @@ static void DiceNumObjOMExec(OMOBJ *obj)
 // sparkles.
 static void DiceNumObjBendOMExec(OMOBJ *obj)
 {
-    DICE_NUM_WORK *objWork = ((DICE_NUM_WORK *)(&(obj->work[0])));
+    DICE_NUM_WORK *objWork = ((DICE_NUM_WORK *)&obj->work[0]);
     DICE_NUM_VTX **vtx = obj->data;
     float angle;
     float time;
@@ -1484,7 +1484,7 @@ void mbDiceNumObjKill(OMOBJ *obj)
 // Raises result numbers while deforming them, finally collapsing their width before removal.
 static void DiceNumObjShrinkOMExec(OMOBJ *obj)
 {
-    DICE_NUM_WORK *objWork = ((DICE_NUM_WORK *)(&(obj->work[0])));
+    DICE_NUM_WORK *objWork = ((DICE_NUM_WORK *)&obj->work[0]);
     HuVecF pos;
     float time;
     float scaleX;
@@ -1522,7 +1522,7 @@ static void DiceNumObjReset(int playerNo)
         OMOBJ *obj = diceNumOMObj[playerNo][i];
 
         if (obj != NULL) {
-            DICE_NUM_WORK *work = ((DICE_NUM_WORK *)(&(obj->work[0])));
+            DICE_NUM_WORK *work = ((DICE_NUM_WORK *)&obj->work[0]);
 
             work->rotF = TRUE;
             work->updateF = TRUE;
@@ -1553,7 +1553,7 @@ BOOL mbDiceNumStopCheck(int playerNo)
 
     for (i = 0; i < 3; i++) {
         if (diceNumOMObj[playerNo][i] != NULL) {
-            DICE_NUM_WORK *work = ((DICE_NUM_WORK *)(&(diceNumOMObj[playerNo][i]->work[0])));
+            DICE_NUM_WORK *work = ((DICE_NUM_WORK *)&diceNumOMObj[playerNo][i]->work[0]);
 
             if (work->updateF) {
                 return FALSE;
@@ -1573,7 +1573,7 @@ void mbDiceNumKill(int playerNo)
     }
     for (i = 0; i < 3; i++) {
         if (diceNumOMObj[playerNo][i] != NULL) {
-            DICE_NUM_WORK *work = ((DICE_NUM_WORK *)(&(diceNumOMObj[playerNo][i]->work[0])));
+            DICE_NUM_WORK *work = ((DICE_NUM_WORK *)&diceNumOMObj[playerNo][i]->work[0]);
 
             work->killF = TRUE;
             diceNumOMObj[playerNo][i] = NULL;
@@ -1593,7 +1593,7 @@ void mbDiceNumShrinkSet(int playerNo)
         OMOBJ *obj = diceNumOMObj[playerNo][i];
 
         if (obj != NULL) {
-            DICE_NUM_WORK *work = ((DICE_NUM_WORK *)(&(obj->work[0])));
+            DICE_NUM_WORK *work = ((DICE_NUM_WORK *)&obj->work[0]);
 
             work->time = 0;
             work->maxTime = 30;
@@ -1625,7 +1625,7 @@ OMOBJ *mbDiceSNpcNumCreate(int playerNo, HuVecF *pos)
         obj = diceNumOMObj[playerNo][i];
 
         if (obj != NULL) {
-            DICE_NUM_WORK *work = ((DICE_NUM_WORK *)(&(obj->work[0])));
+            DICE_NUM_WORK *work = ((DICE_NUM_WORK *)&obj->work[0]);
 
             value += (s8)work->value;
             if (!createF) {
@@ -1653,7 +1653,7 @@ static void DiceNumObjBendStart(int playerNo)
         OMOBJ *obj = diceNumOMObj[playerNo][i];
 
         if (obj != NULL) {
-            DICE_NUM_WORK *numWork = ((DICE_NUM_WORK *)(&(obj->work[0])));
+            DICE_NUM_WORK *numWork = ((DICE_NUM_WORK *)&obj->work[0]);
 
             numWork->updateF = TRUE;
             numWork->bendF = TRUE;
@@ -1681,7 +1681,7 @@ static void DiceNumObjBendStop(int playerNo)
         OMOBJ *obj = diceNumOMObj[playerNo][i];
 
         if (obj != NULL) {
-            DICE_NUM_WORK *numWork = ((DICE_NUM_WORK *)(&(obj->work[0])));
+            DICE_NUM_WORK *numWork = ((DICE_NUM_WORK *)&obj->work[0]);
 
             for (j = 0; j < 2; j++) {
                 if (obj->mdlId[j] > 0) {
@@ -2546,7 +2546,7 @@ OMOBJ *mbDiceSNpcNumObjCreate(HuVecF *pos, HuVecF *offset, int value,
     obj = fn_8003AB38(mbObjMan, 32258, 20, 0, -1,
         DiceSNpcNumUpdate);
     omSetStatBit(obj, (1 << 8));
-    work = ((DICE_SNPC_NUM_WORK *)(&(obj->work[0])));
+    work = ((DICE_SNPC_NUM_WORK *)&obj->work[0]);
     work->dispF = TRUE;
     work->killF = FALSE;
     work->unusedFlag = flagF;
@@ -2569,7 +2569,7 @@ OMOBJ *mbDiceSNpcNumObjCreate(HuVecF *pos, HuVecF *offset, int value,
 static void DiceSNpcNumUpdate(OMOBJ *obj)
 {
     int digitNum = 0;
-    DICE_SNPC_NUM_WORK *work = ((DICE_SNPC_NUM_WORK *)(&(obj->work[0])));
+    DICE_SNPC_NUM_WORK *work = ((DICE_SNPC_NUM_WORK *)&obj->work[0]);
     HU3D_CAMERA *cameraP = &Hu3DCamera[0];
     HU3D_CAMERA *camera2P = &Hu3DCamera[2];
     int i;
@@ -2641,17 +2641,17 @@ static void DiceSNpcNumUpdate(OMOBJ *obj)
 
 void mbDiceSNpcNumKill(OMOBJ *obj)
 {
-    ((DICE_SNPC_NUM_WORK *)(&(obj->work[0])))->killF = TRUE;
+    ((DICE_SNPC_NUM_WORK *)&obj->work[0])->killF = TRUE;
 }
 
 void mbDiceSNpcNumDispSet(OMOBJ *obj, BOOL dispF)
 {
-    ((DICE_SNPC_NUM_WORK *)(&(obj->work[0])))->dispF = dispF;
+    ((DICE_SNPC_NUM_WORK *)&obj->work[0])->dispF = dispF;
 }
 
 void mbDiceSNpcNumSet(OMOBJ *obj, int value)
 {
-    ((DICE_SNPC_NUM_WORK *)(&(obj->work[0])))->value = (u8)value;
+    ((DICE_SNPC_NUM_WORK *)&obj->work[0])->value = (u8)value;
 }
 
 void mbDiceSNpcNumPosSet(OMOBJ *obj, HuVecF *pos)
