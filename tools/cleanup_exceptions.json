@@ -17650,6 +17650,88 @@
   },
   {
    "class": "A",
+   "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+   "category": "typed-cast",
+   "text": "struct _ENGINE *pEngine = (struct _ENGINE *)hcAsr;",
+   "count": 17,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "int casrAcknowledge(struct HCASR__ *hcAsr, unsigned long Decision)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "int casrAcquisition(struct HCASR__ *hcAsr, enum _CSAMPLEFORMAT SampleFormat,"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "int casrClose(struct HCASR__ *hcAsr)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "int casrExportData(struct HCASR__ *hcAsr, unsigned long DataType, void *ppBuf, unsigned long *pSize)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "int casrGainSet(struct HCASR__ *hcAsr, unsigned short Gain)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "int casrGetActiveWords(struct HCASR__ *hcAsr, unsigned long **ppidWords, unsigned long *pNbrWords)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "int casrGetCallbackErr(struct HCASR__ *hcAsr, int *pCallbackErr)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "int casrGetParam(struct HCASR__ *hcAsr, unsigned long ParamID, unsigned long *pParamValue)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "int casrGetSNR(struct HCASR__ *hcAsr, signed short *pSNR)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "int casrGetSignalLevel(struct HCASR__ *hcAsr, signed short *pCasrLevel)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "int casrGetState(struct HCASR__ *hcAsr, enum _CASRSTATE *pState)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "int casrSetActiveWords(struct HCASR__ *hcAsr, unsigned long *pidWords, unsigned long NbrWords)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "int casrStart(struct HCASR__ *hcAsr)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "int casrStop(struct HCASR__ *hcAsr)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "struct HCASR__ *hcAsr, u32 ParamID, unsigned long *pParamValue)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "struct HCASR__ *hcAsr, unsigned long ParamID, unsigned long ParamValue)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "struct _ENGINE *pEngine = (struct _ENGINE *)hcAsr;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "unsigned long casrGetLastError(struct HCASR__ *hcAsr)"
+    }
+   ],
+   "basis": "hcAsr, struct HCASR__ *; pEngine, struct _ENGINE *"
+  },
+  {
+   "class": "A",
    "path": "src/gssdk_lib/asrpho/rec1600/ctrl.c",
    "category": "typed-cast",
    "text": "(struct _CNTRL0 *)&iNBESTDYNPROG_TSDETECTED_TONEXTSTATE,",
