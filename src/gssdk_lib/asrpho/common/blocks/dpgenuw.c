@@ -79,10 +79,10 @@ struct _DPGENUW {
 /* Allocates a chunk of backtrace nodes and appends it to the free list. */
 static _GENUWBACKTRACE *AllocateBacktrace(_DPGENUW *This, _GENUWBACKTRACE *pEndFree)
 {
-    u16 NbrOfArrays = This->NbrBacktraceArrs;
-    _GENUWBACKTRACE **pNewArrs;
     struct _TOS *pTos = This->BaseBlock.Object.pTos;
+    u16 NbrOfArrays = This->NbrBacktraceArrs;
     _GENUWBACKTRACE *pExtra;
+    _GENUWBACKTRACE **pNewArrs;
 
     pNewArrs = heap_Alloc(pTos->hHeap, (NbrOfArrays + 1) * sizeof(_GENUWBACKTRACE *));
 
@@ -174,9 +174,9 @@ static _GENUWBACKTRACE *InitBacktrace(_DPGENUW *This)
 /* Resets the Viterbi states and scores for a new utterance. */
 static void InitViterbi(_DPGENUW *This)
 {
+    u32 stateIndex;
     _GENUWBACKTRACE *backtrace;
     _GENUWACTIVEDPSTATE *state;
-    u32 stateIndex;
 
     This->uCountSilence = 0;
     This->OldWord = 0;
@@ -242,9 +242,9 @@ static u8 InitDpGenUw(struct _BLOCK *_This)
 static void SendResultUserWords(_DPGENUW *This, u32 CParam, u32 DParam)
 {
     struct _TOS *pTos = This->BaseBlock.Object.pTos;
-    _GENUWBACKTRACE *pBackTrace;
     _USERWORDRES *pRes;
     int i;
+    _GENUWBACKTRACE *pBackTrace;
     u16 NbrPhenoms;
     u32 StopTime;
     u32 speechDuration;

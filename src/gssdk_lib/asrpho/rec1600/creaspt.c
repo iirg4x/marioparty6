@@ -93,8 +93,8 @@ static void putTransWordInDict(u32 **ppBeginOfPron, u32 *pDictIndex, struct _DIC
  * units, skipping the first and last units when there are more than two. Sets bit 0 on the
  * final token and appends the low and high 16-bit halves of its second-pass word index. */
 static void putWordInDict(struct _ENGINE *pEngine, struct _ASRSPI_CONTEXT *pCtx,
-                         unsigned int PronID, u32 *pDictIndex,
-                         struct _DICTSTATE **ppState, u32 WordID)
+                          unsigned int PronID, u32 *pDictIndex,
+                          struct _DICTSTATE **ppState, u32 WordID)
 {
     const u32 *pSpeechUnitLex = pEngine->pLang->langGetpSpeechUnit(pEngine->pLang);
     const u16 *const dictionary = pCtx->contextGetpLex(pCtx);
@@ -115,15 +115,15 @@ static void putWordInDict(struct _ENGINE *pEngine, struct _ASRSPI_CONTEXT *pCtx,
             --end;
         }
         while (pronunciation <= end) {
-            const u32 *bounds = pSpeechUnitLex + *pronunciation;
-            unsigned int tokenCount = bounds[1] - bounds[0] - 2;
-            unsigned int tokenIndex = 0;
-            u16 *pPhenoms = (u16 *)pSpeechUnitLex + bounds[0] + 2;
+            unsigned int SpeechUnit = *pronunciation;
+            unsigned int LocSize = pSpeechUnitLex[SpeechUnit + 1] - pSpeechUnitLex[SpeechUnit] - 2;
+            unsigned int i = 0;
+            u16 *pPhenoms = (u16 *)pSpeechUnitLex + pSpeechUnitLex[SpeechUnit] + 2;
 
-            for (; tokenIndex < tokenCount; tokenIndex++) {
-                (pState++)->StateIndex = (pPhenoms[tokenIndex] * 4) & 0xFFFC;
+            for (; i < LocSize; i++) {
+                (pState++)->StateIndex = (pPhenoms[i] * 4) & 0xFFFC;
             }
-            tokensWritten += tokenCount;
+            tokensWritten += LocSize;
             ++pronunciation;
         }
     } else {
@@ -478,7 +478,7 @@ u8 CreateSecondPassTreeContext(struct _ENGINE *pEngine)
     wordBoundaries = allWordOffsets;
     pronunciationOffsets = allWordOffsets + wordCount + 1;
     tokenCount += pronunciationCount * 2;
-    secondPass->pStateInDict = heap_Alloc(pEngine->hHeap, tokenCount * sizeof(*encodedDictionary));
+    secondPass->pStateInDict = heap_Alloc(pEngine->hHeap, tokenCount * sizeof(struct _DICTSTATE));
     encodedDictionary = secondPass->pStateInDict;
     pEngine->CtxInfo.pNewWordID2OldWordID =
         heap_Alloc(pEngine->hHeap, wordCount * sizeof(struct _NEWID2OLDID));

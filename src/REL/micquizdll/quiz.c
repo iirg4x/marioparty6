@@ -58,12 +58,6 @@
 #define QUIZ_CELL_HAS_RESULT_FLAG (1 << 6)
 #define QUIZ_CELL_NO_RESULT_FLAG (1 << 7)
 
-/* Screen positions used by the tutorial pointer. */
-typedef struct MicquizPositionData_s {
-    f32 x;
-    f32 y;
-} MicquizPositionData;
-
 typedef void (*VoidFunc)(void);
 
 /* World positions for the players in each active-player layout. */
@@ -232,7 +226,7 @@ s32 fn_1_1EA90(void);
 s32 fn_1_1EAFC(void);
 s32 fn_1_1EB70(void);
 void fn_1_5EDC(void);
-void fn_1_A290(void);
+void fn_1_A290(OMOBJ *obj);
 void fn_1_A308(void);
 void fn_1_A348(OMOBJ *obj);
 void fn_1_A3B4(s32 presenterNo, s32 motionNo, f32 blendFrames, u32 attr);
@@ -272,7 +266,7 @@ void fn_1_8488(void);
 void fn_1_8520(void);
 int _prolog(void);
 void _epilog(void);
-s32 ObjectSetup(void);
+void ObjectSetup(void);
 void fn_1_38B0(void);
 void fn_1_3BFC(void);
 void fn_1_3E7C(void);
@@ -329,7 +323,7 @@ void fn_1_1AED8(s16 requestedDuration);
 void fn_1_1A968(HU3D_MODEL *model, HU3D_PARTICLE *hook, Mtx matrix);
 void fn_1_1AC20(HU3D_MODEL *model, HU3D_PARTICLE *particleData, Mtx matrix);
 void fn_1_1AFC4(s16 duration, u8 targetAlpha);
-void fn_1_E824(void);
+void fn_1_E824(OMOBJ *obj);
 void fn_1_129D4(void);
 void fn_1_16ECC(s32 playerIndex);
 void fn_1_1745C(s32 firstPlayer, s32 secondPlayer, s32 thirdPlayer, s32 fourthPlayer);
@@ -591,7 +585,7 @@ void _epilog(void) {
 }
 
 /* Create the quiz scene, presenter and player models, cameras, and round processes on entry. */
-s32 ObjectSetup(void) {
+void ObjectSetup(void) {
     OMOVLHIS *history;
     f32 characterHeight;
     s32 index;
@@ -615,7 +609,7 @@ s32 ObjectSetup(void) {
     lbl_1_bss_20 = fn_8003AB38(lbl_1_bss_288, 32730, 0, 0, -1, fn_8003DAA4);
     lbl_1_bss_20->work[0] = 3;
     lbl_1_bss_2C = fn_8003AB38(lbl_1_bss_288, 100, 0, 0, -1, fn_1_A348);
-    lbl_1_bss_24 = fn_8003AB38(lbl_1_bss_288, 100, 0, 0, -1, (OMOBJ_FUNC)fn_1_E824);
+    lbl_1_bss_24 = fn_8003AB38(lbl_1_bss_288, 100, 0, 0, -1, fn_1_E824);
 
     lbl_1_bss_264 = (s16)Hu3DGLightCreate(0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0);
     Hu3DGLightPosAimSetV(lbl_1_bss_264, &lbl_1_data_4A8, &lbl_1_data_4B4);
@@ -884,10 +878,9 @@ s32 ObjectSetup(void) {
     fn_80026B8C(lbl_1_bss_1EC[1], 3);
 
     lbl_1_bss_1E8 =
-        HuSprAnimRead(fn_80008DD0(DATANUM(0x210000, 1), 0x10000000, 2));
+        HuSprAnimDataRead(DATANUM(0x210000, 1));
     fn_800097F4(0x210000);
-    lbl_1_bss_314[0] = HuSprAnimRead(
-        fn_80008DD0(DATANUM(0xa20000, 50), 0x10000000, 2));
+    lbl_1_bss_314[0] = HuSprAnimDataRead(DATANUM(0xa20000, 50));
     lbl_1_bss_310 = HuSprGrpCreate(1);
     HuSprGrpMemberSet(lbl_1_bss_310, 0, HuSprCreate(lbl_1_bss_314[0], 50, 2));
     HuSprAttrSet(lbl_1_bss_310, 0, HUSPR_ATTR_DISPOFF);
@@ -903,8 +896,7 @@ s32 ObjectSetup(void) {
         fn_80008DD0(DATANUM(0xa20000, 91), 0x10000000, 2));
     lbl_1_bss_1DC = fn_80030458(
         lbl_1_bss_23E, fn_80008DD0(DATANUM(0xa20000, 80), 0x10000000, 2));
-    micQuizFlashAnim = HuSprAnimRead(
-        fn_80008DD0(DATANUM(0xa20000, 27), 0x10000000, 2));
+    micQuizFlashAnim = HuSprAnimDataRead(DATANUM(0xa20000, 27));
     HuSprGrpMemberSet(micQuizFlashGroup, 0, HuSprCreate(micQuizFlashAnim, 49, 0));
     HuSprPosSet(micQuizFlashGroup, 0, 288.0f, 240.0f);
     HuSprScaleSet(micQuizFlashGroup, 0, 2.0f, 2.0f);
@@ -985,11 +977,11 @@ s32 ObjectSetup(void) {
     fn_800269E8(lbl_1_bss_24A, ((1 << 30) | (1 << 0)));
     fn_80026B8C(lbl_1_bss_24A, 1);
     lbl_1_bss_6C =
-        HuSprAnimRead(fn_80008DD0(DATANUM(0xa20000, 20), 0x10000000, 2));
+        HuSprAnimDataRead(DATANUM(0xa20000, 20));
     lbl_1_bss_68 =
-        HuSprAnimRead(fn_80008DD0(DATANUM(0xa20000, 41), 0x10000000, 2));
+        HuSprAnimDataRead(DATANUM(0xa20000, 41));
     lbl_1_bss_64 =
-        HuSprAnimRead(fn_80008DD0(DATANUM(0xa20000, 22), 0x10000000, 2));
+        HuSprAnimDataRead(DATANUM(0xa20000, 22));
     for (index = 0; index < 5; index++) {
         for (column = 0; column < 5; column++) {
             if (column == 0 && index == 0) {
@@ -1038,8 +1030,7 @@ s32 ObjectSetup(void) {
     fn_800269E8(lbl_1_bss_FE, (1 << 0));
     for (index = 0; index < 4; index++) {
         for (column = 0; column < 3; column++) {
-            lbl_1_bss_CC[index][column] = HuSprAnimRead(
-                fn_80008DD0(DATANUM(0xa20000, 86), 0x10000000, 2));
+            lbl_1_bss_CC[index][column] = HuSprAnimDataRead(DATANUM(0xa20000, 86));
             lbl_1_bss_B4[index][column] = fn_80030B2C(
                 lbl_1_bss_CC[index][column], lbl_1_bss_214[index],
                 lbl_1_data_888[column]);
@@ -2563,13 +2554,7 @@ void fn_1_9284(s32 objectOffset) {
     }
     if (MicQuizQuestionEventGet() != 6) {
         modelIndex = (&micQuizModeWork->answerPlayer[0])[objectOffset];
-        fn_800262D0(lbl_1_bss_20C[modelIndex]);
-        lbl_1_bss_20C[modelIndex] = fn_80025A04(
-            fn_80008DD0(DATANUM(0xa20000, 87), 0x10000000, 2));
-        fn_800269E8(lbl_1_bss_20C[modelIndex], ((1 << 30) | (1 << 0)));
-        fn_80026B64(lbl_1_bss_20C[modelIndex], 4);
-        fn_80026760(lbl_1_bss_20C[modelIndex], lbl_1_data_83C[modelIndex][0],
-                        lbl_1_data_83C[modelIndex][1], lbl_1_data_83C[modelIndex][2]);
+        fn_1_3A8C(modelIndex, 0);
     }
 }
 
@@ -2805,7 +2790,7 @@ void fn_1_A18C(s32 playerNo, s32 decrement) {
 }
 
 /* After the exit wipe ends, close microphone work, release the scene, and return to the caller. */
-void fn_1_A290(void) {
+void fn_1_A290(OMOBJ *obj) {
     OMOVLHIS *history;
 
     history = omOvlHisGet(0);
@@ -2832,7 +2817,7 @@ void fn_1_A348(OMOBJ *obj) {
     if (omSysExitReq != 0) {
         HuAudSStreamFadeOut(micQuizStreamNo, 600);
         WipeCreate(WIPE_MODE_OUT, WIPE_TYPE_NORMAL, 60);
-        obj->objFunc = (OMOBJ_FUNC)fn_1_A290;
+        obj->objFunc = fn_1_A290;
     }
 }
 
@@ -4141,7 +4126,7 @@ void fn_1_E80C(void) {
 }
 
 /* Update all four three-digit score displays and advance the active model-piece effects. */
-void fn_1_E824(void) {
+void fn_1_E824(OMOBJ *obj) {
     s32 index;
     s32 value;
     s32 hundreds;
@@ -4429,12 +4414,7 @@ void fn_1_10E28(void) {
 
 /* Show the named participant's single-presenter feedback during the reaction sequence. */
 void fn_1_112B0(void) {
-    MicQuizWinOpen(3);
-    MicQuizWinInsertMesSet(
-        3, micQuizCharaNameMes[
-                micQuizModeWork->playerCharacter[(s8) micQuizModeWork->answerPlayer[0]]], 0);
-    MicQuizWinMesSet(MESSNUM(MESS_MICQUIZ, 106), 1, 3);
-    MicQuizWinMesWait();
+    fn_1_10AE4();
 }
 
 /* Show the single-presenter response follow-up and wait for its text to finish. */
@@ -4446,15 +4426,7 @@ void fn_1_11424(void) {
 
 /* Name both stored participants in the single-presenter response follow-up. */
 void fn_1_1153C(void) {
-    MicQuizWinOpen(3);
-    MicQuizWinInsertMesSet(
-        3, micQuizCharaNameMes[
-                micQuizModeWork->playerCharacter[(s8) micQuizModeWork->answerPlayer[0]]], 0);
-    MicQuizWinInsertMesSet(
-        3, micQuizCharaNameMes[
-                micQuizModeWork->playerCharacter[(s8) micQuizModeWork->answerPlayer[1]]], 1);
-    MicQuizWinMesSet(MESSNUM(MESS_MICQUIZ, 108), 1, 3);
-    MicQuizWinMesWait();
+    fn_1_10C58();
 }
 
 /* Announce the current player and, in the two-presenter layout, the round count. */
@@ -5726,7 +5698,7 @@ void fn_1_1AED8(s16 requestedDuration) {
         if (requestedDuration <= 0) {
             requestedDuration = 1;
         }
-        timing = ((QuizOverlayWork *)(&(lbl_1_bss_28->work[0])));
+        timing = ((QuizOverlayWork *)&lbl_1_bss_28->work[0]);
         timing->duration = requestedDuration;
         OSs16tof32(&requestedDuration, &durationFloat);
         timing->rate = (f32)(-(s32)timing->color.a) / durationFloat;
@@ -5740,7 +5712,7 @@ void fn_1_1AFC4(s16 duration, u8 targetAlpha) {
     QuizOverlayWork *work;
 
     if (lbl_1_bss_28 != 0) {
-        work = ((QuizOverlayWork *)(&(lbl_1_bss_28->work[0])));
+        work = ((QuizOverlayWork *)&lbl_1_bss_28->work[0]);
         work->flags.removeObject = 1;
         while (lbl_1_bss_28 != 0) {
             HuPrcVSleep();
@@ -5752,7 +5724,7 @@ void fn_1_1AFC4(s16 duration, u8 targetAlpha) {
         duration = 1;
     }
 
-    work = ((QuizOverlayWork *)(&(lbl_1_bss_28->work[0])));
+    work = ((QuizOverlayWork *)&lbl_1_bss_28->work[0]);
     work->flags.removeObject = 0;
     work->flags.stopUpdating = 0;
     work->color.r = 0;
@@ -5776,7 +5748,7 @@ s32 fn_1_1B18C(void) {
     if ((u32)lbl_1_bss_28 == 0) {
         return 1;
     }
-    timing = ((QuizOverlayWork *)(&(lbl_1_bss_28->work[0])));
+    timing = ((QuizOverlayWork *)&lbl_1_bss_28->work[0]);
     if (timing->flags.stopUpdating != 0) {
         active = 1;
     } else {
@@ -5789,7 +5761,7 @@ s32 fn_1_1B18C(void) {
 void fn_1_1B1F8(u16 cameraMask) {
     QuizOverlayWork *hookWork;
     if (lbl_1_bss_28 != 0) {
-        hookWork = ((QuizOverlayWork *)(&(lbl_1_bss_28->work[0])));
+        hookWork = ((QuizOverlayWork *)&lbl_1_bss_28->work[0]);
         fn_80026B64(hookWork->cameraModel, cameraMask);
     }
 }
@@ -5812,7 +5784,7 @@ void fn_1_1B28C(OMOBJ *object)
     QuizOverlayWork *motion;
     f32 alphaFloat;
 
-    motion = ((QuizOverlayWork *)(&(object->work[0])));
+    motion = ((QuizOverlayWork *)&object->work[0]);
     if (motion->flags.removeObject) {
         if (motion->cameraModel != -1) {
             fn_800262D0(motion->cameraModel);
@@ -5850,7 +5822,7 @@ void fn_1_1B3EC(HU3D_MODEL *model, Mtx *matrix)
     f32 bottom;
 
     if (lbl_1_bss_28 != 0) {
-        timing = ((QuizOverlayWork *)(&(lbl_1_bss_28->work[0])));
+        timing = ((QuizOverlayWork *)&lbl_1_bss_28->work[0]);
         left = 0.0f;
         right = 640.0f;
         top = 0.0f;
@@ -5896,7 +5868,8 @@ void fn_1_1B3EC(HU3D_MODEL *model, Mtx *matrix)
 f32 lbl_1_data_DFC[5][2] = {
     252.0f, 99.0f, 252.0f, 144.0f, 252.0f, 189.0f, 252.0f, 234.0f, 252.0f, 279.0f
 };
-MicquizPositionData lbl_1_data_E24[5] = {
+/* Screen positions used by the tutorial pointer. */
+MicquizPosition lbl_1_data_E24[5] = {
     279.0f, 108.0f, 330.0f, 108.0f, 379.0f, 108.0f, 428.0f, 108.0f, 477.0f, 108.0f
 };
 f32 lbl_1_data_E4C[] = { 327.0f, 97.0f, 372.0f, 97.0f, 327.0f, 142.0f, 0.0f };
@@ -6249,13 +6222,6 @@ s32 fn_1_1E56C(void) {
     s32 firstMaxValue;
     s32 firstValue;
     s32 firstSwapValue;
-    s32 secondSortIndex;
-    s32 secondOtherIndex;
-    s32 secondMaxIndex;
-    s32 secondMaxValue;
-    s32 savedPlayerValue;
-    s32 savedPlayerKind;
-    s32 savedSortedValue;
     s32 result;
 
     for (index = 0; index < 4; index++) {
@@ -6282,25 +6248,7 @@ s32 fn_1_1E56C(void) {
         playerValues[index] = micQuizModeWork->playerScore[index];
     }
 
-    for (secondSortIndex = 0; secondSortIndex < 3; secondSortIndex++) {
-        secondMaxValue = sortedValues[secondSortIndex];
-        secondMaxIndex = secondSortIndex;
-        for (secondOtherIndex = secondSortIndex + 1; secondOtherIndex < 4; secondOtherIndex++) {
-            if (sortedValues[secondOtherIndex] > secondMaxValue) {
-                secondMaxValue = sortedValues[secondOtherIndex];
-                secondMaxIndex = secondOtherIndex;
-            }
-        }
-        savedSortedValue = sortedValues[secondSortIndex];
-        savedPlayerKind = playerKinds[secondSortIndex];
-        savedPlayerValue = playerValues[secondSortIndex];
-        sortedValues[secondSortIndex] = sortedValues[secondMaxIndex];
-        playerKinds[secondSortIndex] = playerKinds[secondMaxIndex];
-        playerValues[secondSortIndex] = playerValues[secondMaxIndex];
-        sortedValues[secondMaxIndex] = savedSortedValue;
-        playerKinds[secondMaxIndex] = savedPlayerKind;
-        playerValues[secondMaxIndex] = savedPlayerValue;
-    }
+    fn_1_AA1C(sortedValues, playerKinds, playerValues, 4);
 
     if (playerValues[0] <= 19) {
         isLowScore = 1;
