@@ -15960,6 +15960,1696 @@
   },
   {
    "class": "A",
+   "path": "src/gssdk_lib/asrpho/asrspi.c",
+   "category": "primitive-cast",
+   "text": "casrGetCallbackErr(pAsrSpi->hSpi, (int *)&RetVal);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/asrspi.c",
+     "text": "long RetVal = 0;"
+    }
+   ],
+   "basis": "RetVal, long"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/exev_dp.c",
+   "category": "typed-cast",
+   "text": "InitDynprogContext(This, (struct _DYNPROG_EXEV_CTXINFO *)CParam);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/exev_dp.c",
+     "text": "unsigned long CParam)"
+    }
+   ],
+   "basis": "CParam, unsigned long"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/fftmod.c",
+   "category": "typed-cast",
+   "text": "pFFTMod = (FFTMod *)tosBaseBlockConstruct(",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/fftmod.c",
+     "text": "FFTMod *pFFTMod;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/fftmod.c",
+     "text": "f32 *pFFTIn; // Scratch frame used when input samples need zero-padding."
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/fftmod.c",
+     "text": "f32 EnergyFloor; // Initial value added to the selected-bin power total."
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/fftmod.c",
+     "text": "s16 SignalLevel; // Smoothed power level in hundredths of a decibel."
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/fftmod.c",
+     "text": "struct _BLOCK BaseBlock; // TinyOS block state and audio queue ports."
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/fftmod.c",
+     "text": "typedef struct {"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/fftmod.c",
+     "text": "u32 NbrZeroPadBytes; // Number of trailing zero bytes added to each frame."
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/fftmod.c",
+     "text": "u32 Nhigh; // Last spectrum bin included in the power total."
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/fftmod.c",
+     "text": "u32 Nlow; // First spectrum bin included in the power total."
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/fftmod.c",
+     "text": "u32 WindowLength; // Number of input audio samples in each frame."
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/fftmod.c",
+     "text": "u32 fftN; // Number of samples transformed by the FFT."
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/fftmod.c",
+     "text": "u8 LogECalc; // Nonzero to output band power and a scalar power level."
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/fftmod.c",
+     "text": "u8 ZeroPadding; // Nonzero when short frames are zero-padded to the FFT length."
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/fftmod.c",
+     "text": "} FFTMod;"
+    }
+   ],
+   "basis": "pFFTMod, struct { \u2026 } *"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/specsub.c",
+   "category": "deref-cast",
+   "text": "SpecSubPutSession(This, (u8 *) CParam + *(u32 *) DParam);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/specsub.c",
+     "text": "static u8 ControlSpecSub(struct _BLOCK *_This, u8 ControlId, u32 CParam, u32 DParam)"
+    }
+   ],
+   "basis": "DParam, unsigned long"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/specsub.c",
+   "category": "primitive-cast",
+   "text": "SpecSubPutSession(This, (u8 *) CParam + *(u32 *) DParam);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/specsub.c",
+     "text": "static u8 ControlSpecSub(struct _BLOCK *_This, u8 ControlId, u32 CParam, u32 DParam)"
+    }
+   ],
+   "basis": "CParam, unsigned long"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+   "category": "typed-cast",
+   "text": "VadPutSession(This, (struct _VADSESSION *) ((u8 *) CParam + *(u32 *) DParam));",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "static u8 ControlVad(struct _BLOCK *_This, u8 ControlId, u32 CParam, u32 DParam)"
+    }
+   ],
+   "basis": "CParam, unsigned long; DParam, unsigned long"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+   "category": "typed-cast",
+   "text": "VadGetSession(This, (struct _VADSESSION *) ((u8 *) CParam + *(u32 *) DParam));",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "static u8 ControlVad(struct _BLOCK *_This, u8 ControlId, u32 CParam, u32 DParam)"
+    }
+   ],
+   "basis": "CParam, unsigned long; DParam, unsigned long"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+   "category": "typed-cast",
+   "text": "pVad = (VadBlockFields *)tosBaseBlockConstruct(",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* A gain request is awaiting completion. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Consecutive frames above the speech threshold. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Enables abnormal level, activity and timeout checks. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Enables microphone gain control. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Enables output of the six signal and noise levels. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Energy levels corresponding to the histogram bins. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Frame limit for reporting a timeout before the first utterance. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Frames collected since the last peak update within the interval. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Frames left before a pending gain request expires. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Frames left before the detector accepts activity after reset. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Initial countdown for the peak-tracking interval. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Initial offset used to seed the signal peak. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Log energy corresponding to the lowest histogram bin. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Log-energy adjustment applied to the absolute threshold. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Log-energy target for microphone gain changes. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Log-energy threshold for counting consecutive speech frames. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Maximum gain offset from the settled gain. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Microphone gain before the current adjustment. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Microphone gain most recently reported to the block. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Minimum log energy allowed for SpeechThr. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Minimum run of above-threshold frames before peak tracking starts. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Next log-energy sample slot in the circular delay line. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Noise-dependent boundary between speech and silence. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Number of frames represented in the histogram. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Number of input frames since the last reset or utterance notification. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Number of recent frames in each log-energy bin. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* One past the last log-energy sample slot. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* One past the last slot in the bin-index ring. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Past log-energy samples used to decide when to update the noise range. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Peak candidate for the next signal-peak update. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Peak log energy minus the speech-silence boundary. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Peak update count at the preceding gain check. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Peak updates counted for the microphone gain check. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Peak-tracking dwell interval in frames. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Range below the estimated peak used to classify frame energy. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Recent bin indices in insertion order. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Records the gain initialization attempted after the timeout. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Reference log energy for threshold and gain settings. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Remaining frames in the current peak-tracking interval. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Scale factor for changes in microphone gain. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Scheduler-owned block header. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Selects a new gain adjustment or completion of a previous request. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Selects the alternate histogram floor and frame-score formula. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Selects the wider allowed gain range. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Set after initial estimates are available. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Settled gain used as the center of the permitted gain range. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Smoothed difference between the upper noise estimate and its floor. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Smoothed lower estimate from the energy histogram. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Smoothed peak log energy, relative to the noise level when gain control is on. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Stores the mean log energy for a frame with multiple inputs. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Utterance count recorded by the last abnormal-condition check. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Utterance notifications received since the counter was cleared. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "/* Voice-activity score clamped to the range from zero to one. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "VadBlockFields *pVad;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "enum _FOLLOWUPMIKE FollowUpMike;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "float *pLogEDelayLine;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "float *pLogEDelayLineEnd;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "float AGCSpeed;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "float AbsoluteThr;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "float BinMin;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "float DetectDynamicRange;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "float EnergyIn;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "float FrameType;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "float HistoBins[150];"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "float InitSignalRange;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "float LNDB0;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "float LocalSignalPeak;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "float LogETarget;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "float NoiseFloorTrackerState;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "float NoiseRangeTrackerState;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "float SNR;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "float Sensitivity;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "float SignalPeakTrackerState;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "float SpeechSilenceThr;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "float SpeechThr;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "float pLogEDelayLineStart[20];"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "signed short *Cir; /* Next sample position in the circular histogram buffer. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "signed short *CirBuffEnd;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "signed short BlindTime;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "signed short CirBuffStart[40];"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "signed short ExceedDur;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "signed short Hist[150];"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "signed short MinSpeechExceedDuration;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "signed short OneShotCountDown;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "signed short SampleTime;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "signed short TimeLeftAfterReset;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "struct _BLOCK BaseBlock;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "typedef struct {"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "unsigned char AgcOn;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "unsigned char AskGainInProcess;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "unsigned char CheckAbnormal;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "unsigned char FarTalk;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "unsigned char GainInitialised;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "unsigned char Initialised;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "unsigned char Mode_1500;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "unsigned char OutputLevels;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "unsigned long FrameCounter;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "unsigned long NrInHisto;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "unsigned long TimeOut;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "unsigned short AskGainWaitCount;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "unsigned short Mike;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "unsigned short MikeCoarse;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "unsigned short MikeRange;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "unsigned short NbrOfUtterances;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "unsigned short NrUpdates;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "unsigned short OldMike;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "unsigned short PrevNbrOfUtterances;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "unsigned short PrevNrUpdates;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "unsigned short SpeechDwellTime;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/vad.c",
+     "text": "} VadBlockFields;"
+    }
+   ],
+   "basis": "pVad, struct { \u2026 } *"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/flfxblks/dist16.c",
+   "category": "primitive-cast",
+   "text": "(u8 *)pLang->cdbGetpProbMatrix(pCdb))) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/gssdk/langdata.h",
+     "text": "char *(*cdbGetpProbMatrix)(void *pCdb);"
+    },
+    {
+     "path": "include/gssdk/langdata.h",
+     "text": "struct _LANGUAGE {"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flfxblks/dist16.c",
+     "text": "static u8 LoadLanguage(DISTSIL *This, struct _LANGUAGE *pLang)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flfxblks/dist16.c",
+     "text": "void *pCdb;"
+    }
+   ],
+   "basis": "_LANGUAGE.cdbGetpProbMatrix, char *(*cdbGetpProbMatrix)(void *); pLang, struct _LANGUAGE *; pCdb, void *"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/isoword.c",
+   "category": "typed-cast",
+   "text": "*pTemp = (struct _FASTALLO_FREE_NODE *) pCurNode->pToken;",
+   "count": 2,
+   "requires": [
+    {
+     "path": "include/gssdk/engine.h",
+     "text": "struct _ISOWORD_NODE {"
+    },
+    {
+     "path": "include/gssdk/engine.h",
+     "text": "struct _ISOWORD_TOKEN *pToken;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/isoword.c",
+     "text": "struct _FASTALLO_FREE_NODE **pTemp ="
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/isoword.c",
+     "text": "struct _FASTALLO_FREE_NODE **pTemp;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/isoword.c",
+     "text": "struct _ISOWORD_NODE *pCurNode;"
+    }
+   ],
+   "basis": "_ISOWORD_NODE.pToken, struct _ISOWORD_TOKEN *pToken; pTemp, struct _FASTALLO_FREE_NODE **"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/isoword.c",
+   "category": "primitive-cast",
+   "text": "(u16 *) pLngSpeechUnitLex + pLngSpeechUnitLex[pCurNode->PhoID] + CurState + 2;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/gssdk/engine.h",
+     "text": "struct _ISOWORD_NODE {"
+    },
+    {
+     "path": "include/gssdk/engine.h",
+     "text": "unsigned short PhoID;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/isoword.c",
+     "text": "const u32 *pLngSpeechUnitLex = This->pLngSpeechUnitLex;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/isoword.c",
+     "text": "struct _ISOWORD_NODE *pCurNode;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/isoword.c",
+     "text": "u16 *pCurStateID;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/isoword.c",
+     "text": "unsigned int CurState;"
+    }
+   ],
+   "basis": "pLngSpeechUnitLex, const unsigned long *; _ISOWORD_NODE.PhoID, unsigned short PhoID"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/isoword.c",
+   "category": "primitive-cast",
+   "text": "(u16 *) pLngSpeechUnitLex + pLngSpeechUnitLex[pCurNode->PhoID + 1] - 1;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/gssdk/engine.h",
+     "text": "struct _ISOWORD_NODE {"
+    },
+    {
+     "path": "include/gssdk/engine.h",
+     "text": "unsigned short PhoID;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/isoword.c",
+     "text": "const u32 *pLngSpeechUnitLex = This->pLngSpeechUnitLex;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/isoword.c",
+     "text": "struct _ISOWORD_NODE *pCurNode;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/isoword.c",
+     "text": "u16 *pCurStateIDEnd;"
+    }
+   ],
+   "basis": "pLngSpeechUnitLex, const unsigned long *; _ISOWORD_NODE.PhoID, unsigned short PhoID"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/nbestdp.c",
+   "category": "typed-cast",
+   "text": "((struct _FASTALLO_FREE_NODE *)pToDelete)->pNext = *pTemp;",
+   "count": 5,
+   "requires": [
+    {
+     "path": "include/gssdk/fastallo.h",
+     "text": "struct _FASTALLO_FREE_NODE *pNext;"
+    },
+    {
+     "path": "include/gssdk/fastallo.h",
+     "text": "struct _FASTALLO_FREE_NODE {"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/nbestdp.c",
+     "text": "_ACTIVEDPSTATE *pToDelete;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/nbestdp.c",
+     "text": "_WORDFOLLOWER *pToDelete = pWordFollowers;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/nbestdp.c",
+     "text": "struct _FASTALLO_FREE_NODE **pTemp ="
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/nbestdp.c",
+     "text": "typedef struct _ACTIVEDPSTATE _ACTIVEDPSTATE;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/nbestdp.c",
+     "text": "typedef struct _WORDFOLLOWER _WORDFOLLOWER;"
+    }
+   ],
+   "basis": "pToDelete, struct _WORDFOLLOWER *; _FASTALLO_FREE_NODE.pNext, struct _FASTALLO_FREE_NODE *pNext; pTemp, struct _FASTALLO_FREE_NODE **"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/nbestdp.c",
+   "category": "typed-cast",
+   "text": "*pTemp = (struct _FASTALLO_FREE_NODE *)pToDelete;",
+   "count": 5,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/nbestdp.c",
+     "text": "_ACTIVEDPSTATE *pToDelete;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/nbestdp.c",
+     "text": "_WORDFOLLOWER *pToDelete = pWordFollowers;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/nbestdp.c",
+     "text": "struct _FASTALLO_FREE_NODE **pTemp ="
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/nbestdp.c",
+     "text": "typedef struct _ACTIVEDPSTATE _ACTIVEDPSTATE;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/nbestdp.c",
+     "text": "typedef struct _WORDFOLLOWER _WORDFOLLOWER;"
+    }
+   ],
+   "basis": "pToDelete, struct _WORDFOLLOWER *; pTemp, struct _FASTALLO_FREE_NODE **"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/ctxdata/ctxdata.c",
+   "category": "primitive-cast",
+   "text": "return (unsigned long *)(_contextGetpLex(pCtx) + NbrItem);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/ctxdata.c",
+     "text": "static unsigned long *_contextGetpBeginOfWords(struct _ASRSPI_CONTEXT *pCtx)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/ctxdata.c",
+     "text": "static unsigned short *_contextGetpLex(struct _ASRSPI_CONTEXT *pCtx)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/ctxdata.c",
+     "text": "unsigned long NbrItem = pContext->NbrItem + pContext->NbrPron;"
+    }
+   ],
+   "basis": "_contextGetpLex, unsigned short *_contextGetpLex(struct _ASRSPI_CONTEXT *pCtx); NbrItem, unsigned long; pCtx, struct _ASRSPI_CONTEXT *"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/ctxdata/ctxdata.c",
+   "category": "primitive-cast",
+   "text": "return (unsigned short *)Ptr;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/ctxdata.c",
+     "text": "char *Ptr = (char *)_contextGetpBeginOfWords(pCtx);"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/ctxdata.c",
+     "text": "static unsigned short *_contextGetpWordProp(struct _ASRSPI_CONTEXT *pCtx)"
+    }
+   ],
+   "basis": "Ptr, char *"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/ctxdata/ctxdata.c",
+   "category": "primitive-cast",
+   "text": "return (unsigned long *)(_contextGetpWordProp(pCtx) + NbrWord);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/ctxdata.c",
+     "text": "static unsigned long *_contextGetpSyntax(struct _ASRSPI_CONTEXT *pCtx)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/ctxdata.c",
+     "text": "static unsigned short *_contextGetpWordProp(struct _ASRSPI_CONTEXT *pCtx)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/ctxdata.c",
+     "text": "unsigned long NbrWord = pContext->NbrWord;"
+    }
+   ],
+   "basis": "_contextGetpWordProp, unsigned short *_contextGetpWordProp(struct _ASRSPI_CONTEXT *pCtx); NbrWord, unsigned long; pCtx, struct _ASRSPI_CONTEXT *"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+   "category": "cast-offset",
+   "text": "return (u16 *)((u8 *)pLanguage + sizeof(struct _LANGUAGEINFO) +",
+   "count": 3,
+   "requires": [
+    {
+     "path": "include/gssdk/langdata.h",
+     "text": "struct _LANGUAGEINFO {"
+    },
+    {
+     "path": "include/gssdk/langdata.h",
+     "text": "u32 NbrCodeBook; /* Number of codebooks. */"
+    },
+    {
+     "path": "include/gssdk/langdata.h",
+     "text": "u32 NbrErgodicStates; /* Number of entries in the ergodic state table. */"
+    },
+    {
+     "path": "include/gssdk/langdata.h",
+     "text": "u32 NbrState; /* Total number of recognition states. */"
+    },
+    {
+     "path": "include/gssdk/langdata.h",
+     "text": "u32 NbrStateErgodicStates; /* State count associated with the ergodic state entries. */"
+    },
+    {
+     "path": "include/gssdk/langdata.h",
+     "text": "u32 NbrWarpFactors; /* Number of frequency warp factors. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+     "text": "static u16 *_langGetpErgodicPhenomes(struct _LANGUAGE *pLang)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+     "text": "static u16 *_langGetpErgodicStates(struct _LANGUAGE *pLang)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+     "text": "static u16 *_langGetpGastone(struct _LANGUAGE *pLang)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+     "text": "struct _LANGUAGEINFO *pLanguage = pLang->pLang;"
+    }
+   ],
+   "basis": "pLanguage, struct _LANGUAGEINFO *"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+   "category": "primitive-cast",
+   "text": "return (u16 *)((u8 *)pLanguage + sizeof(struct _LANGUAGEINFO) +",
+   "count": 3,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+     "text": "static u16 *_langGetpErgodicPhenomes(struct _LANGUAGE *pLang)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+     "text": "static u16 *_langGetpErgodicStates(struct _LANGUAGE *pLang)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+     "text": "static u16 *_langGetpGastone(struct _LANGUAGE *pLang)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+     "text": "struct _LANGUAGEINFO *pLanguage = pLang->pLang;"
+    }
+   ],
+   "basis": "pLanguage, struct _LANGUAGEINFO *"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+   "category": "primitive-cast",
+   "text": "return (s16 *)((u8 *)pLanguage + Size);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+     "text": "static s16 *_langGetpErgodicPenalty(struct _LANGUAGE *pLang)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+     "text": "struct _LANGUAGEINFO *pLanguage = pLang->pLang;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+     "text": "unsigned long Size;"
+    }
+   ],
+   "basis": "pLanguage, struct _LANGUAGEINFO *; Size, unsigned long"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+   "category": "primitive-cast",
+   "text": "return (u16 *)((char *)pTransWord + _transwGetSize(pLang, pTransWord));",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+     "text": "static u16 *_langGetpPhenUserWordTraining(struct _LANGUAGE *pLang)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+     "text": "static u32 _transwGetSize(struct _LANGUAGE *pLang, void *pTransWord)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+     "text": "static u32 _transwGetSize(struct _LANGUAGE *pLang, void *pTransWord);"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+     "text": "void *pTransWord = _langGetpTransWord(pLang);"
+    }
+   ],
+   "basis": "pTransWord, void *; _transwGetSize, unsigned long _transwGetSize(struct _LANGUAGE *pLang, void *pTransWord)"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+   "category": "primitive-cast",
+   "text": "return (u16 *)(pCandidate);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+     "text": "char *pCandidate = pPhenUserWordTraining;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+     "text": "static u16 *_langGetpDimensionsOfToneConversionMatrix(struct _LANGUAGE *pLang)"
+    }
+   ],
+   "basis": "pCandidate, char *"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+   "category": "cast-offset",
+   "text": "return (u16 *)(pTransWordInfo + 1);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+     "text": "static u16 *_transwGetpTransWordLex(void *pTransWord)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+     "text": "struct _TRANSWORDINFO *pTransWordInfo = pTransWord;"
+    }
+   ],
+   "basis": "pTransWordInfo, struct _TRANSWORDINFO *"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+   "category": "cast-offset",
+   "text": "return (u16 *)(pExEvCtxInfo + 1);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+     "text": "static u16 *_exevGetpBeginOfItems(void *pExevCtx)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+     "text": "struct _EXTRAEVENTCTXINFO *pExEvCtxInfo = pExevCtx;"
+    }
+   ],
+   "basis": "pExEvCtxInfo, struct _EXTRAEVENTCTXINFO *"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+   "category": "primitive-cast",
+   "text": "return (u32 *)((u8 *)pExEvCtxInfo + sizeof(struct _EXTRAEVENTCTXINFO) + NbrItems * sizeof(u16));",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+     "text": "static u32 *_exevGetpBeginOfWords(void *pExevCtx)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+     "text": "struct _EXTRAEVENTCTXINFO *pExEvCtxInfo = pExevCtx;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+     "text": "u32 NbrItems = pExEvCtxInfo->NbrItemsInLexicon;"
+    }
+   ],
+   "basis": "pExEvCtxInfo, struct _EXTRAEVENTCTXINFO *; NbrItems, unsigned long"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/tos/mqueue.c",
+   "category": "typed-cast",
+   "text": "(struct _QUEUEELEM *)Q;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/gssdk/mqueue.h",
+     "text": "struct _QUEUE {"
+    },
+    {
+     "path": "include/gssdk/mqueue.h",
+     "text": "struct _QUEUEELEM *pReadPtrs[1];"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/tos/mqueue.c",
+     "text": "struct _QUEUE *Q;"
+    }
+   ],
+   "basis": "Q, struct _QUEUE *"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/rec1600/convert.c",
+   "category": "typed-cast",
+   "text": "if (casrGetParam((struct HCASR__ *)pEngine, 0xF, &SecondPassEnable) != 0) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/convert.c",
+     "text": "u8 CreateCtxInfo(struct _ENGINE *pEngine, struct _ASRSPI_CONTEXT *pCtx)"
+    }
+   ],
+   "basis": "pEngine, struct _ENGINE *"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+   "category": "typed-cast",
+   "text": "return (struct HCASR__ *)pEngine;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "struct HCASR__ *casrOpen("
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "struct _ENGINE *pEngine;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "void *hHeap, const struct _CRECOGCALLBACKS *pRecogCallBacks, unsigned long dwUserData)"
+    }
+   ],
+   "basis": "pEngine, struct _ENGINE *"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+   "category": "cast-offset",
+   "text": "pExtraSessionInfo = (CASRSessionFormat *)(pSessionInfo + 1);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "CASRSessionFormat *pExtraSessionInfo;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "CASRSessionHeader *pSessionInfo;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "typedef struct {"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "unsigned long CSampleFormat; /* Sample format used when saving the session. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "unsigned long DataType; /* Selects the session data layout. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "unsigned long GenderActive[0x3]; /* Stored state of the three gender inputs. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "unsigned long Size; /* Byte extent of the session data. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "} CASRSessionFormat;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "} CASRSessionHeader;"
+    }
+   ],
+   "basis": "pSessionInfo, struct { \u2026 } *; pExtraSessionInfo, struct { \u2026 } *"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+   "category": "cast-offset",
+   "text": "pData = (unsigned char *)(pExtraSessionInfo + 1);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "CASRSessionFormat *pExtraSessionInfo;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "typedef struct {"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "unsigned char *pData;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "unsigned long CSampleFormat; /* Sample format used when saving the session. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "unsigned long GenderActive[0x3]; /* Stored state of the three gender inputs. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "} CASRSessionFormat;"
+    }
+   ],
+   "basis": "pExtraSessionInfo, struct { \u2026 } *; pData, unsigned char *"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+   "category": "typed-cast",
+   "text": "(struct HCTX__ *)pEngine->ActivatedContext, pEngine->bSetOptimalParameters);",
+   "count": 2,
+   "requires": [
+    {
+     "path": "include/gssdk/engine.h",
+     "text": "struct _CTXIMPORT *ActivatedContext;"
+    },
+    {
+     "path": "include/gssdk/engine.h",
+     "text": "struct _ENGINE {"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "struct _ENGINE *pEngine = pHandle;"
+    }
+   ],
+   "basis": "_ENGINE.ActivatedContext, struct _CTXIMPORT *ActivatedContext"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+   "category": "typed-cast",
+   "text": "return (struct HCDATA__ *)pNewDataImport;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "struct HCDATA__ *casrImportData(void *hHeap, struct _DATA *pData)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "struct _DATAIMPORT *pNewDataImport;"
+    }
+   ],
+   "basis": "pNewDataImport, struct _DATAIMPORT *"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+   "category": "typed-cast",
+   "text": "CASRSessionHeader *pSessionInfo = (CASRSessionHeader *)pDataImport->pData;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/gssdk/engine.h",
+     "text": "struct _DATA *pData; /* Imported language or session data. */"
+    },
+    {
+     "path": "include/gssdk/engine.h",
+     "text": "struct _DATAIMPORT {"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "CASRSessionHeader *pSessionInfo = (CASRSessionHeader *)pDataImport->pData;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "struct _DATAIMPORT *pDataImport = (struct _DATAIMPORT *)hcData;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "typedef struct {"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "unsigned long DataType; /* Selects the session data layout. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "unsigned long Size; /* Byte extent of the session data. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "} CASRSessionHeader;"
+    }
+   ],
+   "basis": "_DATAIMPORT.pData, struct _DATA *pData; pSessionInfo, struct { \u2026 } *"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+   "category": "cast-offset",
+   "text": "pExtraInfo = (CASRSessionFormat *)(pSessionInfo + 1);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "CASRSessionFormat *pExtraInfo;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "CASRSessionHeader *pSessionInfo = (CASRSessionHeader *)pDataImport->pData;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "typedef struct {"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "unsigned long CSampleFormat; /* Sample format used when saving the session. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "unsigned long DataType; /* Selects the session data layout. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "unsigned long GenderActive[0x3]; /* Stored state of the three gender inputs. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "unsigned long Size; /* Byte extent of the session data. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "} CASRSessionFormat;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "} CASRSessionHeader;"
+    }
+   ],
+   "basis": "pSessionInfo, struct { \u2026 } *; pExtraInfo, struct { \u2026 } *"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+   "category": "typed-cast",
+   "text": "return (struct HCTX__ *)pNewCtxImport;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "struct HCTX__ *casrImportContext(void *hHeap, struct _DATA *pCtx)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "struct _CTXIMPORT *pNewCtxImport;"
+    }
+   ],
+   "basis": "pNewCtxImport, struct _CTXIMPORT *"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+   "category": "typed-cast",
+   "text": "struct _CTXIMPORT *pCtxImport = (struct _CTXIMPORT *)hCtx;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "int casrCloseContext(struct HCTX__ *hCtx)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "struct _CTXIMPORT *pCtxImport = (struct _CTXIMPORT *)hCtx;"
+    }
+   ],
+   "basis": "hCtx, struct HCTX__ *; pCtxImport, struct _CTXIMPORT *"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+   "category": "typed-cast",
+   "text": "struct _CTXIMPORT *pCtx = (struct _CTXIMPORT *)hCtx;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "int casrActivateContext(struct HCASR__ *hcAsr, struct HCTX__ *hCtx,"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "struct _CTXIMPORT *pCtx = (struct _CTXIMPORT *)hCtx;"
+    }
+   ],
+   "basis": "hCtx, struct HCTX__ *; pCtx, struct _CTXIMPORT *"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/common/rsrc/rsrc.c",
+   "category": "typed-cast",
+   "text": "lhError = InitRsrcFunction(hRsrc, (const struct RSRC_S **)&pRsrc);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/common/rsrc/rsrc.c",
+     "text": "struct RSRC_S *pRsrc;"
+    }
+   ],
+   "basis": "pRsrc, struct RSRC_S *"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/gsapi/gsapi.c",
+   "category": "typed-cast",
+   "text": "Error = RestartEngine((struct _GSAPI_ENGINE *)hEngine);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/gsapi/gsapi.c",
+     "text": "long gsapi_EngineStart(void *hEngine)"
+    }
+   ],
+   "basis": "hEngine, void *"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/gsapi/mathusage.c",
+   "category": "deref-cast",
+   "text": "return *(f32 *)&m_inf;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/gsapi/mathusage.c",
+     "text": "int m_inf = 0xFF800000;"
+    }
+   ],
+   "basis": "m_inf, int"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/ar/ar.c",
+   "category": "primitive-cast",
+   "text": "DCFlushRange((void*)test_data, 0x20);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/ar/ar.c",
+     "text": "u32* test_data;"
+    }
+   ],
+   "basis": "test_data, unsigned long *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/ar/ar.c",
+   "category": "primitive-cast",
+   "text": "DCFlushRange((void*)dummy_data, 0x20);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/ar/ar.c",
+     "text": "u32* dummy_data;"
+    }
+   ],
+   "basis": "dummy_data, unsigned long *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/ar/ar.c",
+   "category": "primitive-cast",
+   "text": "DCInvalidateRange((void*)save1, 0x20);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/ar/ar.c",
+     "text": "u32* save1;"
+    }
+   ],
+   "basis": "save1, unsigned long *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/ar/ar.c",
+   "category": "primitive-cast",
+   "text": "DCFlushRange((void*)buffer, 0x20);",
+   "count": 5,
+   "requires": [
+    {
+     "path": "src/dolphin/ar/ar.c",
+     "text": "u32* buffer;"
+    }
+   ],
+   "basis": "buffer, unsigned long *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/ar/ar.c",
+   "category": "primitive-cast",
+   "text": "DCInvalidateRange((void*)save2, 0x20);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/ar/ar.c",
+     "text": "u32* save2;"
+    }
+   ],
+   "basis": "save2, unsigned long *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/ar/ar.c",
+   "category": "primitive-cast",
+   "text": "DCInvalidateRange((void*)save3, 0x20);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/ar/ar.c",
+     "text": "u32* save3;"
+    }
+   ],
+   "basis": "save3, unsigned long *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/ar/ar.c",
+   "category": "primitive-cast",
+   "text": "DCInvalidateRange((void*)save4, 0x20);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/ar/ar.c",
+     "text": "u32* save4;"
+    }
+   ],
+   "basis": "save4, unsigned long *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/ar/ar.c",
+   "category": "primitive-cast",
+   "text": "DCInvalidateRange((void*)save5, 0x20);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/ar/ar.c",
+     "text": "u32* save5;"
+    }
+   ],
+   "basis": "save5, unsigned long *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/card/CARDMount.c",
+   "category": "deref-cast",
+   "text": "vendorID = *(u16 *)sram->flashID[chan];",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os/OSRtc.h",
+     "text": "typedef struct OSSramEx {"
+    },
+    {
+     "path": "include/dolphin/os/OSRtc.h",
+     "text": "u16 gbs;"
+    },
+    {
+     "path": "include/dolphin/os/OSRtc.h",
+     "text": "u16 wirelessPadID[4];"
+    },
+    {
+     "path": "include/dolphin/os/OSRtc.h",
+     "text": "u32 wirelessKeyboardID;"
+    },
+    {
+     "path": "include/dolphin/os/OSRtc.h",
+     "text": "u8 _padding0;"
+    },
+    {
+     "path": "include/dolphin/os/OSRtc.h",
+     "text": "u8 _padding1[2];"
+    },
+    {
+     "path": "include/dolphin/os/OSRtc.h",
+     "text": "u8 dvdErrorCode;"
+    },
+    {
+     "path": "include/dolphin/os/OSRtc.h",
+     "text": "u8 flashIDCheckSum[2];"
+    },
+    {
+     "path": "include/dolphin/os/OSRtc.h",
+     "text": "u8 flashID[2][12];"
+    },
+    {
+     "path": "include/dolphin/os/OSRtc.h",
+     "text": "} OSSramEx;"
+    },
+    {
+     "path": "src/dolphin/card/CARDMount.c",
+     "text": "OSSramEx *sram;"
+    },
+    {
+     "path": "src/dolphin/card/CARDMount.c",
+     "text": "static s32 DoMount(s32 chan)"
+    },
+    {
+     "path": "src/dolphin/card/CARDMount.c",
+     "text": "u16 vendorID;"
+    }
+   ],
+   "basis": "OSSramEx.flashID, unsigned char[2][12]; sram, OSSramEx *; chan, long; vendorID, unsigned short"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/card/CARDUnlock.c",
+   "category": "cast-offset",
+   "text": "input = (u8 *)(param + 1);",
+   "count": 2,
+   "requires": [
+    {
+     "path": "src/dolphin/card/CARDUnlock.c",
+     "text": "CARDDecParam *param;"
+    },
+    {
+     "path": "src/dolphin/card/CARDUnlock.c",
+     "text": "typedef struct CARDDecParam {"
+    },
+    {
+     "path": "src/dolphin/card/CARDUnlock.c",
+     "text": "u32 aramAddr;"
+    },
+    {
+     "path": "src/dolphin/card/CARDUnlock.c",
+     "text": "u32 inputLength;"
+    },
+    {
+     "path": "src/dolphin/card/CARDUnlock.c",
+     "text": "u8 *input;"
+    },
+    {
+     "path": "src/dolphin/card/CARDUnlock.c",
+     "text": "u8 *inputAddr;"
+    },
+    {
+     "path": "src/dolphin/card/CARDUnlock.c",
+     "text": "u8 *outputAddr;"
+    },
+    {
+     "path": "src/dolphin/card/CARDUnlock.c",
+     "text": "} CARDDecParam;"
+    }
+   ],
+   "basis": "param, CARDDecParam *; input, unsigned char *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/card/CARDUnlock.c",
+   "category": "primitive-cast",
+   "text": "dp = (u32 *)flashID;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/card/CARDUnlock.c",
+     "text": "s32 __CARDUnlock(s32 chan, u8 *flashID)"
+    },
+    {
+     "path": "src/dolphin/card/CARDUnlock.c",
+     "text": "u32 *dp;"
+    }
+   ],
+   "basis": "flashID, unsigned char *; dp, unsigned long *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/dvd/dvd.c",
+   "category": "primitive-cast",
+   "text": "DVDLowRead((char*)block->addr + block->transferredSize, block->currTransferSize, block->offset + block->transferredSize, cbForStateBusy);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/dvd.h",
+     "text": "struct DVDCommandBlock {"
+    },
+    {
+     "path": "include/dolphin/dvd.h",
+     "text": "typedef struct DVDCommandBlock DVDCommandBlock;"
+    },
+    {
+     "path": "include/dolphin/dvd.h",
+     "text": "u32 transferredSize;"
+    },
+    {
+     "path": "include/dolphin/dvd.h",
+     "text": "void* addr;"
+    },
+    {
+     "path": "src/dolphin/dvd/dvd.c",
+     "text": "static void stateBusy(DVDCommandBlock* block) {"
+    }
+   ],
+   "basis": "DVDCommandBlock.addr, void *; block, DVDCommandBlock *"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/os/OS.c",
+   "category": "deref-cast",
+   "text": "if (*(u32*)destAddr == 0) // Lomem should be zero cleared only once by BS2",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/os/OS.c",
+     "text": "void* destAddr;"
+    }
+   ],
+   "basis": "destAddr, void *"
+  },
+  {
+   "class": "A",
    "path": "src/gssdk_lib/asrpho/rec1600/ctrl.c",
    "category": "typed-cast",
    "text": "(struct _CNTRL0 *)&iNBESTDYNPROG_TSDETECTED_TONEXTSTATE,",
