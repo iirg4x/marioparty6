@@ -319,7 +319,7 @@ void GXInitTexObjLOD(GXTexObj *obj, GXTexFilter min_filt, GXTexFilter mag_filt, 
 
 GXTexFmt GXGetTexObjFmt(const GXTexObj *to)
 {
-    const __GXTexObjInt *t = (const __GXTexObjInt *)to;
+    __GXTexObjInt *t = (__GXTexObjInt *)to;
 
     ASSERTMSGLINE(1126, to, "Texture Object Pointer is null");
     return t->fmt;
@@ -327,7 +327,7 @@ GXTexFmt GXGetTexObjFmt(const GXTexObj *to)
 
 GXBool GXGetTexObjMipMap(const GXTexObj *to)
 {
-    const __GXTexObjInt *t = (const __GXTexObjInt *)to;
+    __GXTexObjInt *t = (__GXTexObjInt *)to;
 
     ASSERTMSGLINE(1144, to, "Texture Object Pointer is null");
     return (t->flags & 1) == 1;

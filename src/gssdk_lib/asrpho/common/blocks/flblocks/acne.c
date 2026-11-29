@@ -40,11 +40,11 @@ typedef struct Acne {
     /* Progress toward refreshing the smoothed mean. */
     f32 TotUpdate;
     /* Number of feature frames received since the last reset. */
-    u32 SpeakerFrameCtr;
+    unsigned int SpeakerFrameCtr;
     /* Consecutive zero-activity frames used to end a speech segment. */
     s32 SilGap;
     /* Number of spectral bands in each feature frame. */
-    u32 nLogPower;
+    unsigned int nLogPower;
     /* Smoothing progress required before refreshing pChannelCompensation. */
     f32 SmootherRecomputeThr;
     /* Maximum silent frames accepted before the block returns to silence. */
@@ -60,7 +60,7 @@ typedef struct Acne {
     /* Lower bound applied to the adjusted-input minus adaptive-mean difference before each mean
      * update. */
     f32 PreMaskwrtPeak;
-    u32 FrameTypeDelay; /* The game's code never reads this field. */
+    unsigned int FrameTypeDelay; /* The game's code never reads this field. */
     /* Initial activity weight used when the speech means are seeded. */
     f32 InitNbrSpeechFrames;
     /* Per-band output floors applied with the smoothed mean, or copied as output before it is

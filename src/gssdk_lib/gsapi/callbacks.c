@@ -9,15 +9,15 @@
 long asrspi_cbAbnorm(enum _ASRBASE_ABNORMCOND AbnormCond, unsigned long u32Time,
                       unsigned long u32UserData)
 {
-    struct _GSAPI_ENGINE *callbackContext = (struct _GSAPI_ENGINE *)u32UserData;
+    struct _GSAPI_ENGINE *pEngine = (struct _GSAPI_ENGINE *)u32UserData;
 
     if (gGSAPI.cbNotify == NULL) {
         return 0;
     }
 
-    callbackContext->bInCallback = TRUE;
-    gGSAPI.cbNotify(callbackContext, GSAPI_NOTIFY_ABNORMCOND, u32Time, AbnormCond);
-    callbackContext->bInCallback = FALSE;
+    pEngine->bInCallback = TRUE;
+    gGSAPI.cbNotify(pEngine, GSAPI_NOTIFY_ABNORMCOND, u32Time, AbnormCond);
+    pEngine->bInCallback = FALSE;
     return 0;
 }
 
@@ -30,64 +30,64 @@ long asrspi_cbAgc(unsigned short u16Gain, unsigned long u32UserData)
 /* The recognizer calls this for enabled energy reports; GSAPI forwards event 5. */
 long asrspi_cbEnergyLevel(int Level, unsigned long u32UserData)
 {
-    struct _GSAPI_ENGINE *callbackContext = (struct _GSAPI_ENGINE *)u32UserData;
+    struct _GSAPI_ENGINE *pEngine = (struct _GSAPI_ENGINE *)u32UserData;
 
     if (gGSAPI.cbNotify == NULL) {
         return 0;
     }
 
-    callbackContext->bInCallback = TRUE;
-    gGSAPI.cbNotify(callbackContext, GSAPI_NOTIFY_ENERGYLEVEL, Level,
-                    callbackContext->u32EngineUserData);
-    callbackContext->bInCallback = FALSE;
+    pEngine->bInCallback = TRUE;
+    gGSAPI.cbNotify(pEngine, GSAPI_NOTIFY_ENERGYLEVEL, Level,
+                    pEngine->u32EngineUserData);
+    pEngine->bInCallback = FALSE;
     return 0;
 }
 
 /* The recognizer calls this for enabled SNR reports; GSAPI forwards event 6. */
 long asrspi_cbSNRLevel(int Level, unsigned long u32UserData)
 {
-    struct _GSAPI_ENGINE *callbackContext = (struct _GSAPI_ENGINE *)u32UserData;
+    struct _GSAPI_ENGINE *pEngine = (struct _GSAPI_ENGINE *)u32UserData;
 
     if (gGSAPI.cbNotify == NULL) {
         return 0;
     }
 
-    callbackContext->bInCallback = TRUE;
-    gGSAPI.cbNotify(callbackContext, GSAPI_NOTIFY_SNRLEVEL, Level,
-                    callbackContext->u32EngineUserData);
-    callbackContext->bInCallback = FALSE;
+    pEngine->bInCallback = TRUE;
+    gGSAPI.cbNotify(pEngine, GSAPI_NOTIFY_SNRLEVEL, Level,
+                    pEngine->u32EngineUserData);
+    pEngine->bInCallback = FALSE;
     return 0;
 }
 
 /* The recognizer calls this after speech detection; GSAPI forwards notification event 7. */
 long asrspi_cbSpeechDetected(unsigned long u32Time, unsigned long u32UserData)
 {
-    struct _GSAPI_ENGINE *callbackContext = (struct _GSAPI_ENGINE *)u32UserData;
+    struct _GSAPI_ENGINE *pEngine = (struct _GSAPI_ENGINE *)u32UserData;
 
     if (gGSAPI.cbNotify == NULL) {
         return 0;
     }
 
-    callbackContext->bInCallback = TRUE;
-    gGSAPI.cbNotify(callbackContext, GSAPI_NOTIFY_SPEECHDETECTED, u32Time,
-                    callbackContext->u32EngineUserData);
-    callbackContext->bInCallback = FALSE;
+    pEngine->bInCallback = TRUE;
+    gGSAPI.cbNotify(pEngine, GSAPI_NOTIFY_SPEECHDETECTED, u32Time,
+                    pEngine->u32EngineUserData);
+    pEngine->bInCallback = FALSE;
     return 0;
 }
 
 /* The recognizer calls this after detecting terminal silence. */
 long asrspi_cbTsDetected(unsigned long u32Time, unsigned long u32UserData)
 {
-    struct _GSAPI_ENGINE *callbackContext = (struct _GSAPI_ENGINE *)u32UserData;
+    struct _GSAPI_ENGINE *pEngine = (struct _GSAPI_ENGINE *)u32UserData;
 
     if (gGSAPI.cbNotify == NULL) {
         return 0;
     }
 
-    callbackContext->bInCallback = TRUE;
-    gGSAPI.cbNotify(callbackContext, GSAPI_NOTIFY_TSDETECTED, u32Time,
-                    callbackContext->u32EngineUserData);
-    callbackContext->bInCallback = FALSE;
+    pEngine->bInCallback = TRUE;
+    gGSAPI.cbNotify(pEngine, GSAPI_NOTIFY_TSDETECTED, u32Time,
+                    pEngine->u32EngineUserData);
+    pEngine->bInCallback = FALSE;
     return 0;
 }
 

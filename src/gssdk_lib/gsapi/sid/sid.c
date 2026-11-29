@@ -20,9 +20,7 @@ long SidInit(void *hHeap, long s32DevNum, unsigned int *phSid)
 
 int SidIsRecording(unsigned int hSid)
 {
-    struct _SID *pSid = (struct _SID *)hSid;
-
-    return pSid->fIsRecording;
+    return ((struct _SID *)hSid)->fIsRecording;
 }
 
 long SidClose(void *hHeap, unsigned int hSid)
@@ -62,12 +60,10 @@ long SidGetSamples(unsigned int hSid, short **pWaveBuffer, long nSamples)
 
 long SidGetSamplesLeft(unsigned int hSid)
 {
-    struct _SID *pSid = (struct _SID *)hSid;
-
-    if (pSid == NULL) {
+    if (hSid == 0) {
         return 0;
     }
-    if (!pSid->fIsRecording) {
+    if (!((struct _SID *)hSid)->fIsRecording) {
         return 0;
     }
     return M2SGetSamplesLeft();

@@ -225,7 +225,7 @@ static void InquiryCallback(s32, DVDCommandBlock* block) {
 
 void OSInit(void) {
     u32 consoleType;
-    BI2Debug* bi2StartAddr;
+    void* bi2StartAddr;
 
     if (AreWeInitialized == FALSE) {
         AreWeInitialized = TRUE;
@@ -247,10 +247,10 @@ void OSInit(void) {
         BI2DebugFlag = 0;
         __DVDLongFileNameFlag = 0;
 
-        bi2StartAddr = *(BI2Debug**)OSPhysicalToCached(0xF4);
+        bi2StartAddr = *(void**)OSPhysicalToCached(0xF4);
         if (bi2StartAddr) {
-            BI2DebugFlag = &bi2StartAddr->debugFlag;
-            __PADSpec = bi2StartAddr->padSpec;
+            BI2DebugFlag = &((BI2Debug*)bi2StartAddr)->debugFlag;
+            __PADSpec = ((BI2Debug*)bi2StartAddr)->padSpec;
             *(u8*)OSPhysicalToCached(0x30E8) = *BI2DebugFlag;
             *(u8*)OSPhysicalToCached(0x30E9) = __PADSpec;
         } else if (BootInfo->arenaHi) {
@@ -380,7 +380,7 @@ char * __OSExceptionNames[17] = {
 
 static void OSExceptionInit(void) {
     __OSException exception;
-    u32* destAddr;
+    void* destAddr;
 
     // These two vars help us change the exception number embedded
     // in the exception handler code.
@@ -401,7 +401,7 @@ static void OSExceptionInit(void) {
 
     // Install the DB integrator, only if we are the first OSInit to be run
     destAddr = OSPhysicalToCached(OS_DBJUMPPOINT_ADDR);
-    if (*destAddr == 0) // Lomem should be zero cleared only once by BS2
+    if (*(u32*)destAddr == 0) // Lomem should be zero cleared only once by BS2
     {
         DBPrintf("Installing OSDBIntegrator\n");
         memcpy(destAddr, __OSDBINTSTART, (u32)__OSDBINTEND - (u32)__OSDBINTSTART);

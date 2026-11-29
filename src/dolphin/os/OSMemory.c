@@ -165,7 +165,7 @@ static asm void Config48MB(void)
     rfi
 }
 
-asm void RealMode(register u32 addr)
+static asm void RealMode(register u32 addr)
 {
     nofralloc
     clrlwi addr, addr, 2

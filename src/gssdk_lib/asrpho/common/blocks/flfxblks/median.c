@@ -16,9 +16,9 @@ typedef struct _MEDIANLIST {
 /* Ring of samples with links ordered by value. */
 typedef struct {
     struct _BLOCK BaseBlock; /* Scheduler-owned block header. */
-    u32 Depth; /* Number of slots in the sample ring. */
-    u32 NrElements; /* Number of samples held in the ring. */
-    u32 IndexOldestElem; /* Ring slot overwritten on the next input. */
+    unsigned int Depth; /* Number of slots in the sample ring. */
+    unsigned int NrElements; /* Number of samples held in the ring. */
+    unsigned int IndexOldestElem; /* Ring slot overwritten on the next input. */
     MedianNode *pMedianList; /* Ring allocation. */
     MedianNode *pFirst; /* Lowest-valued sample. */
     MedianNode *pLast; /* Highest-valued sample. */
@@ -33,13 +33,13 @@ static void ProcessMedian(struct _BLOCK *_This, void *pInputs, int NbrInputs)
     MedianNode *pPointer;
     f32 Input;
     f32 *pOut;
-    u32 Index;
-    u32 StopIndex;
-    f32 *input = ((void **)pInputs)[0]; /* Frame log energy at the start of the VAD level packet. */
+    unsigned int Index;
+    unsigned int StopIndex;
 
-    if (input != NULL) {
+    if (((void **)pInputs)[0] != NULL) {
         pCurrElement = &This->pMedianList[This->IndexOldestElem];
-        Input = *input;
+        /* Frame log energy at the start of the VAD level packet. */
+        Input = *(f32 *)((void **)pInputs)[0];
 
         if (This->NrElements == This->Depth) {
             if (pCurrElement->pNext != NULL) {
