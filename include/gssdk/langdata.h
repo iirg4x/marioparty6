@@ -195,7 +195,7 @@ struct _LANGUAGE {
     /* Finds the states associated with a phoneme in the conversion table. */
     u16 (*ConvPhenomesToStates)(u16 *pPhenToStat, u16 PhenomeNbr, u16 **ppStates);
     /* Computes the size of a codebook including its matrices and optional data. */
-    u32 (*cdbGetCodeBookSize)(struct _LANGUAGE *pLang, struct _CDBINFO *pCdb);
+    u32 (*cdbGetCodeBookSize)(struct _LANGUAGE *pLang, void *pCdb);
     /* Computes the size of the codebook's probability matrix. */
     u32 (*cdbGetProbMatrixSize)(struct _LANGUAGE *pLang, struct _CDBINFO *pCdb);
     /* Computes the byte size of the square codebook smoothing matrix. */
@@ -211,7 +211,7 @@ struct _LANGUAGE {
     /* Locates the smoothing matrix when the language format includes it. */
     char *(*cdbGetpSmoothMatrix)(struct _LANGUAGE *pLang, void *pCdb);
     /* Computes the size of the packed transition-word data. */
-    u32 (*transwGetSize)(struct _LANGUAGE *pLang, struct _TRANSWORDINFO *pTransWord);
+    u32 (*transwGetSize)(struct _LANGUAGE *pLang, void *pTransWord);
     /* Locates the transition-word lexicon after its header. */
     u16 *(*transwGetpTransWordLex)(void *pTransWord);
     /* Locates the table of transition-word offsets. */

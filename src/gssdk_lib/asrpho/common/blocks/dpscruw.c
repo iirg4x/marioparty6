@@ -240,29 +240,29 @@ static void InitViterbi(_DPSCOREUW *This)
 /* Initializes the user-word scoring block and its queues. */
 static u8 InitDpScoreUw(struct _BLOCK *_This)
 {
-    _DPSCOREUW *block = (_DPSCOREUW *) _This;
+    _DPSCOREUW *This = (_DPSCOREUW *) _This;
     u16 distributionCount = _tosGetProfileU32(&_This->Object, 0x13, 1);
 
-    block->InQueue = _This->InputQueues;
-    block->ActDistQueue = _This->OutputQueues;
-    block->InQueue->Size = distributionCount * sizeof(s16);
+    This->InQueue = _This->InputQueues;
+    This->ActDistQueue = _This->OutputQueues;
+    This->InQueue->Size = distributionCount * sizeof(s16);
     /* Each distribution contributes a two-byte ID and a one-byte activity flag. */
-    block->ActDistQueue->Size = distributionCount * 3;
+    This->ActDistQueue->Size = distributionCount * 3;
 
-    block->AllocSize = _tosGetProfileU32(&_This->Object, 0x11, 400);
-    if (block->AllocSize > 65000) {
-        block->AllocSize = 65000;
-    } else if (block->AllocSize < 200) {
-        block->AllocSize = 200;
+    This->AllocSize = _tosGetProfileU32(&_This->Object, 0x11, 400);
+    if (This->AllocSize > 65000) {
+        This->AllocSize = 65000;
+    } else if (This->AllocSize < 200) {
+        This->AllocSize = 200;
     }
 
-    block->TimeOut = 0;
-    block->optionalPaths = 0;
+    This->TimeOut = 0;
+    This->optionalPaths = 0;
     return 0;
 }
 
 /* Scores the selected backtrace and reports its speech span and frame counts. */
-static void SendResultScoreUserWords(_DPSCOREUW *block, u32 CParam, u32 DParam)
+static void SendResultScoreUserWords(_DPSCOREUW *This, u32 CParam, u32 DParam)
 {
     u32 lastScore;
     u32 firstFrame;
@@ -270,7 +270,7 @@ static void SendResultScoreUserWords(_DPSCOREUW *block, u32 CParam, u32 DParam)
     u32 frameCount;
     u32 backtraceCount = 0;
     _SCOREUSERWORDRES result;
-    _SCOREUWBACKTRACE *backtrace = GetBacktrace(block);
+    _SCOREUWBACKTRACE *backtrace = GetBacktrace(This);
     _SCOREUWBACKTRACE *currentBacktrace = backtrace;
     s32 speechScore = 0;
     s32 speechFrames = 0;
@@ -279,10 +279,10 @@ static void SendResultScoreUserWords(_DPSCOREUW *block, u32 CParam, u32 DParam)
     u8 inSilence = FALSE;
     f32 averageScore;
 
-    if (block->NbrSilPhenoms == 0) {
-        lastFrame = block->FrameCounter + 1;
+    if (This->NbrSilPhenoms == 0) {
+        lastFrame = This->FrameCounter + 1;
         firstFrame = 0;
-        lastScore = block->AccumulatedScore + block->UserWordScore;
+        lastScore = This->AccumulatedScore + This->UserWordScore;
     } else {
         lastFrame = backtrace->ExitTime;
         lastScore = backtrace->Score;
@@ -291,11 +291,11 @@ static void SendResultScoreUserWords(_DPSCOREUW *block, u32 CParam, u32 DParam)
         backtraceCount = 1;
 
         while ((nextBacktrace = currentBacktrace->Previous) != NULL) {
-            if (currentBacktrace->State == block->SilPhenom && !inSilence) {
+            if (currentBacktrace->State == This->SilPhenom && !inSilence) {
                 inSilence = TRUE;
                 speechScore -= currentBacktrace->Score - currentBacktrace->GarbScore;
                 speechFrames -= currentBacktrace->ExitTime;
-            } else if (currentBacktrace->State != block->SilPhenom && inSilence) {
+            } else if (currentBacktrace->State != This->SilPhenom && inSilence) {
                 inSilence = FALSE;
                 speechScore += currentBacktrace->Score - currentBacktrace->GarbScore;
                 speechFrames += currentBacktrace->ExitTime;
@@ -320,7 +320,7 @@ static void SendResultScoreUserWords(_DPSCOREUW *block, u32 CParam, u32 DParam)
     }
     result.NormScore = averageScore;
 
-    result.UWScore = block->AccumulatedScore + block->UserWordScore;
+    result.UWScore = This->AccumulatedScore + This->UserWordScore;
     result.StartIdx = firstFrame;
     result.StopIdx = lastFrame;
     result.NbrPhenoms = backtraceCount;
@@ -331,8 +331,8 @@ static void SendResultScoreUserWords(_DPSCOREUW *block, u32 CParam, u32 DParam)
         result.ConfValue = speechScore / speechFrames;
     }
 
-    if (_tosControl(&block->BaseBlock.Object, 0x0C, (u32) &result, 2)) {
-        _tosErrorLog(&block->BaseBlock.Object, 1);
+    if (_tosControl(&This->BaseBlock.Object, 0x0C, (u32) &result, 2)) {
+        _tosErrorLog(&This->BaseBlock.Object, 1);
     }
 }
 
@@ -609,52 +609,52 @@ static inline u8 InitRecognitionLanguage(_DPSCOREUW *This, struct _LANGUAGE *pLa
 /* Handles setup, scoring and teardown commands for the block. */
 static u8 ControlDpScoreUw(struct _BLOCK *_This, u8 ControlId, u32 CParam1, u32 CParam2)
 {
-    _DPSCOREUW *block = (_DPSCOREUW *) _This;
+    _DPSCOREUW *This = (_DPSCOREUW *) _This;
 
     u16 *ActiveDist;
     u8 *ActiveBoolDist;
 
     switch (ControlId) {
     case 2:
-        block->BaseBlock.Process = IdleDpScoreUwProcess;
-        block->SendResult(block, CParam1, CParam2);
+        This->BaseBlock.Process = IdleDpScoreUwProcess;
+        This->SendResult(This, CParam1, CParam2);
         break;
     case 1:
-        InitViterbi(block);
-        qQueueReset(block->ActDistQueue->pQ);
-        ActiveDist = qEnQueueOne(block->ActDistQueue->pQ);
+        InitViterbi(This);
+        qQueueReset(This->ActDistQueue->pQ);
+        ActiveDist = qEnQueueOne(This->ActDistQueue->pQ);
         /* The startup packet puts flags after the full distance extent. */
-        ActiveBoolDist = (u8 *) ActiveDist + block->InQueue->Size;
-        block->MakeActiveDist(block, ActiveDist, ActiveBoolDist);
-        block->BaseBlock.Process = DpScoreUwProcess;
+        ActiveBoolDist = (u8 *) ActiveDist + This->InQueue->Size;
+        This->MakeActiveDist(This, ActiveDist, ActiveBoolDist);
+        This->BaseBlock.Process = DpScoreUwProcess;
         break;
     case 3:
-        block->BaseBlock.Process = IdleDpScoreUwProcess;
+        This->BaseBlock.Process = IdleDpScoreUwProcess;
         break;
     case 7:
-        InitRecognitionLanguage(block, (struct _LANGUAGE *)CParam1);
+        InitRecognitionLanguage(This, (struct _LANGUAGE *)CParam1);
         break;
     case 4:
-        if (InitScoreUserWords(block, (_INITSCOREWUSERWORDDATA *) CParam1)) {
+        if (InitScoreUserWords(This, (_INITSCOREWUSERWORDDATA *) CParam1)) {
             return 0;
         }
         break;
     case 0xFF: {
-        struct _TOS *context = block->BaseBlock.Object.pTos;
+        struct _TOS *context = This->BaseBlock.Object.pTos;
 
-        FreeBacktrace(block);
-        if (block->pDynProg != NULL) {
-            heap_Free(context->hHeap, block->pDynProg);
+        FreeBacktrace(This);
+        if (This->pDynProg != NULL) {
+            heap_Free(context->hHeap, This->pDynProg);
         }
-        block->pDynProg = NULL;
-        tosBaseBlockDestruct(&block->BaseBlock);
+        This->pDynProg = NULL;
+        tosBaseBlockDestruct(&This->BaseBlock);
         break;
     }
     case 5:
-        block->optionalPaths = CParam1;
+        This->optionalPaths = CParam1;
         break;
     case 6:
-        *(u8 *) CParam1 = block->optionalPaths;
+        *(u8 *) CParam1 = This->optionalPaths;
         break;
     default:
         return 0;
@@ -666,11 +666,11 @@ static u8 ControlDpScoreUw(struct _BLOCK *_This, u8 ControlId, u32 CParam1, u32 
 /* Constructs a TOS block for user-word scoring. */
 struct _BLOCK *ConstructDpScoreUw(struct _TOS *pTos, u8 BlockID)
 {
-    _DPSCOREUW *block =
+    _DPSCOREUW *This =
         (_DPSCOREUW *) tosBaseBlockConstruct(pTos, BlockID, 1, 1, IdleDpScoreUwProcess,
                                              InitDpScoreUw, ControlDpScoreUw, sizeof(_DPSCOREUW));
 
-    block->MakeActiveDist = MakeScoreUserWordsActiveDist;
-    block->SendResult = SendResultScoreUserWords;
-    return &block->BaseBlock;
+    This->MakeActiveDist = MakeScoreUserWordsActiveDist;
+    This->SendResult = SendResultScoreUserWords;
+    return &This->BaseBlock;
 }

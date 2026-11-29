@@ -316,9 +316,11 @@ s32 fn_1_78C(s32 player, void *gridOutput, s32 pass, s32 groupIndex, s32 *offset
         struct M678LinkEntry *grid[6][30] = {{NULL}};
         struct M678LinkEntry *savedGrid[6][30] = {{NULL}};
         struct M678LinkEntry *rowHeads[6] = { NULL, NULL, NULL, NULL, NULL, NULL };
-        /* The two zero-initialized arrays are never read. */
+        /* The game never reads this array. */
         u32 smallZeroArray[180] = {0};
+        /* The game never reads this array. */
         struct { s32 words[2]; } unusedPairs[3] = {0};
+        /* The game never reads this array. */
         struct { s32 words[2]; } unusedOtherPairs[3] = {0};
         int rowSlots[6];
         int candidateSlots[6];

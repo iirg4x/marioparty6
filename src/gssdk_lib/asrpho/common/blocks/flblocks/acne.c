@@ -9,7 +9,7 @@
 #include "gssdk/mqueue.h"
 #include "gssdk/smoother.h"
 
-typedef struct Acne {
+typedef struct {
     /* TOS graph callbacks and the block's input and output ports. */
     struct _BLOCK BaseBlock;
     /* FIFO of feature frames waiting for segment normalization. */
@@ -34,7 +34,7 @@ typedef struct Acne {
     /* Accumulated weight used while adapting the speech mean. */
     f32 NbrSpeechFrames;
     /* Count of zero-activity frames since the first input, capped at 50 until reset. */
-    s32 NbrSilenceFrames;
+    int NbrSilenceFrames;
     /* Capped total activity weight used for the uniform correction applied to every band. */
     f32 NbrSpeechFramesForLevel;
     /* Progress toward refreshing the smoothed mean. */
@@ -42,13 +42,13 @@ typedef struct Acne {
     /* Number of feature frames received since the last reset. */
     unsigned int SpeakerFrameCtr;
     /* Consecutive zero-activity frames used to end a speech segment. */
-    s32 SilGap;
+    int SilGap;
     /* Number of spectral bands in each feature frame. */
     unsigned int nLogPower;
     /* Smoothing progress required before refreshing pChannelCompensation. */
     f32 SmootherRecomputeThr;
     /* Maximum silent frames accepted before the block returns to silence. */
-    s32 MaxSilGap;
+    int MaxSilGap;
     /* Maximum accumulated activity weight before queued frames are drained. */
     f32 NbrFramesForStableCMS;
     /* Minimum scalar energy written to the normalized output. */
@@ -210,7 +210,7 @@ static u8 NormalizeAndEnQ(Acne *This)
     f32 *pSpecOut;
     f32 *pEnd;
     f32 *pChannelCompensation;
-    u32 nLogPower;
+    unsigned int nLogPower;
     f32 *Qread;
 
     pNoiseFloor = This->pNoiseFloors;
@@ -272,7 +272,7 @@ static u8 NormalizeAndEnQ(Acne *This)
 static void ProcessAcne(struct _BLOCK *_This, void *pInputs, int NbrInputs)
 {
     Acne *This = (Acne *)_This;
-    u32 nLogPower;
+    unsigned int nLogPower;
     f32 *pSpecIn;
     f32 *Qwrite;
     f32 FrameType;
@@ -496,7 +496,7 @@ static u8 InitAcne(struct _BLOCK *_This)
 {
     Acne *This = (Acne *)_This;
     struct _TOS *pTos = _This->Object.pTos;
-    u32 nLogPower;
+    unsigned int nLogPower;
     f32 SegWidth;
 
     /* Profile values select the feature width and the queued-frame threshold for emission. */

@@ -212,36 +212,36 @@ static void InitViterbi(_DPGENUW *This)
 /* Initializes the user-word generation block and its queues. */
 static u8 InitDpGenUw(struct _BLOCK *_This)
 {
-    _DPGENUW *block = (_DPGENUW *) _This;
+    _DPGENUW *This = (_DPGENUW *) _This;
     u16 distributionCount;
 
-    block->uCountSilenceThreshold = (u16) ((s32) _tosGetProfileU32(&_This->Object, 2, 1) / 10);
+    This->uCountSilenceThreshold = (u16) ((s32) _tosGetProfileU32(&_This->Object, 2, 1) / 10);
 
     distributionCount = _tosGetProfileU32(&_This->Object, 0x13, 1);
-    block->InQueue = _This->InputQueues;
-    block->ActDistQueue = _This->OutputQueues;
-    block->InQueue->Size = distributionCount * sizeof(s16);
+    This->InQueue = _This->InputQueues;
+    This->ActDistQueue = _This->OutputQueues;
+    This->InQueue->Size = distributionCount * sizeof(s16);
     /* Each distribution contributes a two-byte ID and a one-byte activity flag. */
-    block->ActDistQueue->Size = distributionCount * 3;
+    This->ActDistQueue->Size = distributionCount * 3;
 
-    block->AllocSize = _tosGetProfileU32(&_This->Object, 0x11, 1500);
-    if (block->AllocSize > 65000) {
-        block->AllocSize = 65000;
-    } else if (block->AllocSize < 200) {
-        block->AllocSize = 200;
+    This->AllocSize = _tosGetProfileU32(&_This->Object, 0x11, 1500);
+    if (This->AllocSize > 65000) {
+        This->AllocSize = 65000;
+    } else if (This->AllocSize < 200) {
+        This->AllocSize = 200;
     }
 
-    block->TimeOut = (u16) _tosGetProfileU32(&_This->Object, 0x0B, 0) * 100;
-    block->PhenTransPenal = (s16) _tosGetProfileU32(&_This->Object, 0x14, 120);
-    block->WordTransPenal = (s16) _tosGetProfileU32(&_This->Object, 0x23, 900);
-    block->NbrBacktraceArrs = 0;
+    This->TimeOut = (u16) _tosGetProfileU32(&_This->Object, 0x0B, 0) * 100;
+    This->PhenTransPenal = (s16) _tosGetProfileU32(&_This->Object, 0x14, 120);
+    This->WordTransPenal = (s16) _tosGetProfileU32(&_This->Object, 0x23, 900);
+    This->NbrBacktraceArrs = 0;
     return 0;
 }
 
 /* Reports the selected user-word distributions and their speech duration. */
-static void SendResultUserWords(_DPGENUW *block, u32 CParam, u32 DParam)
+static void SendResultUserWords(_DPGENUW *This, u32 CParam, u32 DParam)
 {
-    struct _TOS *context = block->BaseBlock.Object.pTos;
+    struct _TOS *context = This->BaseBlock.Object.pTos;
     _GENUWBACKTRACE *currentBacktrace;
     _USERWORDRES *result;
     int backtraceIndex;
@@ -249,13 +249,13 @@ static void SendResultUserWords(_DPGENUW *block, u32 CParam, u32 DParam)
     u32 lastFrame;
     u32 speechDuration;
 
-    currentBacktrace = block->pDynProg[21].pBacktrace;
+    currentBacktrace = This->pDynProg[21].pBacktrace;
     lastFrame = currentBacktrace->ExitTime;
     backtraceCount = 0;
     speechDuration = 0;
 
     while (currentBacktrace->pPreviousBt != NULL) {
-        if (currentBacktrace->State == block->UWSilPhenom) {
+        if (currentBacktrace->State == This->UWSilPhenom) {
             speechDuration += lastFrame - currentBacktrace->ExitTime;
             lastFrame = 0;
         } else if (lastFrame == 0) {
@@ -272,27 +272,27 @@ static void SendResultUserWords(_DPGENUW *block, u32 CParam, u32 DParam)
 
     result = heap_Alloc(context->hHeap, sizeof(_USERWORDRES) + (backtraceCount - 1) * sizeof(u16));
     if (result == NULL) {
-        _tosErrorLog(&block->BaseBlock.Object, 1);
+        _tosErrorLog(&This->BaseBlock.Object, 1);
         return;
     }
 
     result->SpeechFrames = speechDuration;
     result->NbrPhenoms = backtraceCount;
-    if (block->FrameCounter != 0) {
+    if (This->FrameCounter != 0) {
         result->NormScore =
-            (f32) (block->UserWordScore + block->AccumulatedScore) / (f32) block->FrameCounter;
+            (f32) (This->UserWordScore + This->AccumulatedScore) / (f32) This->FrameCounter;
     } else {
         result->NormScore = 0.0f;
     }
 
-    currentBacktrace = block->pDynProg[21].pBacktrace;
+    currentBacktrace = This->pDynProg[21].pBacktrace;
     for (backtraceIndex = backtraceCount - 1; backtraceIndex >= 0;) {
         result->pPhenoms[backtraceIndex--] = currentBacktrace->State;
         currentBacktrace = currentBacktrace->pPreviousBt;
     }
 
-    if (_tosControl(&block->BaseBlock.Object, 0x0C, (u32) result, 1)) {
-        _tosErrorLog(&block->BaseBlock.Object, 1);
+    if (_tosControl(&This->BaseBlock.Object, 0x0C, (u32) result, 1)) {
+        _tosErrorLog(&This->BaseBlock.Object, 1);
     }
     heap_Free(context->hHeap, result);
 }
@@ -594,27 +594,27 @@ static void ResetAllocations(_DPGENUW *This)
 }
 
 /* Initializes the phoneme distributions used to train user words. */
-static u8 InitUserWords(_DPGENUW *block, struct _INITUSERWORDDATA *pInitData)
+static u8 InitUserWords(_DPGENUW *This, struct _INITUSERWORDDATA *pInitData)
 {
-    struct _TOS *context = block->BaseBlock.Object.pTos;
+    struct _TOS *context = This->BaseBlock.Object.pTos;
 
-    block->UWNbrPhenoms = pInitData->NbrPhenoms;
-    block->UWpPhenoms = pInitData->pPhenoms;
-    block->UWSilPhenom = pInitData->SilPhenome;
-    block->InQueue->Size = block->InQueue->pQ->Size;
-    block->uNbrWords = block->NbrPhenoms;
+    This->UWNbrPhenoms = pInitData->NbrPhenoms;
+    This->UWpPhenoms = pInitData->pPhenoms;
+    This->UWSilPhenom = pInitData->SilPhenome;
+    This->InQueue->Size = This->InQueue->pQ->Size;
+    This->uNbrWords = This->NbrPhenoms;
 
-    ResetAllocations(block);
+    ResetAllocations(This);
 
-    if (AllocateBacktrace(block, NULL) == NULL) {
-        return _tosErrorLog(&block->BaseBlock.Object, 0x71);
+    if (AllocateBacktrace(This, NULL) == NULL) {
+        return _tosErrorLog(&This->BaseBlock.Object, 0x71);
     }
-    block->pDynProg = heap_Alloc(context->hHeap, 22 * sizeof(_GENUWACTIVEDPSTATE));
-    if (block->pDynProg == NULL) {
-        return _tosErrorLog(&block->BaseBlock.Object, 0x71);
+    This->pDynProg = heap_Alloc(context->hHeap, 22 * sizeof(_GENUWACTIVEDPSTATE));
+    if (This->pDynProg == NULL) {
+        return _tosErrorLog(&This->BaseBlock.Object, 0x71);
     }
-    block->EndOfSpeech = 0;
-    InitViterbi(block);
+    This->EndOfSpeech = 0;
+    InitViterbi(This);
     return 0;
 }
 
@@ -635,50 +635,50 @@ static inline u8 InitRecognitionLanguage(_DPGENUW *This, struct _LANGUAGE *pLang
 /* Handles initialization, generation and teardown commands for the block. */
 static u8 ControlDpGenUw(struct _BLOCK *_This, u8 ControlId, u32 CParam1, u32 CParam2)
 {
-    _DPGENUW *block = (_DPGENUW *) _This;
+    _DPGENUW *This = (_DPGENUW *) _This;
 
     u16 *ActiveDist;
     u8 *ActiveBoolDist;
 
     switch (ControlId) {
     case 4:
-        block->BaseBlock.Process = IdleDpGenUwProcess;
-        block->SendResult(block, CParam1, CParam2);
+        This->BaseBlock.Process = IdleDpGenUwProcess;
+        This->SendResult(This, CParam1, CParam2);
         /* Fall through. */
     case 0x15:
         break;
     case 3:
-        InitViterbi(block);
-        qQueueReset(block->ActDistQueue->pQ);
-        ActiveDist = qEnQueueOne(block->ActDistQueue->pQ);
+        InitViterbi(This);
+        qQueueReset(This->ActDistQueue->pQ);
+        ActiveDist = qEnQueueOne(This->ActDistQueue->pQ);
         /* The startup packet puts flags after the full distance extent. */
-        ActiveBoolDist = (u8 *) ActiveDist + block->InQueue->Size;
-        block->MakeActiveDist(block, ActiveDist, ActiveBoolDist);
-        block->BaseBlock.Process = DpGenUwProcess;
+        ActiveBoolDist = (u8 *) ActiveDist + This->InQueue->Size;
+        This->MakeActiveDist(This, ActiveDist, ActiveBoolDist);
+        This->BaseBlock.Process = DpGenUwProcess;
         break;
     case 5:
-        block->BaseBlock.Process = IdleDpGenUwProcess;
+        This->BaseBlock.Process = IdleDpGenUwProcess;
         break;
     case 0x22:
-        InitRecognitionLanguage(block, (struct _LANGUAGE *)CParam1);
+        InitRecognitionLanguage(This, (struct _LANGUAGE *)CParam1);
         break;
     case 0x17:
-        if (InitUserWords(block, (struct _INITUSERWORDDATA *) CParam1)) {
+        if (InitUserWords(This, (struct _INITUSERWORDDATA *) CParam1)) {
             return 0;
         }
         break;
     case 0xFF:
-        ResetAllocations(block);
-        tosBaseBlockDestruct(&block->BaseBlock);
+        ResetAllocations(This);
+        tosBaseBlockDestruct(&This->BaseBlock);
         break;
     /* Transfers the phoneme and word transition penalties in TSCount and TSEnable. */
     case 0x1A:
-        block->PhenTransPenal = ((struct _DYNPROG_PARAM *) CParam1)->TSCount;
-        block->WordTransPenal = ((struct _DYNPROG_PARAM *) CParam1)->TSEnable;
+        This->PhenTransPenal = ((struct _DYNPROG_PARAM *) CParam1)->TSCount;
+        This->WordTransPenal = ((struct _DYNPROG_PARAM *) CParam1)->TSEnable;
         break;
     case 0x1B:
-        ((struct _DYNPROG_PARAM *) CParam1)->TSCount = block->PhenTransPenal;
-        ((struct _DYNPROG_PARAM *) CParam1)->TSEnable = block->WordTransPenal;
+        ((struct _DYNPROG_PARAM *) CParam1)->TSCount = This->PhenTransPenal;
+        ((struct _DYNPROG_PARAM *) CParam1)->TSEnable = This->WordTransPenal;
         break;
     default:
         return 0;
@@ -690,10 +690,10 @@ static u8 ControlDpGenUw(struct _BLOCK *_This, u8 ControlId, u32 CParam1, u32 CP
 /* Constructs a TOS block for user-word model generation. */
 struct _BLOCK *ConstructDpGenUw(struct _TOS *pTos, u8 BlockID)
 {
-    _DPGENUW *block = (_DPGENUW *) tosBaseBlockConstruct(
+    _DPGENUW *This = (_DPGENUW *) tosBaseBlockConstruct(
         pTos, BlockID, 1, 1, IdleDpGenUwProcess, InitDpGenUw, ControlDpGenUw, sizeof(_DPGENUW));
 
-    block->MakeActiveDist = MakeUserWordsActiveDist;
-    block->SendResult = SendResultUserWords;
-    return &block->BaseBlock;
+    This->MakeActiveDist = MakeUserWordsActiveDist;
+    This->SendResult = SendResultUserWords;
+    return &This->BaseBlock;
 }

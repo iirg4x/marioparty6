@@ -78,11 +78,11 @@ static unsigned char InitDCTLift(struct _BLOCK *_This)
 {
     DCTLift *This = (DCTLift *)_This;
     unsigned int nCep;
-    s32 HalfCycle;
+    int HalfCycle;
     f32 *p;
-    u32 j;
-    u32 i;
-    u32 nLogPowerUsed;
+    unsigned int j;
+    unsigned int i;
+    unsigned int nLogPowerUsed;
     f32 LiftCoef;
 
     nCep = (u16)_tosGetProfileU32(&This->BaseBlock.Object, 2, 13);

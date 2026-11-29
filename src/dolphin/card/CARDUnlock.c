@@ -27,12 +27,12 @@ static u8 CardData[] ATTRIBUTE_ALIGN(32) = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
     0xF9, 0xFF, 0xC9, 0x00, 0xFA, 0xFF, 0xCB, 0x26, 0xC9, 0x02, 0xC0, 0x00, 0x04, 0x02, 0x9D, 0x00, 0x9C, 0x02, 0xDF, 0x00, 0x00, 0x00, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
 
-typedef struct DecodeParameters {
+typedef struct CARDDecParam {
     u8 *inputAddr;
     u32 inputLength;
     u32 aramAddr;
     u8 *outputAddr;
-} DecodeParameters;
+} CARDDecParam;
 
 static unsigned long int next = 1;
 
@@ -191,7 +191,7 @@ static s32 DummyLen(void)
     return tmp;
 }
 
-s32 __CARDUnlock(s32 chan, u8 flashID[12])
+s32 __CARDUnlock(s32 chan, u8 *flashID)
 {
     u32 init_val;
     u32 data;
@@ -213,7 +213,7 @@ s32 __CARDUnlock(s32 chan, u8 flashID[12])
 
     CARDControl *card;
     DSPTaskInfo *task;
-    DecodeParameters *param;
+    CARDDecParam *param;
     u8 *input;
     u8 *output;
 
@@ -290,7 +290,7 @@ s32 __CARDUnlock(s32 chan, u8 flashID[12])
 
     DCFlushRange(input, 8);
     DCInvalidateRange(output, 4);
-    DCFlushRange(param, sizeof(DecodeParameters));
+    DCFlushRange(param, sizeof(CARDDecParam));
 
     task->priority = 255;
     task->iram_mmem_addr = OSPhysicalToCached(CardData);
@@ -316,7 +316,7 @@ static void InitCallback(void *_task)
     s32 chan;
     CARDControl *card;
     DSPTaskInfo *task;
-    DecodeParameters *param;
+    CARDDecParam *param;
 
     task = _task;
     for (chan = 0; chan < 2; ++chan) {
@@ -352,7 +352,7 @@ static void DoneCallback(void *_task)
     CARDControl *card;
     s32 result;
     DSPTaskInfo *task;
-    DecodeParameters *param;
+    CARDDecParam *param;
 
     u8 *input;
     u8 *output;

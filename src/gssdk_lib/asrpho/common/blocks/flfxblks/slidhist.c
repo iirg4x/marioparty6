@@ -68,7 +68,7 @@ void SlidingHisto_NewItem(TriggerLR *This, f32 LogE)
 // TriggerLR calls this after histogram updates and after restoring valid saved state.
 f32 SlidingHisto_LowerQuantile(TriggerLR *This, f32 Quantile)
 {
-    u32 *pHisto = This->pHisto;
+    unsigned int *pHisto = This->pHisto;
     u32 CumSum = 0;
     u32 QuantThr;
 
@@ -85,8 +85,8 @@ f32 SlidingHisto_LowerQuantile(TriggerLR *This, f32 Quantile)
 // ControlTriggerLR calls this while resetting or loading saved trigger state.
 void SlidingHisto_Clear(TriggerLR *This)
 {
-    u32 *pEnd = This->pHisto + This->NbBins;
-    s32 *pFifo;
+    unsigned int *pEnd = This->pHisto + This->NbBins;
+    int *pFifo;
 
     while (pEnd > This->pHisto) {
         *--pEnd = 0;
@@ -157,9 +157,9 @@ u32 SlidingHisto_sizeof_SessionData(TriggerLR *This)
 void SlidingHisto_PutSession(
     TriggerLR *This, struct _SLIDINGHISTOSESSION *pSlidingHistoSession)
 {
-    s32 *pFifo;
+    int *pFifo;
     long writeIndex;
-    s32 *historyWrite;
+    int *historyWrite;
     u32 historyLength;
     u32 historyBytes;
 
