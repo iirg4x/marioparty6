@@ -91,6 +91,16 @@ DECISIONS: Sequence[Mapping[str, str]] = (
                    "declaration involved has that information's type; a conversion a Nintendo SDK or MSL "
                    "interface requires; and records retail proves distinct although their fields match.",
     },
+    {
+        "id": "slot-conversions",
+        "label": "Conversions through the game's generic slots",
+        "date": "2026-11-29",
+        "record": "decisions/20261129-user-delegated-claude-slots-and-holds.json",
+        "summary": "Site by site, as an independent audit approved: viewing an OMOBJ's unsigned word work slots as "
+                   "another type (retail converts and compares them as unsigned), and a C++ conversion out of a "
+                   "model's generic hookData. The process property, C files' void * conversions and work views in "
+                   "macro-expansion spelling stay open.",
+    },
 )
 DECISION_BY_ID = {decision["id"]: decision for decision in DECISIONS}
 
@@ -387,17 +397,17 @@ def _stripped_lines(path: str, sources: Mapping[str, str], cache: Dict[str, List
 
 
 def bound_site(site: Mapping[str, object], sources: Mapping[str, str], exceptions: Mapping[tuple, List[dict]],
-               cache: Dict[str, List[str]]) -> bool:
-    """Whether a row of the ruling still covers `site`: same file and category, and its source text (or, for a
+               cache: Dict[str, List[str]]) -> Optional[str]:
+    """The decision of the row that still covers `site` (a row names it, else "dossier-ruling"), or None: same file and category, and its source text (or, for a
     record, its finding) unchanged; the file holding that text as many times as when the ruling read it; every
     declaration the ruling checked still present; and no forbidden text present."""
     path = str(site.get("path") or "")
     rows = exceptions.get((path, site.get("category")))
     if not rows:
-        return False
+        return None
     lines = _stripped_lines(path, sources, cache)
     if lines is None:
-        return False
+        return None
     index = int(site.get("line") or 0) - 1
     line = lines[index] if 0 <= index < len(lines) else None
     for row in rows:
@@ -412,8 +422,8 @@ def bound_site(site: Mapping[str, object], sources: Mapping[str, str], exception
             continue
         if any(re.search(rule["pattern"], sources.get(rule["path"], "")) for rule in row.get("absent", [])):
             continue
-        return True
-    return False
+        return row.get("decision", "dossier-ruling")
+    return None
 
 
 def classify(site: Mapping[str, object], sources: Mapping[str, str],
@@ -429,8 +439,9 @@ def classify(site: Mapping[str, object], sources: Mapping[str, str],
         return by_rule
     if exceptions is None:
         exceptions = load_exceptions()
-    if bound_site(site, sources, exceptions, stripped if stripped is not None else {}):
-        return "dossier-ruling"
+    bound = bound_site(site, sources, exceptions, stripped if stripped is not None else {})
+    if bound:
+        return bound
     category = site.get("category")
     if category != "invented-assert" and category not in HOOK_CATEGORIES + FIELD_CATEGORIES:
         return None

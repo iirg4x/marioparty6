@@ -20711,6 +20711,715 @@
     }
    ],
    "basis": "entry of a table the DWARF declares static struct _CNTRL0 *const"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/REL/m604DLL/particle_effects.cpp",
+   "category": "typed-cast",
+   "text": "this->hookData = (HU3D_PARTICLE *) lbl_802C01C8[(s16) particleId].hookData;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hu3d.h",
+     "text": "void *hookData;"
+    }
+   ],
+   "basis": "hookData slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/REL/m604DLL/score_particle.cpp",
+   "category": "typed-cast",
+   "text": "particle = (HU3D_PARTICLE *) lbl_802C01C8[(s16)id].hookData;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hu3d.h",
+     "text": "void *hookData;"
+    }
+   ],
+   "basis": "hookData slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/REL/m604DLL/stage.cpp",
+   "category": "typed-cast",
+   "text": "Stage *stage = (Stage *)model->hookData;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hu3d.h",
+     "text": "void *hookData;"
+    }
+   ],
+   "basis": "hookData slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/REL/m608dll/score.c",
+   "category": "typed-cast",
+   "text": "recordScale = ((M608RecordPromptWork *) recordObject->work)->scale;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/object.h",
+     "text": "u32 work[4];"
+    },
+    {
+     "path": "src/REL/m608dll/score.c",
+     "text": "void fn_1_66C0(OMOBJ *recordObject)"
+    }
+   ],
+   "basis": "work slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/REL/m608dll/score.c",
+   "category": "typed-cast",
+   "text": "elapsedFrames = ((M608RecordPromptWork *) recordObject->work)->elapsedFrames;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/object.h",
+     "text": "u32 work[4];"
+    },
+    {
+     "path": "src/REL/m608dll/score.c",
+     "text": "void fn_1_66C0(OMOBJ *recordObject)"
+    }
+   ],
+   "basis": "work slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/REL/m608dll/score.c",
+   "category": "typed-cast",
+   "text": "if (((M608RecordPromptWork *) recordObject->work)->growing != 0) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/object.h",
+     "text": "u32 work[4];"
+    },
+    {
+     "path": "src/REL/m608dll/score.c",
+     "text": "void fn_1_66C0(OMOBJ *recordObject)"
+    }
+   ],
+   "basis": "work slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/REL/m608dll/score.c",
+   "category": "typed-cast",
+   "text": "((M608RecordPromptWork *) recordObject->work)->growing = 0;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/object.h",
+     "text": "u32 work[4];"
+    },
+    {
+     "path": "src/REL/m608dll/score.c",
+     "text": "void fn_1_66C0(OMOBJ *recordObject)"
+    }
+   ],
+   "basis": "work slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/REL/m608dll/score.c",
+   "category": "typed-cast",
+   "text": "((M608RecordPromptWork *) recordObject->work)->growing = 1;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/object.h",
+     "text": "u32 work[4];"
+    },
+    {
+     "path": "src/REL/m608dll/score.c",
+     "text": "void fn_1_66C0(OMOBJ *recordObject)"
+    }
+   ],
+   "basis": "work slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/REL/m608dll/score.c",
+   "category": "typed-cast",
+   "text": "((M608RecordPromptWork *) recordObject->work)->scale = recordScale;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/object.h",
+     "text": "u32 work[4];"
+    },
+    {
+     "path": "src/REL/m608dll/score.c",
+     "text": "void fn_1_66C0(OMOBJ *recordObject)"
+    }
+   ],
+   "basis": "work slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/REL/m608dll/score.c",
+   "category": "typed-cast",
+   "text": "((M608RecordPromptWork *) recordObject->work)->elapsedFrames = elapsedFrames + 1;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/object.h",
+     "text": "u32 work[4];"
+    },
+    {
+     "path": "src/REL/m608dll/score.c",
+     "text": "void fn_1_66C0(OMOBJ *recordObject)"
+    }
+   ],
+   "basis": "work slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/REL/m608dll/sequence.c",
+   "category": "typed-cast",
+   "text": "((M608RecordPromptWork *) recordPromptObject->work)->scale = 1.0f;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/object.h",
+     "text": "u32 work[4];"
+    },
+    {
+     "path": "src/REL/m608dll/sequence.c",
+     "text": "OMOBJ *recordPromptObject;"
+    }
+   ],
+   "basis": "work slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/REL/m608dll/sequence.c",
+   "category": "typed-cast",
+   "text": "((M608RecordPromptWork *) recordPromptObject->work)->growing = 1;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/object.h",
+     "text": "u32 work[4];"
+    },
+    {
+     "path": "src/REL/m608dll/sequence.c",
+     "text": "OMOBJ *recordPromptObject;"
+    }
+   ],
+   "basis": "work slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/REL/m608dll/sequence.c",
+   "category": "typed-cast",
+   "text": "((M608RecordPromptWork *) recordPromptObject->work)->elapsedFrames = 0;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/object.h",
+     "text": "u32 work[4];"
+    },
+    {
+     "path": "src/REL/m608dll/sequence.c",
+     "text": "OMOBJ *recordPromptObject;"
+    }
+   ],
+   "basis": "work slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/REL/m632dll/sequence.c",
+   "category": "typed-cast",
+   "text": "player = (MGPLAYER *) obj->work[0];",
+   "count": 2,
+   "requires": [
+    {
+     "path": "include/game/object.h",
+     "text": "u32 work[4];"
+    },
+    {
+     "path": "src/REL/m632dll/sequence.c",
+     "text": "void fn_1_240(OMOBJ *obj)"
+    }
+   ],
+   "basis": "work slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/REL/m632dll/sequence.c",
+   "category": "typed-cast",
+   "text": "player = (MGPLAYER *) obj->work[0];",
+   "count": 2,
+   "requires": [
+    {
+     "path": "include/game/object.h",
+     "text": "u32 work[4];"
+    },
+    {
+     "path": "src/REL/m632dll/sequence.c",
+     "text": "void fn_1_240(OMOBJ *obj)"
+    }
+   ],
+   "basis": "work slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/REL/m633dll/angle.c",
+   "category": "typed-cast",
+   "text": "segment = (M633Segment *) segmentObject->work[0];",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/object.h",
+     "text": "u32 work[4];"
+    },
+    {
+     "path": "src/REL/m633dll/angle.c",
+     "text": "void fn_1_60F4(OMOBJ *segmentObject)"
+    }
+   ],
+   "basis": "work slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/REL/m634DLL/sound_sequence.cpp",
+   "category": "typed-cast",
+   "text": "hookData = (HU3D_PARTICLE *)lbl_802C01C8[model].hookData;",
+   "count": 2,
+   "requires": [
+    {
+     "path": "include/game/hu3d.h",
+     "text": "void *hookData;"
+    }
+   ],
+   "basis": "hookData slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/REL/m634DLL/sound_sequence.cpp",
+   "category": "typed-cast",
+   "text": "hookData = (HU3D_PARTICLE *)lbl_802C01C8[model].hookData;",
+   "count": 2,
+   "requires": [
+    {
+     "path": "include/game/hu3d.h",
+     "text": "void *hookData;"
+    }
+   ],
+   "basis": "hookData slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/REL/m634DLL/sound_sequence.cpp",
+   "category": "typed-cast",
+   "text": "this->hookData = (HU3D_PARTICLE *)lbl_802C01C8[model].hookData;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hu3d.h",
+     "text": "void *hookData;"
+    }
+   ],
+   "basis": "hookData slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/REL/m655DLL/rope.cpp",
+   "category": "typed-cast",
+   "text": "Rope *consumer = (Rope *)self->hookData;",
+   "count": 2,
+   "requires": [
+    {
+     "path": "include/game/hu3d.h",
+     "text": "void *hookData;"
+    }
+   ],
+   "basis": "hookData slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/REL/m655DLL/rope.cpp",
+   "category": "typed-cast",
+   "text": "Rope *consumer = (Rope *)self->hookData;",
+   "count": 2,
+   "requires": [
+    {
+     "path": "include/game/hu3d.h",
+     "text": "void *hookData;"
+    }
+   ],
+   "basis": "hookData slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/board/gate.c",
+   "category": "typed-cast",
+   "text": "GATEBATTAN_WORK *work = (GATEBATTAN_WORK *)obj->work[0];",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/object.h",
+     "text": "u32 work[4];"
+    },
+    {
+     "path": "src/board/gate.c",
+     "text": "static void GateBattanOMExec(OMOBJ *obj)"
+    }
+   ],
+   "basis": "work slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/board/guide.c",
+   "category": "typed-cast",
+   "text": "guideWork = (GUIDE_WORK *)&obj->work[0];",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/object.h",
+     "text": "u32 work[4];"
+    },
+    {
+     "path": "src/board/guide.c",
+     "text": "OMOBJ *obj;"
+    }
+   ],
+   "basis": "work slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/board/guide.c",
+   "category": "typed-cast",
+   "text": "GUIDE_WORK *guideWork = (GUIDE_WORK *)&obj->work[0];",
+   "count": 12,
+   "requires": [
+    {
+     "path": "include/game/object.h",
+     "text": "u32 work[4];"
+    },
+    {
+     "path": "src/board/guide.c",
+     "text": "void mbGuideKill(OMOBJ *obj)"
+    }
+   ],
+   "basis": "work slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/board/guide.c",
+   "category": "typed-cast",
+   "text": "GUIDE_WORK *guideWork = (GUIDE_WORK *)&obj->work[0];",
+   "count": 12,
+   "requires": [
+    {
+     "path": "include/game/object.h",
+     "text": "u32 work[4];"
+    },
+    {
+     "path": "src/board/guide.c",
+     "text": "void mbGuideKill(OMOBJ *obj)"
+    }
+   ],
+   "basis": "work slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/board/guide.c",
+   "category": "typed-cast",
+   "text": "GUIDE_WORK *guideWork = (GUIDE_WORK *)&obj->work[0];",
+   "count": 12,
+   "requires": [
+    {
+     "path": "include/game/object.h",
+     "text": "u32 work[4];"
+    },
+    {
+     "path": "src/board/guide.c",
+     "text": "void mbGuideKill(OMOBJ *obj)"
+    }
+   ],
+   "basis": "work slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/board/guide.c",
+   "category": "typed-cast",
+   "text": "GUIDE_WORK *guideWork = (GUIDE_WORK *)&obj->work[0];",
+   "count": 12,
+   "requires": [
+    {
+     "path": "include/game/object.h",
+     "text": "u32 work[4];"
+    },
+    {
+     "path": "src/board/guide.c",
+     "text": "void mbGuideKill(OMOBJ *obj)"
+    }
+   ],
+   "basis": "work slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/board/guide.c",
+   "category": "typed-cast",
+   "text": "GUIDE_WORK *guideWork = (GUIDE_WORK *)&obj->work[0];",
+   "count": 12,
+   "requires": [
+    {
+     "path": "include/game/object.h",
+     "text": "u32 work[4];"
+    },
+    {
+     "path": "src/board/guide.c",
+     "text": "void mbGuideKill(OMOBJ *obj)"
+    }
+   ],
+   "basis": "work slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/board/guide.c",
+   "category": "typed-cast",
+   "text": "GUIDE_WORK *guideWork = (GUIDE_WORK *)&obj->work[0];",
+   "count": 12,
+   "requires": [
+    {
+     "path": "include/game/object.h",
+     "text": "u32 work[4];"
+    },
+    {
+     "path": "src/board/guide.c",
+     "text": "void mbGuideKill(OMOBJ *obj)"
+    }
+   ],
+   "basis": "work slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/board/guide.c",
+   "category": "typed-cast",
+   "text": "GUIDE_WORK *guideWork = (GUIDE_WORK *)&obj->work[0];",
+   "count": 12,
+   "requires": [
+    {
+     "path": "include/game/object.h",
+     "text": "u32 work[4];"
+    },
+    {
+     "path": "src/board/guide.c",
+     "text": "void mbGuideKill(OMOBJ *obj)"
+    }
+   ],
+   "basis": "work slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/board/guide.c",
+   "category": "typed-cast",
+   "text": "GUIDE_WORK *guideWork = (GUIDE_WORK *)&obj->work[0];",
+   "count": 12,
+   "requires": [
+    {
+     "path": "include/game/object.h",
+     "text": "u32 work[4];"
+    },
+    {
+     "path": "src/board/guide.c",
+     "text": "void mbGuideKill(OMOBJ *obj)"
+    }
+   ],
+   "basis": "work slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/board/guide.c",
+   "category": "typed-cast",
+   "text": "GUIDE_WORK *guideWork = (GUIDE_WORK *)&obj->work[0];",
+   "count": 12,
+   "requires": [
+    {
+     "path": "include/game/object.h",
+     "text": "u32 work[4];"
+    },
+    {
+     "path": "src/board/guide.c",
+     "text": "void mbGuideKill(OMOBJ *obj)"
+    }
+   ],
+   "basis": "work slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/board/guide.c",
+   "category": "typed-cast",
+   "text": "GUIDE_WORK *guideWork = (GUIDE_WORK *)&obj->work[0];",
+   "count": 12,
+   "requires": [
+    {
+     "path": "include/game/object.h",
+     "text": "u32 work[4];"
+    },
+    {
+     "path": "src/board/guide.c",
+     "text": "void mbGuideKill(OMOBJ *obj)"
+    }
+   ],
+   "basis": "work slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/board/guide.c",
+   "category": "typed-cast",
+   "text": "GUIDE_WORK *guideWork = (GUIDE_WORK *)&obj->work[0];",
+   "count": 12,
+   "requires": [
+    {
+     "path": "include/game/object.h",
+     "text": "u32 work[4];"
+    },
+    {
+     "path": "src/board/guide.c",
+     "text": "void mbGuideKill(OMOBJ *obj)"
+    }
+   ],
+   "basis": "work slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/board/guide.c",
+   "category": "typed-cast",
+   "text": "GUIDE_WORK *guideWork = (GUIDE_WORK *)&obj->work[0];",
+   "count": 12,
+   "requires": [
+    {
+     "path": "include/game/object.h",
+     "text": "u32 work[4];"
+    },
+    {
+     "path": "src/board/guide.c",
+     "text": "void mbGuideKill(OMOBJ *obj)"
+    }
+   ],
+   "basis": "work slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/board/guide.c",
+   "category": "typed-cast",
+   "text": "GUIDE_WORK *work = (GUIDE_WORK *)&obj->work[0];",
+   "count": 3,
+   "requires": [
+    {
+     "path": "include/game/object.h",
+     "text": "u32 work[4];"
+    },
+    {
+     "path": "src/board/guide.c",
+     "text": "static void GuideOMExec(OMOBJ *obj)"
+    }
+   ],
+   "basis": "work slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/board/guide.c",
+   "category": "typed-cast",
+   "text": "GUIDE_WORK *work = (GUIDE_WORK *)&obj->work[0];",
+   "count": 3,
+   "requires": [
+    {
+     "path": "include/game/object.h",
+     "text": "u32 work[4];"
+    },
+    {
+     "path": "src/board/guide.c",
+     "text": "static void GuideOMExec(OMOBJ *obj)"
+    }
+   ],
+   "basis": "work slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/board/guide.c",
+   "category": "typed-cast",
+   "text": "GUIDE_WORK *work = (GUIDE_WORK *)&obj->work[0];",
+   "count": 3,
+   "requires": [
+    {
+     "path": "include/game/object.h",
+     "text": "u32 work[4];"
+    },
+    {
+     "path": "src/board/guide.c",
+     "text": "static void GuideOMExec(OMOBJ *obj)"
+    }
+   ],
+   "basis": "work slot conversion the language requires"
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/game/actman.c",
+   "category": "typed-cast",
+   "text": "MGPLAYER *player = (MGPLAYER *)obj->work[0];",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/object.h",
+     "text": "u32 work[4];"
+    },
+    {
+     "path": "src/game/actman.c",
+     "text": "static void ExecVibrate(OMOBJ *obj)"
+    }
+   ],
+   "basis": "work slot conversion the language requires"
   }
  ]
 }
