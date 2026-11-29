@@ -2007,9 +2007,9 @@ struct HCTX__ *casrImportContext(void *hHeap, struct _DATA *pCtx)
 /* Releases the context import handle through its owning heap. */
 int casrCloseContext(struct HCTX__ *hCtx)
 {
-    struct _CTXIMPORT *pCtx = (struct _CTXIMPORT *)hCtx;
+    struct _CTXIMPORT *pCtxImport = (struct _CTXIMPORT *)hCtx;
 
-    heap_Free(pCtx->hHeap, pCtx);
+    heap_Free(pCtxImport->hHeap, pCtxImport);
     return 0;
 }
 

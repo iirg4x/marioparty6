@@ -195,7 +195,8 @@ static unsigned char ControlExtraEventDP(ExtraEventDP *This, unsigned char Contr
     switch (ControlId) {
     case 0x01:
         if (CParam != 0) {
-            *(s32 *) CParam = This->BestScore + This->AccumulatedScoreOffset;
+            unsigned long *pScore = (unsigned long *)CParam;
+            *pScore = This->BestScore + This->AccumulatedScoreOffset;
         } else {
             return 1;
         }
@@ -211,12 +212,10 @@ static unsigned char ControlExtraEventDP(ExtraEventDP *This, unsigned char Contr
     case 0x07:
         /* This control ID is accepted without changing the extra-event scorer. */
         break;
-    case 0x08: {
+    case 0x08:
         FreeDynprog(This);
-
         InitDynprogContext(This, (struct _DYNPROG_EXEV_CTXINFO *)CParam);
         break;
-    }
     case 0x06: {
         struct _DISTCALCFUNCS *pFuncs = (struct _DISTCALCFUNCS *)CParam;
 

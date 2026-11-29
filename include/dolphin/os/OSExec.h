@@ -28,7 +28,7 @@ s32 __OSAppLoaderOffset AT_ADDRESS(0x800030F4);
 void __OSGetExecParams(OSExecParams* params);
 void __OSBootDolSimple(u32 doloffset, u32 restartCode, void* regionStart, void* regionEnd,
                        BOOL argsUseDefault, s32 argc, char** argv);
-void __OSBootDol(u32 doloffset, u32 restartCode, const char** argv);
+void __OSBootDol(u32 doloffset, u32 restartCode, char* const* argv);
 
 #ifdef __cplusplus
 }

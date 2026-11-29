@@ -500,13 +500,13 @@ void mbev_Last5(void)
         HuPrcSleep(2);
         koopaModelId = mbObjCreate(LAST5_KOOPA_DATA_MODEL, koopaMotTbl, TRUE);
         mbObjLayerSet(koopaModelId, 3);
-        mbObjDispSet((MBMODELID)koopaModelId, FALSE);
-        mbObjPosSetV((MBMODELID)koopaModelId, &pos);
+        mbObjDispSet(koopaModelId, FALSE);
+        mbObjPosSetV(koopaModelId, &pos);
         ev_Last5Koopa(playerNo, rouletteObj, koopaModelId);
         winId = mbWinCreate(2, LAST5_MESS_KOOPA_INTRO, 13);
         mbWinPlayerDisable(winId, -1);
         mbWinWait(winId);
-        mbObjMotionShiftSet((MBMODELID)koopaModelId, 2, 0.0f, 12.0f,
+        mbObjMotionShiftSet(koopaModelId, 2, 0.0f, 12.0f,
             0);
         mbAudFXPlay(MSM_SE_GUIDE_KOOPA_EXIT);
         winId = mbWinCreate(2, LAST5_MESS_KOOPA_EXIT, 13);
@@ -531,7 +531,7 @@ void mbev_Last5(void)
         guideObj = NULL;
     }
     if (koopaModelId >= 0) {
-        mbObjKill((MBMODELID)koopaModelId);
+        mbObjKill(koopaModelId);
         koopaModelId = -1;
     }
     HuPrcVSleep();

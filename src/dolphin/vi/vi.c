@@ -95,8 +95,8 @@ static volatile u16 regs[59];
 static volatile u64 shdwChanged;
 static VITiming* CurrTiming;
 static u32 CurrTvMode;
-static void* NextBufAddr;
-static void* CurrBufAddr;
+static u32 NextBufAddr;
+static u32 CurrBufAddr;
 static volatile u16 shdwRegs[59];
 
 #define MARK_CHANGED(index) (changed |= 1LL << (63 - (index)))
@@ -938,7 +938,7 @@ void VIFlush(void) {
     }
 
     flushFlag = 1;
-    NextBufAddr = (void*)HorVer.bufAddr;
+    NextBufAddr = HorVer.bufAddr;
     OSRestoreInterrupts(enabled);
 }
 
@@ -956,11 +956,11 @@ void VISetNextFrameBuffer(void* fb) {
 }
 
 void* VIGetNextFrameBuffer(void) {
-    return NextBufAddr;
+    return (void*)NextBufAddr;
 }
 
 void* VIGetCurrentFrameBuffer(void) {
-    return CurrBufAddr;
+    return (void*)CurrBufAddr;
 }
 
 void VISetNextRightFrameBuffer(void* fb) {

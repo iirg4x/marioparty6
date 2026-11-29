@@ -260,7 +260,7 @@ void __OSBootDolSimple(u32 doloffset, u32 restartCode, void* regionStart, void* 
   }
 }
 
-void __OSBootDol(u32 doloffset, u32 restartCode, const char** argv) {
+void __OSBootDol(u32 doloffset, u32 restartCode, char* const* argv) {
   char doloffInString[20];
   s32 argvlen;
   char** argvToPass;
@@ -283,7 +283,7 @@ void __OSBootDol(u32 doloffset, u32 restartCode, const char** argv) {
   *argvToPass = doloffInString;
 
   for (i = 1; i < argvlen; i++) {
-    argvToPass[i] = (char*)argv[i - 1];
+    argvToPass[i] = argv[i - 1];
   }
 
   __OSBootDolSimple(-1, restartCode, saveStart, saveEnd, FALSE, argvlen, argvToPass);

@@ -60,13 +60,16 @@ long SidGetSamples(unsigned int hSid, short **pWaveBuffer, long nSamples)
 
 long SidGetSamplesLeft(unsigned int hSid)
 {
+    long nSamplesReady;
+
     if (hSid == 0) {
         return 0;
     }
     if (!((struct _SID *)hSid)->fIsRecording) {
         return 0;
     }
-    return M2SGetSamplesLeft();
+    nSamplesReady = M2SGetSamplesLeft();
+    return nSamplesReady;
 }
 
 long SidAdvanceBuffer(unsigned int hSid, long nSamples)

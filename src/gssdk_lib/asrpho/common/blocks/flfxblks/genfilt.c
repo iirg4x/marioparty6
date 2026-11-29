@@ -17,7 +17,7 @@ typedef struct {
 /* Copies the first available input into the output queue. */
 static void ProcessGenderFilter(struct _BLOCK *_This, void *pInputs, int NbrInputs) {
     GenderFilter *This = (GenderFilter *) _This;
-    s32 i;
+    int i;
     u8 *pIn;
     u8 *pOut;
 
@@ -50,7 +50,7 @@ static u8 ControlGenderFilter(struct _BLOCK *_This, u8 ControlId, u32 CParam, u3
 /* Initializes the input and output settings for the gender filter. */
 static u8 InitGenderFilter(struct _BLOCK *_This) {
     GenderFilter *This = (GenderFilter *) _This;
-    u32 i;
+    unsigned int i;
 
     This->NrInputs = (u16) _tosGetProfileU32(&This->BaseBlock.Object, 1, 3);
     This->IODimension = _tosGetProfileU32(&This->BaseBlock.Object, 2, 4);

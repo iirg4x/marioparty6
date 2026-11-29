@@ -2363,7 +2363,7 @@ static struct _DYNPROG_RESULT_NODE *BacktraceWordsParBT(_NBESTDYNPROG *This,
 }
 
 /* Orders active states by increasing score. */
-static int ScoreCompare(const void *A, const void *B)
+static int ScoreCompare(void *A, void *B)
 {
     s16 firstScore = (*(_ACTIVEDPSTATE *const *)A)->Score;
     s16 secondScore = (*(_ACTIVEDPSTATE *const *)B)->Score;
@@ -2432,7 +2432,8 @@ static unsigned long FindBestBacktraces(_NBESTDYNPROG *This, _ACTIVEDPSTATE ***p
             *Ptr++ = pDp1;
             pDp1 = pDp1->pNext;
         }
-        qsort(*ppActDps, cActiveWords, sizeof(**ppActDps), ScoreCompare);
+        qsort(*ppActDps, cActiveWords, sizeof(**ppActDps),
+              (int (*)(const void *, const void *))ScoreCompare);
     } else {
         *ppActDps = NULL;
     }

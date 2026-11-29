@@ -165,7 +165,7 @@ s32 __CARDWrite(s32 chan, u32 addr, s32 length, void* dst, CARDCallback callback
 s32 __CARDSeek(CARDFileInfo* fileInfo, s32 length, s32 offset, CARDControl** pcard);
 
 /* CARDUnlock */
-s32 __CARDUnlock(s32 chan, u8 flashID[12]);
+s32 __CARDUnlock(s32 chan, u8 *flashID);
 
 #define CARDIsValidBlockNo(card, iBlock)                                                           \
   (CARD_NUM_SYSTEM_BLOCK <= (iBlock) && (iBlock) < (card)->cBlock)

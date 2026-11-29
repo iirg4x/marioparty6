@@ -6,10 +6,10 @@
 #include <string.h>
 
 /* Computes the byte extent of a packed codebook. */
-static u32 _cdbGetCodeBookSize(struct _LANGUAGE *pLang, struct _CDBINFO *pCdb);
+static u32 _cdbGetCodeBookSize(struct _LANGUAGE *pLang, void *pCdb);
 
 /* Computes the byte extent of packed transition-word data. */
-static u32 _transwGetSize(struct _LANGUAGE *pLang, struct _TRANSWORDINFO *pTransWord);
+static u32 _transwGetSize(struct _LANGUAGE *pLang, void *pTransWord);
 
 /* Checks whether the resource has the version-two language type. */
 static BOOL _langCheckDataType(struct _LANGUAGE *pLang)
@@ -337,7 +337,7 @@ static void *_langGetpCodeBook(struct _LANGUAGE *pLang, unsigned long Cdb)
     Size = (Size + 3) & ~3UL;
     pCdb = (char *)pLanguage + Size;
     for (i = 0; i < Cdb; i++) {
-        CodeBookSize = _cdbGetCodeBookSize(pLang, (struct _CDBINFO *)pCdb);
+        CodeBookSize = _cdbGetCodeBookSize(pLang, pCdb);
         CodeBookSize = (CodeBookSize + 3) & ~3UL;
         pCdb += CodeBookSize;
     }
@@ -394,7 +394,7 @@ static u16 *_langGetpDimensionsOfToneConversionMatrix(struct _LANGUAGE *pLang)
 
     pCandidate += _langGetNbrPhenUserWordTraining(pLang) * sizeof(u16);
     if (pLang->langCheckBitField(pLang, 4)) {
-        return (u16 *)(pCandidate + _cdbGetCodeBookSize(pLang, (struct _CDBINFO *)pCandidate));
+        return (u16 *)(pCandidate + _cdbGetCodeBookSize(pLang, pCandidate));
     }
     return (u16 *)(pCandidate);
 }
@@ -469,18 +469,19 @@ static u16 *_transwGetpBeginOfTransWords(void *pTransWord)
 }
 
 /* Computes the size of the packed transition-word data. */
-static u32 _transwGetSize(struct _LANGUAGE *pLang, struct _TRANSWORDINFO *pTransWord)
+static u32 _transwGetSize(struct _LANGUAGE *pLang, void *pTransWord)
 {
     struct _LANGUAGEINFO *pLanguage = pLang->pLang;
-    unsigned long Size = pTransWord->NbrPhenInLex * sizeof(u16) + sizeof(*pTransWord);
+    struct _TRANSWORDINFO *pTransWordInfo = pTransWord;
+    unsigned long Size = pTransWordInfo->NbrPhenInLex * sizeof(u16) + sizeof(*pTransWordInfo);
 
     Size += (pLanguage->NbrTransWord + 1) * sizeof(u16);
-    Size += (pTransWord->NbrTransPron + 1) * sizeof(u16);
+    Size += (pTransWordInfo->NbrTransPron + 1) * sizeof(u16);
     return Size;
 }
 
 /* Computes the size of a codebook including its matrices and optional data. */
-static u32 _cdbGetCodeBookSize(struct _LANGUAGE *pLang, struct _CDBINFO *pCdb)
+static u32 _cdbGetCodeBookSize(struct _LANGUAGE *pLang, void *pCdb)
 {
     struct _LANGUAGEINFO *pLanguage = pLang->pLang;
     struct _CDBINFO *pCdbInfo = pCdb;

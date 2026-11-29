@@ -124,34 +124,34 @@ typedef struct {
     /* Range covered by the histogram bins. */
     f32 BinRng;
     /* Number of histogram bins. */
-    u32 NbBins;
+    unsigned int NbBins;
     /* Index of the last histogram bin. */
-    s32 NbBinsm1;
+    int NbBinsm1;
     /* Width of one histogram bin. */
     f32 BinsWidth;
     /* Bin counts for the current history. */
-    u32 *pHisto;
+    unsigned int *pHisto;
     /* Number of entries currently counted in the histogram. */
-    u32 NbInHisto;
+    unsigned int NbInHisto;
     /* Number of observations the histogram history can hold. */
-    u32 FifoLength;
+    unsigned int FifoLength;
     /* First entry in the histogram history. */
-    s32 *pFifoStart;
+    int *pFifoStart;
     /* End of the histogram history buffer. */
-    s32 *pFifoEnd;
+    int *pFifoEnd;
     /* Entry to replace at the next histogram update. */
-    s32 *pOldestEntry;
+    int *pOldestEntry;
 
     /* Signal and noise history for voicing. */
 
     /* Smallest lag tested for autocorrelation. */
-    u32 minLag;
+    unsigned int minLag;
     /* Largest lag tested for autocorrelation. */
-    u32 maxLag;
+    unsigned int maxLag;
     /* Number of samples in a voicing analysis frame. */
-    u32 frameSize;
+    unsigned int frameSize;
     /* Number of samples the signal history can hold. */
-    u32 totalBufferSize;
+    unsigned int totalBufferSize;
     /* First sample in the signal history. */
     s16 *pSignalBase;
     /* Oldest sample in the signal history. */
@@ -171,9 +171,9 @@ typedef struct {
     /* End of the log noise energy history. */
     f32 *pLogNoiseEnergyEnd;
     /* Number of noise energy values collected. */
-    u32 nrNoiseEnergies;
+    unsigned int nrNoiseEnergies;
     /* Capacity of the noise energy history. */
-    u32 maxNrNoiseEnergies;
+    unsigned int maxNrNoiseEnergies;
     /* Minimum signal-to-noise ratio for voicing. */
     f32 voicingMinSNR;
     /* Minimum signal energy for voicing. */
@@ -182,23 +182,23 @@ typedef struct {
     /* Subsampling filter and sample history. */
 
     /* Number of input samples passed to the subsampler. */
-    u32 NrInSamples;
+    unsigned int NrInSamples;
     /* Output buffer for the subsampled signal. */
     s16 *pSubSampledSignal;
     /* Filter length used to size the subsampler. */
-    u32 N;
+    unsigned int N;
     /* Number of even-position filter entries. */
-    u32 Neven;
+    unsigned int Neven;
     /* Number of odd-position filter entries. */
-    u32 Nodd;
+    unsigned int Nodd;
     /* Start of the subsampling filter response. */
     s32 *pFilterResponse;
     /* End of the subsampling filter response. */
     s32 *pFilterEnd;
     /* Scaling in bits of the filter coefficients. */
-    s32 nrBitsInTabCoeff;
+    int nrBitsInTabCoeff;
     /* Shift used for the center filter sample. */
-    s32 centerTabShift;
+    int centerTabShift;
     /* Start of the odd-sample history. */
     s32 *pOddSamplesBase;
     /* End of the odd-sample history. */

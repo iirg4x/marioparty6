@@ -57,7 +57,7 @@ static void ProcessMel(struct _BLOCK *_This, void *pInputs, int NbrInputs)
 static void FreeResourcesMel(MelBlock *This)
 {
     struct _TOS *pTos;
-    u32 i;
+    unsigned int i;
 
     if (This->Weights != NULL) {
         pTos = This->BaseBlock.Object.pTos;
