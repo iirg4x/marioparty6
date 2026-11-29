@@ -1,4 +1,5 @@
 /* Dunk Bros. module entry points, sequence control and shared state. */
+#include "REL/minigame_camera_fit.h"
 #include "math.h"
 #include "dolphin/types.h"
 #include "game/audio.h"
@@ -149,7 +150,7 @@ void fn_1_478(s16 first, s16 second) {
     if ((fn_1_71C(first, second) == 0) && (second == 0)) {
         fn_1_10E0(7);
         if (lbl_1_bss_178 != -1) {
-            HuAudSStreamFadeOut(lbl_1_bss_178, 0x64);
+            HuAudSStreamFadeOut(lbl_1_bss_178, 100);
             lbl_1_bss_178 = -1;
         }
         fn_1_1098(0xB4);
@@ -162,6 +163,7 @@ extern s16 lbl_1_bss_154[4];
 extern s16 lbl_1_bss_144[4];
 extern s32 lbl_1_bss_17C;
 
+/* At the start of the results sequence, registers the players on the higher-scoring team. */
 void fn_1_50C(s16 player, s16 elapsedFrames)
 {
     u16 winner;
@@ -185,7 +187,7 @@ void fn_1_50C(s16 player, s16 elapsedFrames)
             winner = fn_80071C18(lbl_1_bss_154[0], lbl_1_bss_154[1],
                                     lbl_1_bss_154[2], lbl_1_bss_154[3]);
         }
-        if (lbl_1_bss_17C == 0 && elapsedFrames >= 0x78) {
+        if (lbl_1_bss_17C == 0 && elapsedFrames >= 120) {
             fn_80071A9C();
         }
     }
@@ -207,8 +209,9 @@ void fn_1_6B8(short mode, short state)
     }
 }
 
-
 void fn_1_FE6C(void);
+
+/* Advances the scene in the final game phase. */
 void fn_1_6F0(s16 mode, s16 frameNo)
 {
     fn_1_FE6C();
@@ -228,39 +231,39 @@ s32 fn_1_71C(s16, s16) {
 }
 
 extern s32 lbl_1_bss_140;
-extern f32 lbl_1_bss_0[][4];
+extern MinigameCameraFitSphere lbl_1_bss_0[];
 
 /* Append one four-component camera record while space remains. */
 void fn_1_75C(f32 x, f32 y, f32 z, f32 w) {
     if (lbl_1_bss_140 < 20) {
-        f32 *slot = lbl_1_bss_0[lbl_1_bss_140++];
-        slot[0] = x;
-        slot[1] = y;
-        slot[2] = z;
-        slot[3] = w;
+        MinigameCameraFitSphere *slot = &lbl_1_bss_0[lbl_1_bss_140++];
+        slot->center.x = x;
+        slot->center.y = y;
+        slot->center.z = z;
+        slot->radius = w;
     }
 }
 
 
 /* Reset the camera records and install the two initial entries. */
 void fn_1_7C0(void) {
-    f32 *record_first;
-    f32 *record_second;
+    MinigameCameraFitSphere *record_first;
+    MinigameCameraFitSphere *record_second;
 
     lbl_1_bss_140 = 0;
     if (lbl_1_bss_140 < 0x14) {
-        record_first = lbl_1_bss_0[lbl_1_bss_140++];
-        record_first[0] = 0.0f;
-        record_first[1] = 0.0f;
-        record_first[2] = 600.0f;
-        record_first[3] = 0.0f;
+        record_first = &lbl_1_bss_0[lbl_1_bss_140++];
+        record_first->center.x = 0.0f;
+        record_first->center.y = 0.0f;
+        record_first->center.z = 600.0f;
+        record_first->radius = 0.0f;
     }
     if (lbl_1_bss_140 < 0x14) {
-        record_second = lbl_1_bss_0[lbl_1_bss_140++];
-        record_second[0] = 0.0f;
-        record_second[1] = 2000.0f;
-        record_second[2] = -6000.0f;
-        record_second[3] = 0.0f;
+        record_second = &lbl_1_bss_0[lbl_1_bss_140++];
+        record_second->center.x = 0.0f;
+        record_second->center.y = 2000.0f;
+        record_second->center.z = -6000.0f;
+        record_second->radius = 0.0f;
     }
 }
 
@@ -288,16 +291,6 @@ typedef struct M699CameraMotionWork_s {
     M699CameraMotionEntry entries[16];
 } M699CameraMotionWork;
 
-typedef struct M699CameraMotionDefaults_s {
-    Vec firstPoint;
-    Vec secondPoint;
-    f32 fitFovRadians;
-    s32 unknown_01C;
-    s32 unknown_020;
-    s32 unknown_024;
-    s32 unknown_028;
-} M699CameraMotionDefaults;
-
 typedef struct M699CameraDirectionData_s {
     Vec direction;
     u8 unk_C[4]; /* No code names this field. */
@@ -306,8 +299,10 @@ typedef struct M699CameraDirectionData_s {
 extern M699CameraDirectionData lbl_1_data_D8;
 extern s32 fn_1_14F80(void);
 extern Vec *fn_1_14778(s32 player);
-extern f64 fn_1_30DC(f32 *position, void *spheres, s32 count, Vec *result);
+extern f64 fn_1_30DC(CameraFitParams *params, MinigameCameraFitSphere *spheres, s32 count,
+                     Vec *result);
 
+/* Updates the selected camera from its motion entry and fits the view to the scene. */
 void fn_1_8EC(OMOBJ *object, u32 cameraMask, s32 index)
 {
     M699CameraMotionWork *work = object->data;
@@ -318,7 +313,7 @@ void fn_1_8EC(OMOBJ *object, u32 cameraMask, s32 index)
     Mtx rotationX;
     Mtx rotationY;
     Mtx rotationZ;
-    M699CameraMotionDefaults defaults = {
+    CameraFitParams defaults = {
         {0.0f, 0.0f, -1.0f},
         {0.0f, 1.0f, 0.0f},
         45.0f,
@@ -340,7 +335,7 @@ void fn_1_8EC(OMOBJ *object, u32 cameraMask, s32 index)
         fn_1_2A48(&lbl_1_data_D8.direction);
         /* fall through */
     case 1:
-        if (++entry->timer >= 0x5A) {
+        if (++entry->timer >= 90) {
             entry->state++;
             entry->timer = 0;
         } else {
@@ -348,7 +343,7 @@ void fn_1_8EC(OMOBJ *object, u32 cameraMask, s32 index)
         }
         /* fall through */
     case 2:
-        defaults.fitFovRadians = MTXDegToRad(entry->rotation);
+        defaults.fov = MTXDegToRad(entry->rotation);
         PSMTXRotRad(rotationX, 'x',
                     MTXDegToRad(position[1].x));
         PSMTXRotRad(rotationY, 'y',
@@ -357,11 +352,11 @@ void fn_1_8EC(OMOBJ *object, u32 cameraMask, s32 index)
                     MTXDegToRad(position[1].z));
         PSMTXConcat(rotationY, rotationX, rotationX);
         PSMTXConcat(rotationX, rotationZ, rotation);
-        PSMTXMultVecSR(rotation, &defaults.firstPoint, &defaults.firstPoint);
-        PSMTXMultVecSR(rotation, &defaults.secondPoint, &defaults.secondPoint);
-        fraction = (f32)fn_1_30DC(&defaults.firstPoint.x, lbl_1_bss_0,
+        PSMTXMultVecSR(rotation, &defaults.direction, &defaults.direction);
+        PSMTXMultVecSR(rotation, &defaults.up, &defaults.up);
+        fraction = (f32)fn_1_30DC(&defaults, lbl_1_bss_0,
                                   lbl_1_bss_140, &result);
-        PSVECScale(&defaults.firstPoint, &transformedPoint, fraction);
+        PSVECScale(&defaults.direction, &transformedPoint, fraction);
         PSVECAdd(&result, &transformedPoint, &result);
         position->x = (f32)((f64)position->x +
             (0.3 * (f64)entry->progress *
@@ -398,14 +393,14 @@ void fn_1_8EC(OMOBJ *object, u32 cameraMask, s32 index)
         position[2].x = (f32)((f64)position[2].x +
             ((1200.0 - (f64)position[2].x) *
              (0.3 * (f64)entry->progress)));
-        if (entry->timer < 0x1E) {
+        if (entry->timer < 30) {
             distance = (f32)((f64)(f32)entry->timer / 30.0);
             fn_1_190C8((f32)(0.5 - (0.5 * (f64)distance)),
                        (f32)(0.7 + (0.3 * (1.0 - (f64)distance))));
         } else {
             fn_1_190C8(0.0f, 0.7f);
         }
-        if (++entry->timer >= 0x5A) {
+        if (++entry->timer >= 90) {
             entry->state--;
             entry->timer = 0;
             entry->progress = 0.1f;
@@ -466,8 +461,9 @@ void fn_1_1098(s32 value) {
 }
 
 
-u8 *fn_1_10B8(u8 *base) {
-    return base + 0x8D0000;
+/* Converts a Dunk Bros. resource index to its data number. */
+s32 fn_1_10B8(s32 resource) {
+    return resource + 0x8D0000;
 }
 
 
@@ -496,7 +492,7 @@ s16 fn_1_113C(s32 resultPlayerIndex) {
     return lbl_1_bss_154[resultPlayerIndex];
 }
 
-
+/* Looks up the team's result for the player's end-of-game animation. */
 u32 fn_1_1154(u32 id)
 {
     s32 index;
@@ -569,7 +565,7 @@ s16 lbl_1_bss_154[4];
 s16 lbl_1_bss_14C[4];
 s16 lbl_1_bss_144[4];
 s32 lbl_1_bss_140;
-f32 lbl_1_bss_0[20][4];
+MinigameCameraFitSphere lbl_1_bss_0[20];
 
 MGSEQ_PARAM lbl_1_data_B0 = {
     0, 1,

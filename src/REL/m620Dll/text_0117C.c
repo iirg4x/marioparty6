@@ -1,4 +1,11 @@
 /* Camera, lighting, fog, audio, and player helpers used by Trap Ease Artist. */
+#include "REL/minigame_fog_work.h"
+#include "REL/minigame_player_motion.h"
+#include "REL/minigame_positional_audio.h"
+#include "REL/m620Dll/module_globals.h"
+#include "REL/minigame_camera.h"
+#include "REL/minigame_camera_fit.h"
+#include "REL/minigame_fog.h"
 #include "dolphin/math.h"
 
 #include "dolphin/mtx.h"
@@ -26,6 +33,7 @@
 #include "datadir_enum.h"
 
 #include <string.h>
+#include "REL/m620Dll/m620.h"
 
 extern s32 lbl_1_data_F18;
 
@@ -36,8 +44,6 @@ extern s8 lbl_1_bss_218;
 extern s8 lbl_1_bss_219;
 
 extern s8 lbl_1_data_2758;
-
-s32 fn_1_367CC(s32 *player);
 
 extern OMOBJ *lbl_1_bss_2FC;
 
@@ -78,17 +84,17 @@ void fn_1_1240(OMOBJ *object)
 }
 
 /* Creates a light object and stores its position, target, color, and direction. */
-void fn_1_1244(OMOBJMAN *manager, HuVecF *position,
-    HuVecF *target, GXColor *color)
+void fn_1_1244(OMOBJMAN *manager, Vec *position,
+    Vec *target, GXColor *color)
 {
-    M620LightData *work;
+    MinigameLightWork *work;
     OMOBJ *object;
 
     object = fn_8003AB38(manager, 24, 0, 0, -1, fn_1_134C);
     lbl_1_bss_2FC = object;
-    work = HuMemDirectMallocNum(HEAP_HEAP, sizeof(M620LightData), 0x10000000);
+    work = HuMemDirectMallocNum(HEAP_HEAP, sizeof(MinigameLightWork), 0x10000000);
     object->data = work;
-    memset(work, 0, sizeof(M620LightData));
+    memset(work, 0, sizeof(MinigameLightWork));
     work->position = *position;
     work->target = *target;
     work->color = *color;
@@ -100,8 +106,8 @@ void fn_1_1244(OMOBJMAN *manager, HuVecF *position,
 /* Runs the light object's optional callback on each object update. */
 void fn_1_134C(OMOBJ *object)
 {
-    M620LightData *light = ((M620LightData *)(lbl_1_bss_2FC->data));
-    if (light->callback != (OMOBJ_FUNC)(void *)0) {
+    MinigameLightWork *light = lbl_1_bss_2FC->data;
+    if (light->callback != NULL) {
         light->callback(object);
     }
 }
@@ -111,7 +117,7 @@ extern void fn_1_2640(HuVecF *direction);
 /* Creates a directional global light from the stored light data during setup. */
 void fn_1_13A4(void)
 {
-    M620LightData *light = ((M620LightData *)(lbl_1_bss_2FC->data));
+    MinigameLightWork *light = lbl_1_bss_2FC->data;
 
     light->lightId = fn_800286D0(&light->position, &light->direction,
         &light->color);
@@ -124,7 +130,7 @@ void fn_1_13A4(void)
 void fn_1_1408(s32 model, char *lightName)
 {
     HU3D_LIGHT *globalLight;
-    M620LightData *light = ((M620LightData *)(lbl_1_bss_2FC->data));
+    MinigameLightWork *light = lbl_1_bss_2FC->data;
 
     globalLight = Hu3DGlobalLight;
     fn_80029850((s16)model, 1);
@@ -143,20 +149,20 @@ void fn_1_1408(s32 model, char *lightName)
 /* Sets the callback run by the light object's update function. */
 void fn_1_14BC(OMOBJ_FUNC callback)
 {
-    M620LightData *light = ((M620LightData *)(lbl_1_bss_2FC->data));
+    MinigameLightWork *light = lbl_1_bss_2FC->data;
     light->callback = callback;
 }
 
 /* Updates the stored light position and applies it to the selected global light. */
 void fn_1_14E4(HuVecF *position) {
-    M620LightData *light=((M620LightData *)(lbl_1_bss_2FC->data));
+    MinigameLightWork *light=lbl_1_bss_2FC->data;
     light->position=*position;
     Hu3DGLightPosSetV(light->lightId,&light->position,&light->direction);
 }
 
 /* Updates the stored light direction and applies it to the selected global light. */
 void fn_1_154C(HuVecF *direction) {
-    M620LightData *light=((M620LightData *)(lbl_1_bss_2FC->data));
+    MinigameLightWork *light=lbl_1_bss_2FC->data;
     light->direction=*direction;
     Hu3DGLightPosSetV(light->lightId,&light->position,&light->direction);
 }
@@ -164,14 +170,14 @@ void fn_1_154C(HuVecF *direction) {
 /* Returns a pointer to the stored global light direction. */
 HuVecF *fn_1_15B4(void)
 {
-    M620LightData *light = ((M620LightData *)(lbl_1_bss_2FC->data));
+    MinigameLightWork *light = lbl_1_bss_2FC->data;
     return &light->direction;
 }
 
 /* Stores and applies the selected global light's RGBA color. */
-void fn_1_15DC(s32 red, s32 green, s32 blue, s32 alpha)
+void fn_1_15DC(int red, int green, int blue, int alpha)
 {
-    M620LightData *light = ((M620LightData *)(lbl_1_bss_2FC->data));
+    MinigameLightWork *light = lbl_1_bss_2FC->data;
     light->color.r = red;
     light->color.g = green;
     light->color.b = blue;
@@ -179,36 +185,22 @@ void fn_1_15DC(s32 red, s32 green, s32 blue, s32 alpha)
     Hu3DGLightColorSet(light->lightId, red, green, blue, alpha);
 }
 
-typedef struct M620FogParam_s {
-    s32 layer;
-    u32 cameras;
-    GXFogType type;
-    f32 start, end;
-    GXColor color;
-} M620FogParam;
-
-typedef struct M620FogWork_s {
-    M620FogParam *parameters;
-    OMOBJ_FUNC callback;
-    f32 factor;
-} M620FogWork;
-
 void fn_1_1760(OMOBJ *object);
 
 void fn_1_17B8(s16 layer);
 
 /* Creates the fog update object, applies the first fog entry, and hooks its layers. */
-void fn_1_1660(OMOBJMAN *manager, M620FogParam *parameters)
+void fn_1_1660(OMOBJMAN *manager, MinigameFogParams *parameters)
 {
-    M620FogWork *work;
+    MinigameFogWork *work;
     s32 i;
     OMOBJ *object;
 
     object = fn_8003AB38(manager, 26, 0, 0, -1, fn_1_1760);
     lbl_1_bss_2F8 = object;
-    work = HuMemDirectMallocNum(HEAP_HEAP, sizeof(M620FogWork), 0x10000000);
+    work = HuMemDirectMallocNum(HEAP_HEAP, sizeof(MinigameFogWork), 0x10000000);
     object->data = work;
-    memset(work, 0, sizeof(M620FogWork));
+    memset(work, 0, sizeof(MinigameFogWork));
     work->parameters = parameters;
     work->factor = 1.0f;
     for (i = 0; parameters->layer != -1; i++, parameters++) {
@@ -223,8 +215,8 @@ void fn_1_1660(OMOBJMAN *manager, M620FogParam *parameters)
 /* Runs the fog object's optional callback during its object update. */
 void fn_1_1760(OMOBJ *object)
 {
-    M620FogWork *work = ((M620FogWork *)(lbl_1_bss_2F8->data));
-    if (work->callback != (OMOBJ_FUNC)(void *)0) {
+    MinigameFogWork *work = lbl_1_bss_2F8->data;
+    if (work->callback != NULL) {
         work->callback(object);
     }
 }
@@ -233,10 +225,10 @@ void fn_1_1760(OMOBJ *object)
  * range. */
 void fn_1_17B8(s16 layer)
 {
-    M620FogWork *work;
-    M620FogParam *parameters;
-    f32 fov, nearPlane, farPlane;
-    f32 end;
+    MinigameFogWork *work;
+    MinigameFogParams *parameters;
+    float fov, nearPlane, farPlane;
+    float end;
 
     work = lbl_1_bss_2F8->data;
     for (parameters = work->parameters; parameters->layer != -1; parameters++) {
@@ -253,7 +245,7 @@ void fn_1_17B8(s16 layer)
 /* Sets the callback run by the fog object's update function. */
 void fn_1_18AC(OMOBJ_FUNC callback)
 {
-    M620FogWork *work;
+    MinigameFogWork *work;
 
     if (lbl_1_bss_2F8 != NULL) {
         work = lbl_1_bss_2F8->data;
@@ -264,36 +256,13 @@ void fn_1_18AC(OMOBJ_FUNC callback)
 /* Sets the scale used to interpolate each fog end distance during rendering. */
 void fn_1_18EC(f32 factor)
 {
-    M620FogWork *work;
+    MinigameFogWork *work;
 
     if (lbl_1_bss_2F8 != NULL) {
         work = lbl_1_bss_2F8->data;
         work->factor = factor;
     }
 }
-
-#define M620_CAMERA_COUNT 16
-
-typedef struct M620CameraEntry {
-    s32 active, motion, model;
-    OM_CAMERA_VIEW view;
-    OM_CAMERA_VIEW previousView;
-    Vec position, up, target;
-    f32 fov, nearPlane, farPlane, aspect;
-    f32 viewportX, viewportY, viewportWidth, viewportHeight;
-    /* fn_1_BF0 uses the first eight bytes for its phase and frame count.
-     * The remaining 24 bytes are not accessed by the camera callbacks. */
-    u8 callbackStateBytes[32];
-} M620CameraEntry;
-
-typedef struct M620CameraWork {
-    u32 cameras;
-    f32 shadowRadius, shadowFov;
-    Vec shadowDirection;
-    GXColor shadowColor;
-    void (*callback)(OMOBJ *, u32, s32);
-    M620CameraEntry entries[M620_CAMERA_COUNT];
-} M620CameraWork;
 
 extern f32 lbl_80266BD8[16];
 
@@ -302,15 +271,6 @@ void fn_1_1C88(OMOBJ *object);
 void fn_1_1EAC(OMOBJ *object, u32 camera, s32 index);
 
 void fn_1_2320(Vec *direction, Vec *target, f32 fov, f32 radius);
-
-void fn_8003DAA4(OMOBJ *object);
-
-/* Returns the stored light direction used to initialize camera shadow state. */
-static inline Vec *m620_light_direction_192C(void)
-{
-    M620LightData *light = lbl_1_bss_2FC->data;
-    return &light->direction;
-}
 
 /* Creates cameras for the selected views and initializes their perspective and update object. */
 void fn_1_192C(OMOBJMAN *manager, u32 cameras, f32 fov, f32 nearPlane,
@@ -335,7 +295,7 @@ void fn_1_192C(OMOBJMAN *manager, u32 cameras, f32 fov, f32 nearPlane,
     if (lbl_1_bss_2FC == NULL) {
         work->shadowDirection = lbl_1_data_C0;
     } else {
-        work->shadowDirection = *m620_light_direction_192C();
+        work->shadowDirection = *fn_1_15B4();
     }
     for (i = 0, bit = 1; i < 16; i++, bit <<= 1) {
         if (cameras & bit) {
@@ -439,8 +399,8 @@ void fn_1_1EAC(OMOBJ *object, u32 camera, s32 index)
     }
 }
 
-/* Uses the double-precision tangent operation needed by the shadow-camera calculation. */
-static inline float tanf_inlined(float value)
+/* Returns the tangent as a single-precision value. */
+extern inline float tanf(float value)
 {
     return (float)tan(value);
 }
@@ -455,12 +415,12 @@ static const Vec lbl_1_rodata_B0[2] = {
 void fn_1_2320(Vec *direction, Vec *target, f32 fov, f32 radius)
 {
     Vec position, unit;
-    Vec *up = (Vec *)lbl_1_rodata_B0;
+    const Vec *up = lbl_1_rodata_B0;
     f32 distance;
     f32 radians;
 
     radians = 3.141592653589793 * (fov / 2.0f) / 180.0;
-    distance = radius / tanf_inlined(radians);
+    distance = radius / tanf(radians);
     PSVECNormalize(direction, &unit);
     PSVECScale(&unit, &position, distance);
     PSVECSubtract(target, &position, &position);
@@ -473,18 +433,8 @@ void fn_1_2320(Vec *direction, Vec *target, f32 fov, f32 radius)
     Hu3DShadowTPLvlSet(0.4f);
 }
 
-typedef void (*M620CameraCallback)(OMOBJ *, u32, s32);
-
-typedef struct M620CameraStatePrefix {
-    u32 cameraMask;
-    f32 shadowRadius, shadowFov;
-    HuVecF lightDirection;
-    GXColor shadowColor;
-    M620CameraCallback callback;
-} M620CameraStatePrefix;
-
 /* Returns the lowest selected camera index, or 0 when the mask is empty. */
-int fn_1_24B0(u32 cameraMask)
+int fn_1_24B0(unsigned int cameraMask)
 {
     int bit = 0;
 
@@ -501,7 +451,7 @@ int fn_1_24B0(u32 cameraMask)
 /* Sets the callback invoked when a selected camera is not using a camera motion. */
 void fn_1_24F4(M620CameraCallback callback)
 {
-    M620CameraStatePrefix *state = ((M620CameraStatePrefix *)(lbl_1_bss_2F4->data));
+    M620CameraWork *state = lbl_1_bss_2F4->data;
     state->callback = callback;
 }
 
@@ -514,7 +464,7 @@ void fn_1_251C(u32 cameras, float aspect)
     u32 bit;
     M620CameraWork *work = object->data;
 
-    for (i = 0, bit = 1; i < M620_CAMERA_COUNT; i++, bit <<= 1) {
+    for (i = 0, bit = 1; i < 16; i++, bit <<= 1) {
         if (cameras & bit) {
             entry = &work->entries[i];
             entry->aspect = aspect;
@@ -530,7 +480,7 @@ void fn_1_2590(u32 cameras, float x, float y, float width, float height)
     s32 index;
     u32 bit;
 
-    for (index = 0, bit = 1; index < M620_CAMERA_COUNT; index++, bit <<= 1) {
+    for (index = 0, bit = 1; index < 16; index++, bit <<= 1) {
         if (cameras & bit) {
             M620CameraEntry *entry = &work->entries[index];
             entry->viewportX = x;
@@ -541,12 +491,12 @@ void fn_1_2590(u32 cameras, float x, float y, float width, float height)
     }
 }
 
-/* Set the camera shadow field of view through the light-data view of camera work. */
+/* Sets the camera shadow field of view. */
 void fn_1_2610(f32 x)
 {
     OMOBJ *object = lbl_1_bss_2F4;
-    M620LightData *light = object->data;
-    light->position.x = x;
+    M620CameraWork *work = object->data;
+    work->shadowFov = x;
 }
 
 /* Copies a light direction into camera state when the camera object exists. */
@@ -554,32 +504,24 @@ void fn_1_2640(HuVecF *direction)
 {
     OMOBJ *object = lbl_1_bss_2F4;
     if (object != NULL) {
-        M620CameraStatePrefix *state = ((M620CameraStatePrefix *)(object->data));
-        state->lightDirection = *direction;
+        M620CameraWork *state = object->data;
+        state->shadowDirection = *direction;
     }
 }
 
-/* Return a pointer to the camera shadow direction's X coordinate through the light-data view. */
+/* Returns a pointer to the camera shadow direction's X coordinate. */
 f32 *fn_1_2690(void)
 {
     OMOBJ *object = lbl_1_bss_2F4;
-    M620LightData *light = object->data;
-    return &light->position.y;
+    M620CameraWork *work = object->data;
+    return &work->shadowDirection.x;
 }
-
-typedef struct M620ShadowColorData {
-    u32 cameras;
-    f32 shadowRadius;
-    f32 shadowFov;
-    Vec shadowDirection;
-    GXColor shadowColor;
-} M620ShadowColorData;
 
 /* Updates the stored RGB shadow color. */
 void fn_1_26C0(u8 red, u8 green, u8 blue)
 {
     OMOBJ *object = lbl_1_bss_2F4;
-    M620ShadowColorData *work = object->data;
+    M620CameraWork *work = object->data;
     work->shadowColor.r = red;
     work->shadowColor.g = green;
     work->shadowColor.b = blue;
@@ -594,10 +536,10 @@ void fn_1_26F8(u32 cameras, void *motionData)
     s32 index;
     u32 bit;
 
-    for (index = 0, bit = 1; index < M620_CAMERA_COUNT; index++, bit <<= 1) {
+    for (index = 0, bit = 1; index < 16; index++, bit <<= 1) {
         if (cameras & bit) {
             M620CameraEntry *entry = &work->entries[index];
-            entry->motion = motion;
+            entry->unk04 = motion;
             entry->model = fn_800283F4(motion, bit);
             fn_800284C8(entry->model, bit);
             entry->active = 1;
@@ -613,7 +555,7 @@ s32 fn_1_27B0(u32 cameras)
     s32 index;
     u32 bit;
 
-    for (index = 0, bit = 1; index < M620_CAMERA_COUNT; index++, bit <<= 1) {
+    for (index = 0, bit = 1; index < 16; index++, bit <<= 1) {
         if (cameras & bit) {
             if (work->entries[index].active != 0) {
                 return 1;
@@ -623,27 +565,12 @@ s32 fn_1_27B0(u32 cameras)
     return 0;
 }
 
-typedef struct M620CameraFitParams {
-    Vec direction;
-    Vec up;
-    f32 fov;
-    s32 width;
-    s32 height;
-    s32 marginX;
-    s32 marginY;
-} M620CameraFitParams;
-
-typedef struct M620CameraFitSphere {
-    Vec center;
-    f32 radius;
-} M620CameraFitSphere;
-
 #define M620_FIT_MIN(a, b) ((a) < (b) ? (a) : (b))
 
 #define M620_FIT_MAX(a, b) ((a) > (b) ? (a) : (b))
 
 /* Fits a view around the supplied spheres and returns its camera distance. */
-double fn_1_2834(M620CameraFitParams *params, M620CameraFitSphere *spheres,
+double fn_1_2834(CameraFitParams *params, MinigameCameraFitSphere *spheres,
                 s32 count, Vec *out)
 {
     Mtx view;
@@ -660,7 +587,7 @@ double fn_1_2834(M620CameraFitParams *params, M620CameraFitSphere *spheres,
     double distanceY;
     double tangent;
     double distance;
-    M620CameraFitSphere *sphere;
+    MinigameCameraFitSphere *sphere;
     s32 index;
 
     MTXLookAt(view, &origin, &params->up, &params->direction);
@@ -718,37 +645,6 @@ double fn_1_2834(M620CameraFitParams *params, M620CameraFitSphere *spheres,
 
 #undef M620_FIT_MAX
 
-typedef struct M620AudioRecord {
-    s32 handle;
-    s32 effect;
-    u32 cameraMask;
-    s32 panEnabled;
-    s32 volumeEnabled;
-    Vec *position;
-} M620AudioRecord;
-
-typedef struct M620AudioState {
-    void *userData;
-    OMOBJ_FUNC callback;
-    M620AudioRecord records[64];
-} M620AudioState;
-
-typedef struct M620AudioConfig {
-    u32 cameras;
-    s32 panMin;
-    s32 panMax;
-    s32 volumeMin;
-    s32 volumeMiddle;
-    s32 volumeMax;
-    f32 distanceFar;
-    f32 distanceMiddle;
-    f32 distanceNear;
-} M620AudioConfig;
-
-typedef struct M620AudioWork {
-    M620AudioConfig *config;
-} M620AudioWork;
-
 void fn_1_2E18(OMOBJ *object);
 
 void fn_1_2E80(OMOBJ *object);
@@ -759,28 +655,28 @@ s32 fn_1_315C(u32 cameras, Vec *position);
 
 s32 fn_1_337C(u32 cameras, Vec *position);
 
-void fn_1_42B4(u32 cameras, s32 effect, s32 handle, Vec *position, s32 panEnabled,
-               s32 volumeEnabled);
+void fn_1_42B4(unsigned int cameras, int effect, int handle, HuVecF *position, int panEnabled,
+               int volumeEnabled);
 
 /* Creates the audio object, clears its sound records, and stores its config pointer. */
-void fn_1_2D7C(HUPROCESS *process, u32 userData)
+void fn_1_2D7C(HUPROCESS *process, void *audioConfig)
 {
     OMOBJ *object;
-    u32 *data;
+    MinigameAudioWork *data;
 
     object = fn_8003AB38(process, 30, 0, 0, -1, fn_1_2E18);
     lbl_1_bss_2F0 = object;
-    data = HuMemDirectMallocNum(HEAP_HEAP, 1544, 0x10000000);
+    data = HuMemDirectMallocNum(HEAP_HEAP, sizeof(MinigameAudioWork), 0x10000000);
     object->data = data;
-    memset(data, 0, 1544);
-    *data = userData;
+    memset(data, 0, sizeof(MinigameAudioWork));
+    data->config = audioConfig;
     fn_1_2E80(object);
 }
 
 /* Updates active sound positioning, then runs the audio object's optional callback. */
 void fn_1_2E18(OMOBJ *object)
 {
-    M620AudioState *state = ((M620AudioState *)(lbl_1_bss_2F0->data));
+    MinigameAudioWork *state = lbl_1_bss_2F0->data;
 
     fn_1_2ED8(object);
     if (state->callback != NULL) {
@@ -791,9 +687,9 @@ void fn_1_2E18(OMOBJ *object)
 /* Marks all sound-record slots as free when the audio object is initialized. */
 void fn_1_2E80(OMOBJ *object)
 {
-    M620AudioState *state = ((M620AudioState *)(lbl_1_bss_2F0->data));
-    M620AudioRecord *record = state->records;
-    s32 index;
+    MinigameAudioWork *state = lbl_1_bss_2F0->data;
+    MinigameAudioRecord *record = state->entries;
+    int index;
 
     for (index = 0; index < 64; index++, record++) {
         record->handle = -1;
@@ -803,12 +699,12 @@ void fn_1_2E80(OMOBJ *object)
 /* Reclaims finished sounds and refreshes the pan or volume of active tracked sounds. */
 void fn_1_2ED8(OMOBJ *object)
 {
-    M620AudioState *state;
-    M620AudioRecord *record;
+    MinigameAudioWork *state;
+    MinigameAudioRecord *record;
     s32 index;
 
     state = lbl_1_bss_2F0->data;
-    record = state->records;
+    record = state->entries;
     for (index = 0; index < 64; index++, record++) {
         if (record->handle != -1) {
             if (HuAudFXStatusGet(record->handle) != 2) {
@@ -830,7 +726,7 @@ void fn_1_2ED8(OMOBJ *object)
 /* Sets the callback run by the audio object's update function. */
 void fn_1_2FA8(OMOBJ_FUNC callback)
 {
-    M620AudioState *state;
+    MinigameAudioWork *state;
 
     if (lbl_1_bss_2F0 != NULL) {
         state = lbl_1_bss_2F0->data;
@@ -838,25 +734,25 @@ void fn_1_2FA8(OMOBJ_FUNC callback)
     }
 }
 
-s32 fn_1_3014(u32 cameras, f32 x);
+s32 fn_1_3014(u32 cameras, float x);
 
 /* Converts a screen X coordinate to the default camera's configured pan range. */
-s32 fn_1_2FE8(f32 value)
+int fn_1_2FE8(float value)
 {
     return fn_1_3014(1, value);
 }
 
 /* fn_1_2FE8 calls this for camera 0 pan; it maps screen X to the first range and clamps it. */
-s32 fn_1_3014(u32 cameras, f32 x)
+s32 fn_1_3014(u32 cameras, float x)
 {
-    M620AudioState *work;
-    M620AudioConfig *config;
+    MinigameAudioWork *work;
+    MinigameAudioRange *config;
     s32 pan = 64;
 
     if (lbl_1_bss_2F0 != NULL) {
         work = lbl_1_bss_2F0->data;
-        for (config = work->userData; config->cameras; config++) {
-            if (config->cameras & cameras) {
+        for (config = work->config; config->cameraMask; config++) {
+            if (config->cameraMask & cameras) {
                 x *= (config->panMax - config->panMin) / 576.0f;
                 pan = config->panMin + x;
                 if (pan < config->panMin) {
@@ -872,58 +768,37 @@ s32 fn_1_3014(u32 cameras, f32 x)
     return pan;
 }
 
-/* Finds the first camera selected by the mask, defaulting to camera 0. */
-static inline s32 m620_camera_index(u32 cameras)
+/* Calculates pan for a world position using the first camera. */
+s32 fn_1_3130(Vec *object)
 {
-    s32 index;
-
-    for (index = 0; index < 16; index++, cameras >>= 1) {
-        if (cameras & 1) return index;
-    }
-    return 0;
+    return fn_1_315C(1, object);
 }
 
-/* Maps a screen X coordinate into a selected camera's pan range. */
-static inline s32 m620_pan_from_screen_x(u32 cameras, f32 x)
-{
-    M620AudioWork *audio;
-    M620AudioConfig *config;
-    s32 pan = 64;
-
-    if (lbl_1_bss_2F0 != NULL) {
-        audio = lbl_1_bss_2F0->data;
-        for (config = audio->config; config->cameras; config++) {
-            if (config->cameras & cameras) {
-                x *= (config->panMax - config->panMin) / 576.0f;
-                pan = config->panMin + x;
-                if (pan < config->panMin) pan = config->panMin;
-                if (pan > config->panMax) pan = config->panMax;
-                break;
-            }
-        }
-    }
-    return pan;
-}
-
-/* Projects a world position and maps its horizontal screen coordinate to pan. */
-static inline s32 m620_camera_pan(u32 cameras, Vec *position)
+/* Returns the projected pan for a position and camera mask. */
+s32 fn_1_315C(u32 cameras, Vec *position)
 {
     M620CameraWork *work = lbl_1_bss_2F4->data;
-    M620CameraEntry *camera = &work->entries[m620_camera_index(cameras)];
+    M620CameraEntry *camera = &work->entries[fn_1_24B0(cameras)];
     Vec screen;
     f32 x;
 
     Hu3D3Dto2D(position, (s16)cameras, &screen);
     x = screen.x / 576.0f;
     x = 0.9f * camera->viewportX + x * (0.9f * camera->viewportWidth);
-    return m620_pan_from_screen_x(cameras, x);
+    return fn_1_3014(cameras, x);
 }
 
-/* Scales sound volume by camera-space depth using the selected camera's config. */
-static inline s32 m620_camera_volume(u32 cameras, Vec *position)
+/* Calculates volume for a world position using the first camera. */
+s32 fn_1_3350(Vec *object)
 {
-    M620AudioWork *audio;
-    M620AudioConfig *config;
+    return fn_1_337C(1, object);
+}
+
+/* Returns the depth-scaled volume for a position and camera mask. */
+s32 fn_1_337C(u32 cameras, Vec *position)
+{
+    MinigameAudioWork *audio;
+    MinigameAudioRange *config;
     M620CameraWork *work;
     M620CameraEntry *camera;
     Mtx matrix;
@@ -934,9 +809,9 @@ static inline s32 m620_camera_volume(u32 cameras, Vec *position)
     if (lbl_1_bss_2F0 != NULL) {
         audio = lbl_1_bss_2F0->data;
         work = lbl_1_bss_2F4->data;
-        camera = &work->entries[m620_camera_index(cameras)];
-        for (config = audio->config; config->cameras; config++) {
-            if (config->cameras & cameras) {
+        camera = &work->entries[fn_1_24B0(cameras)];
+        for (config = audio->config; config->cameraMask; config++) {
+            if (config->cameraMask & cameras) {
                 C_MTXLookAt(matrix, &camera->position, &camera->up, &camera->target);
                 PSMTXMultVec(matrix, position, &local);
                 distance = -local.z;
@@ -960,35 +835,9 @@ static inline s32 m620_camera_volume(u32 cameras, Vec *position)
     return volume;
 }
 
-/* Compute camera-0 pan; the character-sound caller uses the call's result
- * despite this void declaration. */
-void fn_1_3130(void *object)
-{
-    fn_1_315C(1, object);
-}
-
-/* Returns the projected pan for a position and camera mask. */
-s32 fn_1_315C(u32 cameras, Vec *position)
-{
-    return m620_camera_pan(cameras, position);
-}
-
-/* Compute camera-0 depth volume; the character-sound caller uses the result
- * despite this void declaration. */
-void fn_1_3350(void *object)
-{
-    fn_1_337C(1, object);
-}
-
-/* Returns the depth-scaled volume for a position and camera mask. */
-s32 fn_1_337C(u32 cameras, Vec *position)
-{
-    return m620_camera_volume(cameras, position);
-}
-
 s32 fn_1_3614(u32 cameras, s32 effect, Vec *position);
 
-s32 fn_1_3AE8(s32 cameras, s32 effect, Vec *position);
+s32 fn_1_3AE8(u32 cameras, s32 effect, Vec *position);
 
 /* Plays a sound with camera-0 pan and volume. */
 s32 fn_1_35E0(s32 effect, Vec *position)
@@ -1005,21 +854,21 @@ s32 fn_1_3614(u32 cameras, s32 effect, Vec *position)
 
     for (index = 0, bit = 1; index < 16; index++, bit <<= 1) {
         if (cameras & bit) {
-            handle = HuAudFXPlayVolPan(effect, m620_camera_volume(bit, position),
-                                       m620_camera_pan(bit, position));
+            handle = HuAudFXPlayVolPan(effect, fn_1_337C(bit, position),
+                                       fn_1_315C(bit, position));
         }
     }
     return handle;
 }
 
 /* Plays a sound with camera-0 pan and the default volume. */
-void fn_1_3AB4(s32 effect, Vec *position)
+s32 fn_1_3AB4(s32 effect, Vec *position)
 {
-    fn_1_3AE8(1, effect, position);
+    return fn_1_3AE8(1, effect, position);
 }
 
 /* Plays the sound once for each selected camera using its projected pan. */
-s32 fn_1_3AE8(s32 cameras, s32 effect, Vec *position)
+s32 fn_1_3AE8(u32 cameras, s32 effect, Vec *position)
 {
     s32 index;
     u32 bit;
@@ -1027,23 +876,23 @@ s32 fn_1_3AE8(s32 cameras, s32 effect, Vec *position)
 
     for (index = 0, bit = 1; index < 16; index++, bit <<= 1) {
         if (cameras & bit) {
-            handle = HuAudFXPlayPan(effect, m620_camera_pan(bit, position));
+            handle = HuAudFXPlayPan(effect, fn_1_315C(bit, position));
         }
     }
     return handle;
 }
 
-s32 fn_1_3D6C(s32 cameras, s32 effect, Vec *position, s32 panEnabled,
+s32 fn_1_3D6C(u32 cameras, s32 effect, Vec *position, s32 panEnabled,
               s32 volumeEnabled);
 
 /* Starts a camera-0 sound and tracks it for requested pan and volume updates. */
-void fn_1_3D28(s32 effect, Vec *position, s32 panEnabled, s32 volumeEnabled)
+s32 fn_1_3D28(s32 effect, Vec *position, s32 panEnabled, s32 volumeEnabled)
 {
-    fn_1_3D6C(1, effect, position, panEnabled, volumeEnabled);
+    return fn_1_3D6C(1, effect, position, panEnabled, volumeEnabled);
 }
 
 /* Starts and tracks one positioned sound for each selected camera. */
-s32 fn_1_3D6C(s32 cameras, s32 effect, Vec *position, s32 panEnabled,
+s32 fn_1_3D6C(u32 cameras, s32 effect, Vec *position, s32 panEnabled,
                s32 volumeEnabled)
 {
     s32 index;
@@ -1054,9 +903,9 @@ s32 fn_1_3D6C(s32 cameras, s32 effect, Vec *position, s32 panEnabled,
 
     for (index = 0, bit = 1; index < 16; index++, bit <<= 1) {
         if (cameras & bit) {
-            if (panEnabled) pan = m620_camera_pan(bit, position);
+            if (panEnabled) pan = fn_1_315C(bit, position);
             else pan = 64;
-            if (volumeEnabled) volume = m620_camera_volume(bit, position);
+            if (volumeEnabled) volume = fn_1_337C(bit, position);
             else volume = 127;
             handle = HuAudFXPlayVolPan(effect, volume, pan);
             fn_1_42B4(bit, effect, handle, position, panEnabled, volumeEnabled);
@@ -1065,38 +914,11 @@ s32 fn_1_3D6C(s32 cameras, s32 effect, Vec *position, s32 panEnabled,
     return handle;
 }
 
-typedef struct M620AudioRecordView {
-    s32 handle;
-    s32 effect;
-    u32 cameraMask;
-    s32 panEnabled;
-    s32 volumeEnabled;
-    Vec *position;
-} M620AudioRecordView;
-
-typedef struct M620AudioStateView {
-    void *userData;
-    OMOBJ_FUNC callback;
-    M620AudioRecordView records[64];
-} M620AudioStateView;
-
-extern int lbl_1_bss_70[80];
-
-extern int lbl_1_bss_1B0[80];
-
-void fn_1_502C(OMOBJ *object);
+extern s32 lbl_1_bss_70[80];
 
 extern OMOBJ *lbl_1_bss_330;
 
 extern OMOBJ *lbl_1_bss_320[4];
-
-void fn_1_4BD0(OMOBJ *object);
-
-void fn_1_4B70(OMOBJ *object);
-
-void fn_1_4D68(OMOBJ *object);
-
-void fn_1_10D4(s32 player, s32 character, s32 charNo);
 
 extern s32 lbl_1_bss_30C;
 
@@ -1104,40 +926,20 @@ extern void *lbl_1_bss_310[4];
 
 extern s32 lbl_1_bss_308;
 
-extern void fn_1_4C98(void *state);
-
-void fn_1_6314(void *state);
-
-void fn_1_5CC4(void *state);
-
-s32 fn_1_516C(void *state);
-
-s32 fn_1_52CC(void *state);
-
-s32 fn_1_5724(void *state);
-
-s32 fn_1_5A50(void *state);
-
-void fn_1_5CEC(OMOBJ *object);
-
-void fn_1_5B60(OMOBJ *object);
-
-void fn_1_5C68(OMOBJ *object);
-
 /* Tracks an existing sound using the single-camera record. */
-void fn_1_4268(s32 effect, s32 handle, Vec *position, s32 panEnabled,
-               s32 volumeEnabled)
+void fn_1_4268(int effect, int handle, Vec *position, int panEnabled,
+               int volumeEnabled)
 {
     fn_1_42B4(1, effect, handle, position, panEnabled, volumeEnabled);
 }
 
 /* Stores an active positioned sound in the first free tracking record. */
-void fn_1_42B4(u32 cameras, s32 effect, s32 handle, Vec *position,
-               s32 panEnabled, s32 volumeEnabled)
+void fn_1_42B4(unsigned int cameras, int effect, int handle, HuVecF *position,
+               int panEnabled, int volumeEnabled)
 {
-    M620AudioStateView *state = lbl_1_bss_2F0->data;
-    M620AudioRecordView *record = state->records;
-    s32 index;
+    MinigameAudioWork *state = lbl_1_bss_2F0->data;
+    MinigameAudioRecord *record = state->entries;
+    int index;
 
     for (index = 0; index < 64; index++, record++) {
         if (record->handle == -1) {
@@ -1202,30 +1004,12 @@ int fn_1_4408(int dataNum)
     return -1;
 }
 
-/* Finds a data entry in the shared model and motion cache or claims a free slot. */
-static inline int m620_local_4510(int dataNum)
-{
-    int index;
-    int existing;
-    if (dataNum != -1) {
-        for (index = 0; index < 80; index++) {
-            existing = lbl_1_bss_1B0[index];
-            if (dataNum == existing) return index;
-            if (existing == -1) {
-                lbl_1_bss_1B0[index] = dataNum;
-                return index;
-            }
-        }
-    }
-    return -1;
-}
-
 /* Return a cached motion, or load the motion data and resolve its tracks against the supplied
  * model. */
-int fn_1_4510(int model, int dataNum)
+s32 fn_1_4510(s32 model, s32 dataNum)
 {
-    int slot = m620_local_4510(dataNum);
-    int motion;
+    s32 slot = fn_1_4384(dataNum);
+    s32 motion;
     if (slot >= 0) {
         motion = lbl_1_bss_70[slot];
         if (motion == -1) {
@@ -1253,10 +1037,9 @@ float fn_1_4620(float start, float end, float factor)
 }
 
 /* Returns the signed shortest angular difference from start to end. */
-f32 fn_1_473C(f32 start, f32 end)
+float fn_1_473C(float start, float end)
 {
-    f32 remainder = (f32)fmod((f64)(end - start), 360.0);
-    f32 angle = remainder;
+    float angle = fmodf(end - start, 360.0f);
 
     if (angle < 0.0f) {
         angle += 360.0f;
@@ -1285,16 +1068,6 @@ float fn_1_488C(Vec *first, Vec *second)
     return sqrtf(x * x + z * z);
 }
 
-extern void fn_1_2E8(s16, s16);
-extern void fn_1_324(s16, s16);
-extern void fn_1_5C8(s16, s16);
-extern void fn_1_638(s16, s16);
-extern void fn_1_684(s16, s16);
-extern void fn_1_708(s16, s16);
-extern void fn_1_9E0(s16, s16);
-extern void fn_1_AB8(s16, s16);
-extern void fn_1_AF0(s16, s16);
-
 Vec lbl_1_data_C0 = {0.0f, -1.0f, 0.0f};
 GXColor lbl_1_data_CC = {0, 0, 0, 0};
 s32 lbl_1_data_D0[6] = {
@@ -1303,20 +1076,13 @@ s32 lbl_1_data_D0[6] = {
     DATANUM(0x930000, 6), DATANUM(0x930000, 40)
 };
 
-typedef struct M620MotionParam {
-    u16 motion;
-    s16 overlay;
-    f32 blend;
-    u32 attr;
-} M620MotionParam;
-
 #define M620_PLAYER_CONFIG_50_0_BIT_PATTERN 0x42480000
 #define M620_PLAYER_CONFIG_200_0_BIT_PATTERN 0x43480000
 #define M620_PLAYER_CONFIG_11_6667_BIT_PATTERN 0x413AAAAB
 #define M620_PLAYER_CONFIG_2_0_BIT_PATTERN 0x40000000
 #define M620_PLAYER_CONFIG_1_5_BIT_PATTERN 0x3FC00000
 
-M620MotionParam lbl_1_data_E8[6] = {
+MinigamePlayerMotionParams lbl_1_data_E8[6] = {
     {0, -1, 0.2f, ((1 << 30) | (1 << 0))},
     {1, -1, 0.2f, ((1 << 30) | (1 << 0))},
     {2, -1, 0.2f, ((1 << 30) | (1 << 0))},
@@ -1342,13 +1108,6 @@ M620PlayerConfig lbl_1_data_17C = {
     4,
     5
 };
-
-typedef struct M620EventProfile {
-    s32 initialTimer;
-    s32 timerRange;
-    f32 advanceChance;
-    s32 nearbyObjectLimit;
-} M620EventProfile;
 
 M620EventProfile lbl_1_data_1AC[4] = {
     {300, 180, 0.2f, 1},

@@ -17,18 +17,16 @@
 #include "game/audio.h"
 #include "game/frand.h"
 #include "REL/m620Dll/module_globals.h"
+#include "REL/m620Dll/module_types.h"
 #include "msm_se.h"
 #include <string.h>
+#include "REL/m620Dll/m620.h"
 #define M620_WATER_ANIMATION_INDEX 21
 #define M620_PLAYER_DESCENT_SOUND_ID 1769
 #define M620_PLAYER_LANDING_SOUND_ID 1770
 #define M620_FIRST_PLAYER_READY_SOUND_ID 1771
 #define M620_ALTERNATE_LAUNCH_SOUND_ID 1773
-s32 fn_1_35E0(s32 effect, Vec *position);
 void fn_1_68A0(OMOBJ *object);
-s32 fn_1_FB8(s32 resource);
-s32 fn_1_4408(s32 resource);
-s32 fn_1_4510(s32 model, s32 resource);
 typedef struct M620PropMotionParam_s {
     s32 resourceIndex; /* Motion animation index in the m620 archive. */
     f32 blend; /* Blend duration in seconds, converted to 60-Hz frames when the motion changes. */
@@ -52,16 +50,16 @@ typedef struct M620PropParam_s {
 typedef struct M620PropMotionState_s {
     f32 movementSoundDistance; /* Travel toward the next movement-sound attempt; cooldowns may
                                 * suppress playback. */
-    u8 unknown_78_to_87[16];
+    u8 unk04[16]; /* No code names this field. */
     s32 motion;
-    s32 motionTime;
-    u8 unknown_90_to_97[8];
+    s32 unk18; /* The game's code never reads this field. */
+    u8 unk1C[8]; /* No code names this field. */
     s32 phase;
     s32 timer;
-    u8 unknown_A0_to_C3[36];
+    u8 unk2C[36]; /* No code names this field. */
     s32 motionActive;
-    s32 motionTimer;
-    u8 unknown_CC_to_10B[64];
+    s32 unk54; /* The game's code never reads this field. */
+    u8 unk58[64]; /* No code names this field. */
 } M620PropMotionState;
 /* Collision registrations use this header before their shape-specific fields. */
 typedef struct M620PropRegistration_s {
@@ -82,7 +80,7 @@ typedef struct M620PlayerLaunchSetup {
     s32 state;
     OMOBJ *primaryRelation;
     s32 secondaryRelation;
-    s32 invoke;
+    OMOBJ_FUNC update;
     Vec *position;
     f32 lowerHeight;
     f32 heightSpan;
@@ -104,7 +102,7 @@ typedef struct M620EffectSetup {
     void (*update)(OMOBJ *);
     s32 (*collisionCallback)(M620B3A0Controller *, M620B3A0OtherCollision *);
     Vec *positionSource;
-    Vec *offsetSource;
+    Vec *unk28; /* The game's code never reads this field. */
     Vec positionCopy;
     f32 unknown_38;
     f32 unknown_3C;
@@ -118,7 +116,7 @@ typedef struct M620PropWork_s {
         M620PlayerLaunchSetup launch;
         M620EffectSetup effect;
     } collision;
-    u8 unknown_40_to_4F[16];
+    u8 unk40[16]; /* No code names this field. */
     Vec position;
     Vec velocity;
     Vec rotation;
@@ -128,9 +126,9 @@ typedef struct M620PropWork_s {
     s32 timer;
     Vec startPosition;
     s32 phase;
-    u8 unknown_128_to_12B[4];
+    u8 unk128[4]; /* No code names this field. */
     s32 launchTimer;
-    u8 unknown_130_to_133[4];
+    u8 unk130[4]; /* No code names this field. */
     union {
         s32 launchRequested; /* Requests another launch from the player's start. */
         s32 movementMode; /* Selects the moving effect's assigned-player action. */
@@ -139,7 +137,7 @@ typedef struct M620PropWork_s {
         s32 selectionReady; /* This launch prop is ready for nearby-prop selection. */
         s32 playerIndex; /* Player assigned to a moving effect. */
     } selection;
-    u8 unknown_13C_to_143[8];
+    u8 unk13C[8]; /* No code names this field. */
     union {
         Vec destination;
         struct {
@@ -148,27 +146,17 @@ typedef struct M620PropWork_s {
         } water;
     } appearance;
     Vec target;
-    u8 unknown_15C_to_1DF[132];
+    u8 unk15C[132]; /* No code names this field. */
     f32 burstEmissionAccumulator;
     s32 pointValue;
     f32 steeringAngle; /* Wandering heading offset, in degrees. */
     f32 steeringSpeed; /* Target horizontal travel per update, in world units. */
     s32 shadowActive;
-    s32 ringActive;
-    s32 ringBlendMode;
-    f32 ringRadius;
-    Vec *ringPosition;
+    M620EffectRecordView ring;
     s32 firstEffect;
     s32 secondEffect;
     s32 descentSoundPlayed; /* Prevents the descent sound from playing twice during one drop. */
 } M620PropWork;
-
-typedef M620PropWork M620PropState;
-typedef M620PropWork M620WaterWork;
-typedef M620PropWork M620PlayerLaunchWork;
-typedef M620PropWork M620EffectMotionWork;
-
-extern u32 fn_80071A8C(void);
 
 void fn_1_65C4(OMOBJ *obj);
 void fn_1_65FC(HUPROCESS *, M620PropParam *);
@@ -354,7 +342,7 @@ void fn_1_65FC(HUPROCESS *process, M620PropParam *param)
     OMOBJ *object;
     s32 model;
     M620PropWork *work;
-    M620PropState *state;
+    M620PropWork *state;
     M620PropMotionParam *motion;
     s32 group;
     s32 resourceIndex;
@@ -455,7 +443,7 @@ OMOBJ *fn_1_68F4(s32 type, s32 id)
  * clears the completion-tracking flag, while an existing motion starts or blends in. */
 void fn_1_697C(OMOBJ *object, s32 index)
 {
-    M620PropState *state;
+    M620PropWork *state;
     M620PropMotionParam *param;
     M620PropWork *work = object->data;
     s32 model, motion;
@@ -464,7 +452,7 @@ void fn_1_697C(OMOBJ *object, s32 index)
     if (state->motionState.motion != index && index < 4) {
         motion = object->mtnId[index];
         work->timer = 0;
-        state->motionState.motionTime = 0;
+        state->motionState.unk18 = 0;
         if (motion == -1) {
             state->motionState.motionActive = 0;
             return;
@@ -530,13 +518,11 @@ void fn_1_6C2C(OMOBJ *object)
     fn_1_6D20(object);
 }
 
-typedef M620PropState M620ModelTransform;
-
 /* Applies the stored position and rotation to the prop model each update. */
 void fn_1_6C64(OMOBJ *object)
 {
-    M620ModelTransform *work = object->data;
-    M620ModelTransform *state = work;
+    M620PropWork *work = object->data;
+    M620PropWork *state = work;
     s32 modelId = object->mdlId[0];
 
     state->rotation.y = fmodf(state->rotation.y, 360.0f);
@@ -548,15 +534,15 @@ void fn_1_6C64(OMOBJ *object)
 void fn_1_6D20(OMOBJ *object)
 {
     M620PropWork *work = object->data;
-    M620PropState *state = work;
+    M620PropWork *state = work;
 
     if (state->motionState.motionActive) {
         if (fn_1_6A88(object)) {
             state->motionState.motionActive = 0;
-            state->motionState.motionTimer = 0;
+            state->motionState.unk54 = 0;
         }
     } else {
-        state->motionState.motionTimer = 0;
+        state->motionState.unk54 = 0;
     }
     work->timer++;
 }
@@ -565,33 +551,20 @@ void fn_1_6DCC(void)
 {
 }
 
-typedef struct M620ConfigurationPrefix {
-    u32 header[8];
-    Vec center;
-    f32 radiusX;
-    f32 radiusZ;
-    s32 direction;
-} M620ConfigurationPrefix;
-
-typedef u32 M620ConfigurationBlock[16];
-
-extern u32 lbl_1_bss_338[16];
 const M620ConfigurationPrefix lbl_1_rodata_1B0 = {
     {1, 4, 2, 0, 11, 0, 0, 0}, {0.0f, 0.0f, 0.0f}, 580.0f, 580.0f, 1
 };
-extern s32 fn_1_FFCC(void *value);
 extern void fn_1_6EB0(OMOBJ *object);
 
 /* Initializes the shared configuration block when the first prop group starts. */
 void fn_1_6DD0(OMOBJ *object)
 {
     void *objectData = object->data;
-    M620ConfigurationBlock *destination = (M620ConfigurationBlock *)lbl_1_bss_338;
+    M620ConfigurationBlock *destination = &lbl_1_bss_338;
 
     memset(destination, 0, 64);
-    *(M620ConfigurationPrefix *)destination =
-        lbl_1_rodata_1B0;
-    fn_1_FFCC(*destination++);
+    destination->prefix = lbl_1_rodata_1B0;
+    fn_1_FFCC(destination++);
     object->objFunc = fn_1_6EB0;
 }
 
@@ -599,18 +572,15 @@ void fn_1_6EB0(OMOBJ *object)
 {
 }
 
-extern s32 fn_1_FB8(s32 resource);
-
 extern void fn_1_6F84(OMOBJ *object);
 
 /* Creates the board water effect and installs its texture-scroll callback. */
 void fn_1_6EB4(OMOBJ *object)
 {
-    M620WaterWork *work = object->data;
+    M620PropWork *work = object->data;
     ANIMDATA *animation;
 
-    animation = HuSprAnimRead(fn_80008DD0(
-        fn_1_FB8(M620_WATER_ANIMATION_INDEX), 0x10000000, 2));
+    animation = HuSprAnimDataRead(fn_1_FB8(M620_WATER_ANIMATION_INDEX));
     work->appearance.water.textureOffsetX = work->appearance.water.textureOffsetY = 0.0f;
     fn_80034F8C(2, animation, 0, 0, FALSE,
                     lbl_1_data_4E8,
@@ -624,7 +594,7 @@ void fn_1_6EB4(OMOBJ *object)
 /* Scrolls the water texture a small amount on each object update. */
 void fn_1_6F84(OMOBJ *object)
 {
-    M620WaterWork *work = object->data;
+    M620PropWork *work = object->data;
 
     work->appearance.water.textureOffsetX += 0.001;
     work->appearance.water.textureOffsetY += 0.0003;
@@ -686,13 +656,12 @@ extern void fn_1_73A0(OMOBJ *object);
  * object for the shared launch manager. */
 void fn_1_7130(OMOBJ *object)
 {
-    M620PlayerLaunchWork *work = object->data;
-    M620PlayerLaunchWork *setupWork = work;
+    M620PropWork *work = object->data;
+    M620PropWork *setupWork = work;
     M620PlayerLaunchSetup *setup;
     s32 playerIndex = work->id & 3;
     s32 savedModelId = object->mdlId[0];
     Vec positionCopy;
-    s32 index;
 
     setupWork->position = lbl_1_data_52C[playerIndex];
     setupWork->rotation.y = lbl_1_data_51C[playerIndex];
@@ -717,7 +686,7 @@ void fn_1_7130(OMOBJ *object)
     setup->unknown_0C = playerIndex;
     setup->state = 10;
     setup->primaryRelation = object;
-    setup->invoke = 0;
+    setup->update = NULL;
     setup->position = &setupWork->position;
     setup->lowerHeight = -10.0f;
     setup->heightSpan = (f32)(260.0 - (f64)setup->lowerHeight);
@@ -725,29 +694,17 @@ void fn_1_7130(OMOBJ *object)
     setup->radialThickness = 40.0f;
     fn_1_FFCC(setup);
 
-    for (index = 0; index < 4; index++) {
-        if (lbl_1_bss_438[index] == NULL) {
-            lbl_1_bss_438[index] = object;
-            break;
-        }
-    }
+    fn_1_70D0(object);
     object->objFunc = fn_1_73A0;
 }
 
-extern void fn_1_E6D0(s32 effectIndex, Vec *position, Vec *adjustedPosition);
 extern void fn_1_E8A8(s32 effectIndex, f32 blend);
-extern void fn_1_EB28(s32 effectIndex, f32 amount);
-extern void fn_1_B24(void);
-extern void fn_1_DD18(const Vec *origin, f32 radius, s32 count);
-extern void fn_1_63A0(s32 playerIndex, Vec *position);
-extern void fn_1_6434(s32 playerIndex);
-extern void fn_1_E640(s32 effectIndex, const Vec *position);
 /* Update the launch prop and its trails through release, descent, landing,
  * and the wait for result selection. */
 void fn_1_73A0(OMOBJ *object)
 {
-    M620PlayerLaunchWork *work = object->data;
-    M620PlayerLaunchWork *setupWork = work;
+    M620PropWork *work = object->data;
+    M620PropWork *setupWork = work;
     s32 playerIndex = work->id & 3;
     Vec characterPosition;
     Vec effectPosition;
@@ -853,7 +810,7 @@ void fn_1_78C0(OMOBJ *object)
     M620PropWork *work = object->data;
     OMOBJ *otherObject;
     M620PropWork *otherWork;
-    M620ModelTransform *otherState;
+    M620PropWork *otherState;
     M620PropWork *rotationWork;
     s32 pairedPropId;
 
@@ -911,28 +868,7 @@ void fn_1_7B64(void *object)
     }
 }
 
-typedef M620PropMotionParam M620EffectMotionParam;
-
-typedef M620PropParam M620EffectObjectParam;
-
 extern s32 fn_1_B534(s32 playerIndex);
-
-extern M620PlayerLaunchSetup *fn_1_10118(s32 type, s32 playerIndex);
-void fn_80026FFC(s16 modelId);
-void fn_8002736C(s16 modelId);
-
-extern float fn_1_488C(Vec *first, Vec *second);
-
-/* Returns the horizontal distance between two board positions. */
-static inline float distanceXZInline(Vec *first, Vec *second)
-{
-    float x;
-    float z;
-
-    x = second->x - first->x;
-    z = second->z - first->z;
-    return sqrtf(x * x + z * z);
-}
 
 /* Update shadow-map reception for registered props near the four launch props. */
 void fn_1_7BC4(void)
@@ -966,8 +902,8 @@ void fn_1_7BC4(void)
         OMOBJ *object = lbl_1_bss_3AC[objectIndex];
 
         if (object != NULL) {
-            M620EffectMotionWork *work = object->data;
-            M620EffectMotionWork *positionWork = work;
+            M620PropWork *work = object->data;
+            M620PropWork *positionWork = work;
             s32 playerFound;
             s32 modelId;
 
@@ -1005,7 +941,7 @@ void fn_1_7BC4(void)
  * contains it within the horizontal selection radius. */
 void fn_1_7E98(void)
 {
-    M620EffectMotionWork *selectionWork;
+    M620PropWork *selectionWork;
     f32 distanceLimit;
     s32 objectIndex;
 
@@ -1013,7 +949,7 @@ void fn_1_7E98(void)
         OMOBJ *object = lbl_1_bss_3AC[objectIndex];
 
         if (object != NULL) {
-            M620EffectMotionWork *work = object->data;
+            M620PropWork *work = object->data;
             s32 playerIndex;
 
             selectionWork = work;
@@ -1023,8 +959,8 @@ void fn_1_7E98(void)
                     OMOBJ *player = lbl_1_bss_438[playerIndex];
 
                     if (player != NULL) {
-                        M620PlayerLaunchWork *playerData = player->data;
-                        M620PlayerLaunchWork *playerWork = playerData;
+                        M620PropWork *playerData = player->data;
+                        M620PropWork *playerWork = playerData;
                         f32 deltaX;
                         f32 deltaZ;
 
@@ -1060,8 +996,8 @@ s32 fn_1_80F8(void)
             didWork = 1;
         } else if (fn_1_B534(playerIndex) != 0) {
             f32 distance;
-            M620EffectMotionWork *work;
-            M620EffectMotionWork *bestWork = NULL;
+            M620PropWork *work;
+            M620PropWork *bestWork = NULL;
             f32 bestDistance = 100000.0f;
             s32 objectIndex;
 
@@ -1106,8 +1042,8 @@ void fn_1_8270(void)
         object = lbl_1_bss_3AC[index];
 
         if (object != NULL) {
-            M620PropState *work = object->data;
-            M620PropState *position = work;
+            M620PropWork *work = object->data;
+            M620PropWork *position = work;
 
             if (foundCount == 0) {
                 lbl_1_bss_388 = position->position;
@@ -1127,19 +1063,7 @@ typedef struct M620SelectionManager {
     s32 timer;
 } M620SelectionManager;
 
-extern s32 fn_1_FD0(void);
 extern void fn_1_7BC4(void);
-
-/* Returns the X/Z-plane distance from a player to one selectable prop. */
-static inline f32 m620_selection_distance(Vec *playerPosition,
-                                          M620EffectMotionWork *selection)
-{
-    f32 deltaX, deltaZ;
-
-    deltaX = selection->position.x - playerPosition->x;
-    deltaZ = selection->position.z - playerPosition->z;
-    return sqrtf(deltaX * deltaX + deltaZ * deltaZ);
-}
 
 /* Tick player cooldowns and start each ready player's assigned prop nearest its result
  * destination. */
@@ -1155,8 +1079,8 @@ static inline s32 m620_advance_selected_players(void)
             didWork = 1;
         } else if (fn_1_B534(playerIndex) != 0) {
             f32 distance;
-            M620EffectMotionWork *work;
-            M620EffectMotionWork *bestWork = NULL;
+            M620PropWork *work;
+            M620PropWork *bestWork = NULL;
             f32 bestDistance = 100000.0f;
             s32 objectIndex;
 
@@ -1194,7 +1118,7 @@ static inline s32 m620_advance_selected_players(void)
 static inline void m620_update_shared_position(void)
 {
     OMOBJ *object;
-    M620PropState *work;
+    M620PropWork *work;
     s32 foundCount = 0;
     s32 index;
 
@@ -1202,7 +1126,7 @@ static inline void m620_update_shared_position(void)
         object = lbl_1_bss_3AC[index];
 
         if (object != NULL) {
-            M620PropState *position;
+            M620PropWork *position;
             work = object->data;
             position = work;
 
@@ -1223,7 +1147,7 @@ static inline void m620_update_shared_position(void)
  * contains it within the horizontal selection radius. */
 static inline void m620_select_players(void)
 {
-    M620EffectMotionWork *selectionWork;
+    M620PropWork *selectionWork;
     f32 distanceLimit;
     s32 objectIndex;
 
@@ -1231,7 +1155,7 @@ static inline void m620_select_players(void)
         OMOBJ *object = lbl_1_bss_3AC[objectIndex];
 
         if (object != NULL) {
-            M620EffectMotionWork *work = object->data;
+            M620PropWork *work = object->data;
             s32 playerIndex;
 
             selectionWork = work;
@@ -1241,8 +1165,8 @@ static inline void m620_select_players(void)
                     OMOBJ *player = lbl_1_bss_438[playerIndex];
 
                     if (player != NULL) {
-                        M620PlayerLaunchWork *playerData = player->data;
-                        M620PlayerLaunchWork *playerWork = playerData;
+                        M620PropWork *playerData = player->data;
+                        M620PropWork *playerWork = playerData;
                         f32 deltaX;
                         f32 deltaZ;
 
@@ -1326,7 +1250,7 @@ void fn_1_8374(OMOBJ *object)
 }
 
 /* Starts the prop's slow movement sound when the shared 12-frame timer is clear. */
-void fn_1_89BC(M620ModelTransform *object)
+void fn_1_89BC(M620PropWork *object)
 {
     if (lbl_1_bss_384 == 0) {
         lbl_1_bss_384 = 12;
@@ -1335,7 +1259,7 @@ void fn_1_89BC(M620ModelTransform *object)
 }
 
 /* Starts the prop's fast movement sound when the shared 6-frame timer is clear. */
-void fn_1_8A10(M620ModelTransform *object)
+void fn_1_8A10(M620PropWork *object)
 {
     if (lbl_1_bss_380 == 0) {
         lbl_1_bss_380 = 6;
@@ -1346,7 +1270,7 @@ void fn_1_8A10(M620ModelTransform *object)
 /* Plays the state-specific launch sound when its shared 45-frame cooldown is clear. */
 void fn_1_8A64(OMOBJ *object)
 {
-    M620EffectMotionWork *work = object->data;
+    M620PropWork *work = object->data;
 
     if (work->pointValue == 1) {
         if (lbl_1_bss_37C == 0) {
@@ -1362,20 +1286,13 @@ void fn_1_8A64(OMOBJ *object)
 extern void fn_1_B254(OMOBJ *object);
 extern s32 fn_1_B3A0(M620B3A0Controller *controller,
                      M620B3A0OtherCollision *otherCollision);
-extern s32 fn_1_FF54(void *value);
-extern void fn_1_E4E0(void *effect);
 extern void fn_1_8FC8(OMOBJ *object);
-/* Starts a configured effect, registers it, and installs its frame update callback. */
-void fn_1_8B00(OMOBJ *object)
+
+/* Initializes collision and drawing state for either scoring prop. */
+static inline void registerScoringProp(OMOBJ *object, M620PropWork *work,
+                                      M620PropWork *setupOwner, s32 propId)
 {
-    M620EffectMotionWork *work = object->data;
-    M620EffectMotionWork *setupOwner = work;
     M620EffectSetup *setup;
-    s32 propId = work->id;
-    s32 savedModelId = object->mdlId[0];
-    M620EffectMotionWork *motionWork;
-    M620EffectMotionWork *motionState;
-    s32 index;
 
     work->pointValue = 1;
     work->burstEmissionAccumulator = 0.0f;
@@ -1390,17 +1307,31 @@ void fn_1_8B00(OMOBJ *object)
     setup->update = fn_1_B254;
     setup->collisionCallback = fn_1_B3A0;
     setup->positionSource = &setupOwner->position;
-    setup->offsetSource = &setupOwner->velocity;
-    setup->positionCopy = *(Vec *)setup->positionSource;
+    setup->unk28 = &setupOwner->velocity;
+    setup->positionCopy = *setup->positionSource;
     setup->unknown_38 = 40.0f;
     setup->unknown_3C = 1.0f;
     fn_1_FF54(setup);
 
-    work->ringActive = 1;
-    work->ringBlendMode = 0;
-    work->ringRadius = 45.0f;
-    work->ringPosition = &setupOwner->position;
-    fn_1_E4E0(&work->ringActive);
+    work->ring.active = 1;
+    work->ring.blendMode = 0;
+    work->ring.radius = 45.0f;
+    work->ring.position = &setupOwner->position;
+    fn_1_E4E0(&work->ring);
+}
+
+/* Starts a configured effect, registers it, and installs its frame update callback. */
+void fn_1_8B00(OMOBJ *object)
+{
+    M620PropWork *work = object->data;
+    M620PropWork *setupOwner = work;
+    s32 propId = work->id;
+    s32 savedModelId = object->mdlId[0];
+    M620PropWork *motionWork;
+    M620PropWork *motionState;
+    s32 index;
+
+    registerScoringProp(object, work, setupOwner, propId);
 
     motionWork = object->data;
     motionState = motionWork;
@@ -1408,11 +1339,11 @@ void fn_1_8B00(OMOBJ *object)
         s32 motion = object->mtnId[2];
 
         motionWork->timer = 0;
-        motionState->motionState.motionTime = 0;
+        motionState->motionState.unk18 = 0;
         if (motion == -1) {
             motionState->motionState.motionActive = 0;
         } else {
-            M620EffectMotionParam *param =
+            M620PropMotionParam *param =
                 &motionWork->param->motions[2];
             s32 modelId = object->mdlId[0];
 
@@ -1441,43 +1372,19 @@ void fn_1_8B00(OMOBJ *object)
  * ring. */
 void fn_1_8D4C(OMOBJ *object)
 {
-    M620EffectMotionWork *finalWork = object->data;
-    M620EffectMotionWork *work = object->data;
-    M620EffectMotionWork *setupOwner = work;
-    M620EffectMotionWork *motionWork;
-    M620EffectMotionWork *motionState;
-    M620EffectSetup *setup;
-    M620EffectMotionParam *param;
+    M620PropWork *finalWork = object->data;
+    M620PropWork *work = object->data;
+    M620PropWork *setupOwner = work;
+    M620PropWork *motionWork;
+    M620PropWork *motionState;
+    M620PropMotionParam *param;
     s32 propId = work->id;
     s32 savedModelId = object->mdlId[0];
     s32 motion;
     s32 modelId;
     s32 index;
 
-    work->pointValue = 1;
-    work->burstEmissionAccumulator = 0.0f;
-
-    setup = &setupOwner->collision.effect;
-    setup->flags = 0;
-    setup->mask = -1;
-    setup->unknown_08 = 1;
-    setup->unknown_0C = propId;
-    setup->state = 0;
-    setup->object = object;
-    setup->update = fn_1_B254;
-    setup->collisionCallback = fn_1_B3A0;
-    setup->positionSource = &setupOwner->position;
-    setup->offsetSource = &setupOwner->velocity;
-    setup->positionCopy = *(Vec *)setup->positionSource;
-    setup->unknown_38 = 40.0f;
-    setup->unknown_3C = 1.0f;
-    fn_1_FF54(setup);
-
-    work->ringActive = 1;
-    work->ringBlendMode = 0;
-    work->ringRadius = 45.0f;
-    work->ringPosition = &setupOwner->position;
-    fn_1_E4E0(&work->ringActive);
+    registerScoringProp(object, work, setupOwner, propId);
 
     motionWork = object->data;
     motionState = motionWork;
@@ -1485,7 +1392,7 @@ void fn_1_8D4C(OMOBJ *object)
         motion = object->mtnId[2];
 
         motionWork->timer = 0;
-        motionState->motionState.motionTime = 0;
+        motionState->motionState.unk18 = 0;
         if (motion == -1) {
             motionState->motionState.motionActive = 0;
         } else {
@@ -1512,23 +1419,20 @@ void fn_1_8D4C(OMOBJ *object)
     }
     object->objFunc = fn_1_8FC8;
     finalWork->pointValue = 3;
-    finalWork->ringBlendMode = 1;
-    finalWork->ringRadius *= 1.6;
+    finalWork->ring.blendMode = 1;
+    finalWork->ring.radius *= 1.6;
 }
 
 extern s32 fn_1_9AB4(OMOBJ *object);
 extern s32 fn_1_9F88(OMOBJ *object);
 extern s32 fn_1_A618(OMOBJ *object);
 extern s32 fn_1_A95C(OMOBJ *object);
-extern f32 fn_1_4620(f32 start, f32 end, f32 factor);
-
-extern void fn_1_E1F4(const Vec *origin, f32 radius, s32 count);
 
 /* Advances the board effect's movement phases and updates its motion, sounds, and dust. */
 void fn_1_8FC8(OMOBJ *object)
 {
-    M620EffectMotionWork *work = object->data;
-    M620EffectMotionWork *state = work;
+    M620PropWork *work = object->data;
+    M620PropWork *state = work;
     s32 model = object->mdlId[0];
     f32 velocityX;
     f32 velocityZ;
@@ -1645,44 +1549,12 @@ void fn_1_8FC8(OMOBJ *object)
 
 typedef Vec M620A618Point;
 
-extern float fn_1_47F0(Vec *first, M620A618Point *second);
-
-/* Selects or blends the requested motion for the board effect. */
-static inline void m620_nineab4_set_motion(OMOBJ *object, s32 index)
-{
-    M620EffectMotionWork *state;
-    M620EffectMotionWork *work = object->data;
-    M620EffectMotionParam *param;
-    s32 model, motion;
-
-    state = work;
-    if (state->motionState.motion != index && index < 4) {
-        motion = object->mtnId[index];
-        work->timer = 0;
-        state->motionState.motionTime = 0;
-        if (motion == -1) {
-            state->motionState.motionActive = 0;
-            return;
-        }
-        param = &work->param->motions[index];
-        model = object->mdlId[0];
-        if (state->motionState.motion < 0 || 0.0 == param->blend) {
-            fn_8002C95C(model, motion);
-            fn_800269E8(model, param->attr);
-        } else {
-            fn_8002CCC0(model, motion, 0.0f,
-                               60.0f * param->blend, param->attr);
-        }
-        state->motionState.motion = index;
-    }
-}
-
 /* Run the prop's opening motion and movement sequence; hide IDs 3 through 33
  * and complete them immediately. */
 s32 fn_1_9AB4(OMOBJ *object)
 {
-    M620EffectMotionWork *motionWork = object->data;
-    M620EffectMotionWork *work = motionWork;
+    M620PropWork *motionWork = object->data;
+    M620PropWork *work = motionWork;
     s32 propId;
     s32 done;
     s32 positionIndex;
@@ -1695,7 +1567,7 @@ s32 fn_1_9AB4(OMOBJ *object)
     switch (work->motionState.phase) {
     case 0:
         if (propId >= 3 && propId < 34) {
-            motionWork->ringActive = 0;
+            motionWork->ring.active = 0;
             fn_800269E8((s16)modelId, 1);
             done = 1;
             break;
@@ -1716,7 +1588,7 @@ s32 fn_1_9AB4(OMOBJ *object)
         }
         work->motionState.phase++;
         work->motionState.timer = 0;
-        m620_nineab4_set_motion(object, 1);
+        fn_1_697C(object, 1);
         work->motionState.motionActive = 1;
         work->velocity.z = 0.0f;
         /* fall through */
@@ -1724,7 +1596,7 @@ s32 fn_1_9AB4(OMOBJ *object)
         if (work->motionState.motionActive == 0) {
             work->motionState.phase++;
             work->motionState.timer = 0;
-            m620_nineab4_set_motion(object, 0);
+            fn_1_697C(object, 0);
             /* fall through */
         case 3:
             if (++work->motionState.timer >= 6) {
@@ -1739,7 +1611,7 @@ s32 fn_1_9AB4(OMOBJ *object)
                     f32 targetZ;
 
                     angle = fn_1_47F0(&lbl_1_data_64C[4],
-                                     (M620A618Point *)&work->position);
+                                     &work->position);
                     targetSpeed = 16.666666f;
                     targetX = (f32)(targetSpeed *
                         sin((3.141592653589793 * angle) / 180.0));
@@ -1776,8 +1648,8 @@ s32 fn_1_9AB4(OMOBJ *object)
 /* Randomly positions and steers the floating effect until the sequence changes phase. */
 s32 fn_1_9F88(OMOBJ *object)
 {
-    M620EffectMotionWork *effect = object->data;
-    M620EffectMotionWork *work = effect;
+    M620PropWork *effect = object->data;
+    M620PropWork *work = effect;
     f32 angle;
     f32 distance;
     s32 done = 0;
@@ -1800,7 +1672,7 @@ s32 fn_1_9F88(OMOBJ *object)
                 (3.0517578125e-05 *
                   (f32)((u16)frand() - 32768)));
             work->collision.effect.flags |= 1;
-            effect->ringActive = 1;
+            effect->ring.active = 1;
             fn_80026A44((s16)modelId, (1 << 0));
         }
         break;
@@ -1886,8 +1758,8 @@ s32 fn_1_9F88(OMOBJ *object)
 /* Steers the effect toward a side point, then keeps it moving across the board. */
 s32 fn_1_A618(OMOBJ *object)
 {
-    M620EffectMotionWork *work = object->data;
-    M620EffectMotionWork *state = work;
+    M620PropWork *work = object->data;
+    M620PropWork *state = work;
     s32 done = 0;
     f32 movementStep = 25.0f;
     f32 moveMagnitude = 0.0f;
@@ -1951,14 +1823,12 @@ s32 fn_1_A618(OMOBJ *object)
     return done;
 }
 
-extern void fn_1_EFF4(s32 playerIndex, s32 points);
-
 /* Move an assigned prop through its result destinations, award its points, and send it off the
  * board. */
 s32 fn_1_A95C(OMOBJ *object)
 {
-    M620EffectMotionWork *work = object->data;
-    M620EffectMotionWork *state = work;
+    M620PropWork *work = object->data;
+    M620PropWork *state = work;
     s32 done = 0;
     f32 normalSpeed = 8.333333f;
     f32 exitSpeed = 16.666666f;
@@ -1975,7 +1845,7 @@ s32 fn_1_A95C(OMOBJ *object)
         state->collision.effect.unknown_3C = 0.0f;
         /* fall through */
     case 1:
-        destination = (M620A618Point *)&lbl_1_data_5EC[work->selection.playerIndex];
+        destination = &lbl_1_data_5EC[work->selection.playerIndex];
         if (fn_1_488C(&state->position, destination) > 30.0) {
             angle = fn_1_47F0(&state->position, destination);
             movementSpeed = normalSpeed;
@@ -1990,7 +1860,7 @@ s32 fn_1_A95C(OMOBJ *object)
         state->collision.effect.mask &= ~8;
         /* fall through */
     case 2:
-        destination = (M620A618Point *)&lbl_1_data_61C[work->selection.playerIndex];
+        destination = &lbl_1_data_61C[work->selection.playerIndex];
         if (fn_1_488C(&state->position, destination) > 30.0) {
             angle = fn_1_47F0(&state->position, destination);
             movementSpeed = normalSpeed;
@@ -2057,7 +1927,7 @@ s32 fn_1_A95C(OMOBJ *object)
         state->collision.effect.unknown_3C = 1.0f;
         /* fall through */
     case 7:
-        destination = (M620A618Point *)&lbl_1_data_6A0;
+        destination = &lbl_1_data_6A0;
         if (fn_1_488C(&state->position, destination) > 100.0) {
             angle = fn_1_47F0(&state->position, destination);
             movementSpeed = exitSpeed;
@@ -2093,12 +1963,12 @@ s32 fn_1_A95C(OMOBJ *object)
  * state. */
 void fn_1_B254(OMOBJ *object)
 {
-    M620EffectMotionWork *initialWork;
-    M620EffectMotionWork *workForCopy;
-    M620EffectMotionWork *transformWork;
-    M620EffectMotionWork *transformState;
-    M620EffectMotionWork *motionWork;
-    M620EffectMotionWork *motionState;
+    M620PropWork *initialWork;
+    M620PropWork *workForCopy;
+    M620PropWork *transformWork;
+    M620PropWork *transformState;
+    M620PropWork *motionWork;
+    M620PropWork *motionState;
     s32 transformModelId;
     s32 motionComplete;
     s32 motionModelId;
@@ -2132,10 +2002,10 @@ void fn_1_B254(OMOBJ *object)
         }
         if (motionComplete != 0) {
             motionState->motionState.motionActive = 0;
-            motionState->motionState.motionTimer = 0;
+            motionState->motionState.unk54 = 0;
         }
     } else {
-        motionState->motionState.motionTimer = 0;
+        motionState->motionState.unk54 = 0;
     }
     motionWork->timer++;
 }
@@ -2145,8 +2015,8 @@ s32 fn_1_B3A0(M620B3A0Controller *controller,
               M620B3A0OtherCollision *otherCollision)
 {
     OMOBJ *object = controller->object;
-    M620EffectMotionWork *modeWork = object->data;
-    M620EffectMotionWork *motionWork = modeWork;
+    M620PropWork *modeWork = object->data;
+    M620PropWork *motionWork = modeWork;
 
     if (fn_80071A8C() == 5 &&
         (otherCollision->state != 0 || modeWork->pointValue == 1)) {
@@ -2165,10 +2035,10 @@ s32 fn_1_B3A0(M620B3A0Controller *controller,
 void fn_1_B48C(s32 playerIndex)
 {
     OMOBJ *playerObject;
-    M620PlayerLaunchWork *playerWork;
+    M620PropWork *playerWork;
 
     playerObject = lbl_1_bss_438[playerIndex & 3];
-    if (playerObject != (void *)0) {
+    if (playerObject != NULL) {
         playerWork = playerObject->data;
         playerWork->action.launchRequested = 1;
     }
@@ -2195,8 +2065,8 @@ s32 fn_1_B4D8(void)
 s32 fn_1_B534(s32 playerIndex)
 {
     OMOBJ *playerObject = lbl_1_bss_438[playerIndex & 3];
-    if (playerObject != (void *)0) {
-        M620PlayerLaunchWork *playerWork = playerObject->data;
+    if (playerObject != NULL) {
+        M620PropWork *playerWork = playerObject->data;
         if (playerWork->selection.selectionReady != 0)
             return 1;
     }
@@ -2212,8 +2082,8 @@ s32 fn_1_B590(s32 playerIndex)
     s32 count = 0;
 
     if (referenceObject != NULL) {
-        M620PlayerLaunchWork *referenceData = referenceObject->data;
-        M620PlayerLaunchWork *referenceWork = referenceData;
+        M620PropWork *referenceData = referenceObject->data;
+        M620PropWork *referenceWork = referenceData;
         f32 distanceLimit = (f32)((f64)referenceWork->collision.launch.innerRadius +
             (0.5 * (f64)referenceWork->collision.launch.radialThickness));
 

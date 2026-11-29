@@ -1,4 +1,6 @@
 /* Trap Ease Artist camera interpolation and player actor behavior. */
+#include "REL/minigame_player_motion.h"
+#include <string.h>
 #include "dolphin/types.h"
 
 #include "dolphin/math.h"
@@ -24,6 +26,7 @@
 #include "game/hsfex.h"
 
 #include "game/frand.h"
+#include "REL/m620Dll/m620.h"
 
 /* Per-player state updated by the actor callback and its phase helpers. */
 typedef struct M620PlayerWork {
@@ -41,97 +44,41 @@ typedef struct M620PlayerWork {
     u8 unreadBytesBeforeButtons[4];
     /* Button masks sampled or synthesized for the current actor update. */
     u32 buttonsDown;
-    u32 buttons;
+    u32 unk7C; /* The game's code never reads this field. */
     /* Stick heading in degrees and magnitude normalized to the range 0 through 1. */
     f32 stickAngle;
     f32 stickMagnitude;
-    /* Motion-list slot, elapsed actor frames, and a pending motion (-1 means none). */
+    /* Motion-list slot and pending motion (-1 means none). */
     s32 motionIndex;
-    s32 motionFrame;
+    s32 unk8C; /* The game's code never reads this field. */
     s32 motion;
     /* Multiplier applied when the pending motion is selected. */
     f32 motionSpeed;
     s32 sequencePhase;
     s32 sequenceTimer;
     u8 unreadBytesBeforeUpdateCount[16];
-    s32 updateCount;
+    s32 unkB0; /* The game's code never reads this field. */
     s32 computer;
     u32 difficulty;
     s32 computerActionPhase;
     s32 eventTimer;
     s32 motionActive;
-    s32 motionTimer;
+    s32 unkC8; /* The game's code never reads this field. */
     u8 unreadBytesBeforeInitialized[8];
     s32 initialized;
-    s32 transitionValue;
+    s32 unkD8; /* The game's code never reads this field. */
     M620PlayerConfig config;
     u32 player;
     s32 character;
     s32 objectPhase;
     u8 unreadBytesBeforeActorUpdateCount[4];
-    s32 actorUpdateCount;
+    s32 unk11C; /* The game's code never reads this field. */
     s32 volumeEnabled;
 } M620PlayerWork;
 
-typedef struct M620AudioRecordView {
-    s32 handle;
-    s32 effect;
-    u32 cameraMask;
-    s32 panEnabled;
-    s32 volumeEnabled;
-    Vec *position;
-} M620AudioRecordView;
-
-typedef struct M620AudioStateView {
-    void *userData;
-    OMOBJ_FUNC callback;
-    M620AudioRecordView records[64];
-} M620AudioStateView;
-
 extern OMOBJ *lbl_1_bss_2F0;
 
-void fn_1_42B4(u32 cameras, s32 effect, s32 handle, Vec *position, s32 panEnabled,
-               s32 volumeEnabled);
-
-void fn_1_4268(s32 effect, s32 handle, Vec *position, s32 panEnabled, s32 volumeEnabled);
-
-extern int lbl_1_bss_1B0[80];
-
-extern int lbl_1_bss_70[80];
-
-void fn_1_432C(void);
-
-int fn_1_4384(int dataNum);
-
-int fn_1_4408(int dataNum);
-
-/* Find an existing registration for this data number, or store it in the first free slot. */
-static inline int m620_local_4510(int dataNum)
-{
-    int index;
-    int existing;
-    if (dataNum != -1) {
-        for (index = 0; index < 80; index++) {
-            existing = lbl_1_bss_1B0[index];
-            if (dataNum == existing) return index;
-            if (existing == -1) {
-                lbl_1_bss_1B0[index] = dataNum;
-                return index;
-            }
-        }
-    }
-    return -1;
-}
-
-int fn_1_4510(int model, int dataNum);
-
-float fn_1_4620(float start, float end, float factor);
-
-f32 fn_1_473C(f32 start, f32 end);
-
-float fn_1_47F0(HuVecF *start, HuVecF *end);
-
-float fn_1_488C(Vec *first, Vec *second);
+extern s32 lbl_1_bss_70[80];
 
 /* Interpolate each component between camera-view vectors for fn_1_B58. */
 void fn_1_49F8(Vec *start, Vec *end, f32 amount, Vec *result)
@@ -140,8 +87,6 @@ void fn_1_49F8(Vec *start, Vec *end, f32 amount, Vec *result)
     result->y = start->y + amount * (end->y - start->y);
     result->z = start->z + amount * (end->z - start->z);
 }
-
-#include <string.h>
 
 void fn_1_502C(OMOBJ *object);
 
@@ -154,8 +99,6 @@ void fn_1_4BD0(OMOBJ *object);
 void fn_1_4B70(OMOBJ *object);
 
 void fn_1_4D68(OMOBJ *object);
-
-void fn_1_10D4(s32 player, s32 character, s32 charNo);
 
 /* Called by ObjectSetup to create the actor manager and four player objects. */
 void fn_1_4A50(HUPROCESS *manager)
@@ -218,7 +161,7 @@ void fn_1_4BD0(OMOBJ *object)
         state = lbl_1_bss_310[index];
         if (state != NULL) {
             fn_1_4C98(state);
-            state->updateCount++;
+            state->unkB0++;
         }
         index++;
     }
@@ -252,26 +195,6 @@ void fn_1_4C9C(M620PlayerWork *state)
 }
 
 void fn_1_5D54(OMOBJ *object, s32 index);
-
-/* Register a player state and initialize its spawn transform when a slot is free. */
-static inline void m620_initialize_player_state(M620PlayerWork *state)
-{
-    void *playerConfigAddress;
-    s32 index;
-    s32 player;
-
-    playerConfigAddress = &state->config;
-    for (index = 0; index < 4; index++) {
-        if (lbl_1_bss_310[index] == NULL) {
-            lbl_1_bss_310[index] = state;
-            player = state->spawnIndex;
-            state->position = lbl_1_data_130[player];
-            state->velocity.x = state->velocity.y = state->velocity.z = 0.0f;
-            state->rotation.y = lbl_1_data_160[player];
-            break;
-        }
-    }
-}
 
 /* The object manager calls this to allocate and initialize each player actor. */
 void fn_1_4D68(OMOBJ *object)
@@ -369,15 +292,7 @@ void fn_1_502C(OMOBJ *object)
     fn_1_5C68(object);
 }
 
-void fn_1_B48C(s32 player);
-
-s32 fn_1_FC0(void);
-
 void fn_1_5CE0(M620PlayerWork *work, s32 motion, f32 speed);
-
-s32 fn_1_110C(s32 actionId);
-
-s32 fn_1_112C(void);
 
 /* Called by fn_1_502C to run the actor's opening sequence phases. */
 s32 fn_1_516C(M620PlayerWork *work)
@@ -482,7 +397,7 @@ s32 fn_1_52CC(M620PlayerWork *work)
             f32 wrappedAngle;
             f32 finalAngle;
 
-            work->buttons = lbl_802C0010[pad];
+            work->unk7C = lbl_802C0010[pad];
             work->buttonsDown = lbl_802C0008[pad];
             work->stickAngle = (f32)(180.0 *
                 (atan2((f64)stickX, (f64)stickY) / 3.141592653589793));
@@ -505,7 +420,7 @@ s32 fn_1_52CC(M620PlayerWork *work)
         }
         work->sequencePhase++;
         work->sequenceTimer = 0;
-        work->transitionValue = 6000;
+        work->unkD8 = 6000;
         /* fall through */
     case 3:
         if (++work->sequenceTimer < 10) {
@@ -594,12 +509,6 @@ s32 fn_1_5F30(OMOBJ *object);
 
 extern s32 fn_1_32EC(void *voiceData);
 
-extern s32 fn_1_3130(void *voiceData);
-
-extern s32 fn_1_3350(void *voiceData);
-
-extern void fn_1_4268(s32 effect, s32 handle, Vec *position, s32 panEnabled, s32 volumeEnabled);
-
 void fn_1_6348(M620PlayerWork *actor, s32 modelId);
 
 s32 fn_1_1018(u32 playerId);
@@ -649,14 +558,14 @@ void fn_1_5B60(OMOBJ *object)
     M620PlayerWork *work = object->data;
 
     state = work;
-    work->actorUpdateCount++;
+    work->unk11C++;
     if (state->motionActive) {
         if (fn_1_5F30(object) != 0) {
             state->motionActive = 0;
-            state->motionTimer = 0;
+            state->unkC8 = 0;
         }
     } else {
-        state->motionTimer = 0;
+        state->unkC8 = 0;
     }
 }
 
@@ -711,14 +620,7 @@ void fn_1_5CEC(OMOBJ *object)
     }
 }
 
-typedef struct M620MotionParam {
-    u16 motion;
-    s16 overlay;
-    float blend;
-    u32 attr;
-} M620MotionParam;
-
-extern M620MotionParam lbl_1_data_E8[6];
+extern MinigamePlayerMotionParams lbl_1_data_E8[6];
 
 /* Called by fn_1_5CEC to change motion only when the requested index differs. */
 void fn_1_5D54(OMOBJ *object, s32 index)
@@ -740,7 +642,7 @@ void fn_1_5D54(OMOBJ *object, s32 index)
             blend = 60.0f * lbl_1_data_E8[index].blend;
         }
         state->motionIndex = index;
-        state->motionFrame = 0;
+        state->unk8C = 0;
         motion = object->mtnId[lbl_1_data_E8[index].motion];
         attr = lbl_1_data_E8[index].attr;
         fn_80026A44(model, ((1 << 30) | (1 << 0)) | ((1 << 30) | (1 << 2)) |
@@ -784,8 +686,6 @@ s32 fn_1_5F9C(OMOBJ *object)
     return done;
 }
 
-extern void fn_1_B48C(s32 owner);
-
 /* Called by fn_1_52CC to start the next motion on the actor's first action. */
 void fn_1_5FFC(M620PlayerWork *work)
 {
@@ -806,16 +706,7 @@ void fn_1_5FFC(M620PlayerWork *work)
     }
 }
 
-typedef struct M620EventProfile {
-    s32 initialTimer;
-    s32 timerRange;
-    f32 advanceChance;
-    s32 nearbyObjectLimit;
-} M620EventProfile;
-
 extern M620EventProfile lbl_1_data_1AC[];
-
-extern s32 fn_1_B590(s32 objectIndex);
 
 extern s32 fn_1_FE0(void);
 
@@ -871,7 +762,7 @@ void fn_1_6094(M620PlayerWork *work)
 /* Called at the start of fn_1_502C to clear input values for this update. */
 void fn_1_6314(M620PlayerWork *actor) {
     actor->buttonsDown = 0;
-    actor->buttons = 0;
+    actor->unk7C = 0;
     actor->stickAngle = 0.0f;
     actor->stickMagnitude = 0.0f;
 }
@@ -880,7 +771,7 @@ void fn_1_6314(M620PlayerWork *actor) {
 void fn_1_6348(M620PlayerWork *actor, s32 modelId) {
     fn_80026790((HU3D_MODELID) modelId, &actor->position);
     fn_80026838((HU3D_MODELID) modelId, &actor->rotation);
-    actor->motionFrame = actor->motionFrame + 1;
+    actor->unk8C = actor->unk8C + 1;
 }
 
 /* Called by launch effects to get a player's character hook position. */

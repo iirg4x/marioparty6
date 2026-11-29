@@ -22,45 +22,14 @@ struct M699MotionEventView;
 s32 fn_1_AA54(struct M699MotionCallbackView *motion, struct M699MotionEventView *event);
 
 
-typedef struct M699Record {
-    u8 target_bytes_000[0x364];
-    s32 field_364;
-    s32 player;
-    s32 score;
-    u32 field_370;
-    u8 target_bytes_374[0x4];
-    s32 field_378;
-    s32 targetValue;
-    s32 savedTargetValue;
-    u8 target_bytes_384[0x14];
-    s32 field_398;
-} M699Record;
-
-
-typedef struct M699ScalarRecord {
-    s32 field_000;
-    Point3d vector_004;
-    Point3d vector_010;
-    Point3d vector_01C;
-} M699ScalarRecord;
-
-
-typedef struct M699VectorWork {
-    s32 status;
-    Point3d first;
-    Point3d second;
-    Point3d result;
-} M699VectorWork;
-
-
 typedef struct M699SequenceWork {
-    u8 target_bytes_000[0x10];
+    u8 otherFields[0x10];
     s32 gameTimeRemaining;
 } M699SequenceWork;
 
 
 typedef struct M699IndexWork {
-    s32 values[0x28];
+    s32 values[40];
 } M699IndexWork;
 
 /* Collision actor fields used by the sweep test. */
@@ -89,5 +58,9 @@ void fn_1_597C(void);
 void fn_1_59CC(int argument);
 Vec *fn_1_19080(const f32 *value);
 void fn_1_190C8(f32 firstValue, f32 secondValue);
+
+/* Module resource numbers and linked model creation. */
+s32 fn_1_10B8(s32 resource);
+s32 fn_1_4CB0(s32 dataNum);
 
 #endif /* M699_NATURAL_VIEWS_H */
