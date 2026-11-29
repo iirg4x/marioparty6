@@ -197,9 +197,9 @@ struct _LANGUAGE {
     /* Computes the size of a codebook including its matrices and optional data. */
     u32 (*cdbGetCodeBookSize)(struct _LANGUAGE *pLang, void *pCdb);
     /* Computes the size of the codebook's probability matrix. */
-    u32 (*cdbGetProbMatrixSize)(struct _LANGUAGE *pLang, struct _CDBINFO *pCdb);
+    u32 (*cdbGetProbMatrixSize)(struct _LANGUAGE *pLang, void *pCdb);
     /* Computes the byte size of the square codebook smoothing matrix. */
-    u32 (*cdbGetSmoothMatrixSize)(struct _CDBINFO *pCdb);
+    u32 (*cdbGetSmoothMatrixSize)(void *pCdb);
     /* Locates the first codebook vectors immediately after the header. */
     char *(*cdbGetpFirstCdb)(void *pCdb);
     /* Locates the second-search index table after the first codebook vectors. */
