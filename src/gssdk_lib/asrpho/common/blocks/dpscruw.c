@@ -264,74 +264,68 @@ static u8 InitDpScoreUw(struct _BLOCK *_This)
 /* Scores the selected backtrace and reports its speech span and frame counts. */
 static void SendResultScoreUserWords(_DPSCOREUW *This, u32 CParam, u32 DParam)
 {
-    u32 lastScore;
-    u32 firstFrame;
-    u32 lastFrame;
-    u32 frameCount;
-    u32 backtraceCount = 0;
-    _SCOREUSERWORDRES result;
-    _SCOREUWBACKTRACE *backtrace = GetBacktrace(This);
-    _SCOREUWBACKTRACE *currentBacktrace = backtrace;
-    s32 speechScore = 0;
-    s32 speechFrames = 0;
-    _SCOREUWBACKTRACE *lastBacktrace;
-    _SCOREUWBACKTRACE *nextBacktrace;
-    u8 inSilence = FALSE;
-    f32 averageScore;
+    u32 Score;
+    u32 StartIdx;
+    u32 StopIdx;
+    u32 SpeechLen;
+    u32 NbrPhenoms = 0;
+    _SCOREUSERWORDRES Res;
+    _SCOREUWBACKTRACE *OriBt = GetBacktrace(This);
+    _SCOREUWBACKTRACE *Bt = OriBt;
+    s32 ScoreDiff = 0;
+    s32 SpeechDuration = 0;
+    _SCOREUWBACKTRACE *BtPrev;
+    _SCOREUWBACKTRACE *BtNext;
+    u8 SpeechBorder = FALSE;
 
     if (This->NbrSilPhenoms == 0) {
-        lastFrame = This->FrameCounter + 1;
-        firstFrame = 0;
-        lastScore = This->AccumulatedScore + This->UserWordScore;
+        StopIdx = This->FrameCounter + 1;
+        StartIdx = 0;
+        Score = This->AccumulatedScore + This->UserWordScore;
     } else {
-        lastFrame = backtrace->ExitTime;
-        lastScore = backtrace->Score;
-        lastBacktrace = backtrace;
-        inSilence = TRUE;
-        backtraceCount = 1;
+        StopIdx = OriBt->ExitTime;
+        Score = OriBt->Score;
+        BtPrev = OriBt;
+        SpeechBorder = TRUE;
+        NbrPhenoms = 1;
 
-        while ((nextBacktrace = currentBacktrace->Previous) != NULL) {
-            if (currentBacktrace->State == This->SilPhenom && !inSilence) {
-                inSilence = TRUE;
-                speechScore -= currentBacktrace->Score - currentBacktrace->GarbScore;
-                speechFrames -= currentBacktrace->ExitTime;
-            } else if (currentBacktrace->State != This->SilPhenom && inSilence) {
-                inSilence = FALSE;
-                speechScore += currentBacktrace->Score - currentBacktrace->GarbScore;
-                speechFrames += currentBacktrace->ExitTime;
+        while ((BtNext = Bt->Previous) != NULL) {
+            if (Bt->State == This->SilPhenom && !SpeechBorder) {
+                SpeechBorder = TRUE;
+                ScoreDiff -= Bt->Score - Bt->GarbScore;
+                SpeechDuration -= Bt->ExitTime;
+            } else if (Bt->State != This->SilPhenom && SpeechBorder) {
+                SpeechBorder = FALSE;
+                ScoreDiff += Bt->Score - Bt->GarbScore;
+                SpeechDuration += Bt->ExitTime;
             }
 
-            lastBacktrace = currentBacktrace;
-            currentBacktrace = nextBacktrace;
-            backtraceCount++;
+            BtPrev = Bt;
+            Bt = BtNext;
+            NbrPhenoms++;
         }
 
-        lastScore -= lastBacktrace->Score;
-        firstFrame = lastBacktrace->ExitTime;
+        Score -= BtPrev->Score;
+        StartIdx = BtPrev->ExitTime;
     }
 
-    frameCount = lastFrame - firstFrame;
-    result.SpeechLength = frameCount;
-    result.SpeechScore = lastScore;
-    if (frameCount != 0) {
-        averageScore = (f32) lastScore / (f32) frameCount;
+    SpeechLen = StopIdx - StartIdx;
+    Res.SpeechLength = SpeechLen;
+    Res.SpeechScore = Score;
+    Res.NormScore = SpeechLen != 0 ? (f32) Score / (f32) SpeechLen : 0.0f;
+
+    Res.UWScore = This->AccumulatedScore + This->UserWordScore;
+    Res.StartIdx = StartIdx;
+    Res.StopIdx = StopIdx;
+    Res.NbrPhenoms = NbrPhenoms;
+    Res.pBackTrace = OriBt;
+    if (SpeechDuration == 0) {
+        Res.ConfValue = 100;
     } else {
-        averageScore = 0.0f;
-    }
-    result.NormScore = averageScore;
-
-    result.UWScore = This->AccumulatedScore + This->UserWordScore;
-    result.StartIdx = firstFrame;
-    result.StopIdx = lastFrame;
-    result.NbrPhenoms = backtraceCount;
-    result.pBackTrace = backtrace;
-    if (speechFrames == 0) {
-        result.ConfValue = 100;
-    } else {
-        result.ConfValue = speechScore / speechFrames;
+        Res.ConfValue = ScoreDiff / SpeechDuration;
     }
 
-    if (_tosControl(&This->BaseBlock.Object, 0x0C, (u32) &result, 2)) {
+    if (_tosControl(&This->BaseBlock.Object, 0x0C, (u32) &Res, 2)) {
         _tosErrorLog(&This->BaseBlock.Object, 1);
     }
 }

@@ -2192,10 +2192,11 @@ u8 casrDoSecondPass(struct _ENGINE *pEngine)
 
 /* Runs a parameter operation without changing the recognizer's TOS error. */
 static s32 casrGetParamNoClearErrorLog(
-    struct _ENGINE *pEngine, u32 ParamID, unsigned long *pParamValue)
+    struct HCASR__ *hcAsr, u32 ParamID, unsigned long *pParamValue)
 {
+    struct _ENGINE *pEngine = (struct _ENGINE *)hcAsr;
     u32 Error = pEngine->Tos.ErrorLog;
-    s32 RetVal = casrGetParam((struct HCASR__ *)pEngine, ParamID, pParamValue);
+    int RetVal = casrGetParam(hcAsr, ParamID, pParamValue);
 
     pEngine->Tos.ErrorLog = Error;
     return RetVal;
@@ -2203,10 +2204,11 @@ static s32 casrGetParamNoClearErrorLog(
 
 /* Sets a recognizer parameter and restores the previous TOS error. */
 static s32 casrSetParamNoClearErrorLog(
-    struct _ENGINE *pEngine, unsigned long ParamID, unsigned long ParamValue)
+    struct HCASR__ *hcAsr, unsigned long ParamID, unsigned long ParamValue)
 {
+    struct _ENGINE *pEngine = (struct _ENGINE *)hcAsr;
     u32 Error = pEngine->Tos.ErrorLog;
-    s32 RetVal = casrSetParam((struct HCASR__ *)pEngine, ParamID, ParamValue);
+    int RetVal = casrSetParam(hcAsr, ParamID, ParamValue);
 
     pEngine->Tos.ErrorLog = Error;
     return RetVal;
@@ -2229,13 +2231,13 @@ u8 casrDoNormalSecondPass(struct _ENGINE *pEngine)
         _tosControl(&pEngine->Object, 0x54,
             (u32)&pEngine->ParamList.DynProgParam.Accuracy, 0) != 0 ||
         _tosControl(&pEngine->Object, 0x11, 0, 0) != 0 ||
-        casrGetParamNoClearErrorLog(pEngine, 1, &TSEnable) != 0 ||
-        casrSetParamNoClearErrorLog(pEngine, 1, 0) != 0 ||
+        casrGetParamNoClearErrorLog((struct HCASR__ *)pEngine, 1, &TSEnable) != 0 ||
+        casrSetParamNoClearErrorLog((struct HCASR__ *)pEngine, 1, 0) != 0 ||
         DoLabelStart(pEngine) != 0 ||
         SendLabelsToEngine(pEngine, ActiveBlocks_UTTFORMAT_LABELS, 0) != 0 ||
         DoLabelStop(pEngine, ActiveBlocks_UTTFORMAT_LABELS) != 0 ||
         _tosControl(&pEngine->Object, 0x15, 0, 0) != 0 ||
-        casrSetParamNoClearErrorLog(pEngine, 1, TSEnable) != 0 ||
+        casrSetParamNoClearErrorLog((struct HCASR__ *)pEngine, 1, TSEnable) != 0 ||
         _tosControl(&pEngine->Object, 0x24,
             (u32)pEngine->CtxInfo.pDynProgCtxInfo, 0) != 0 ||
         _tosControl(&pEngine->Object, 0x54,
@@ -2267,13 +2269,13 @@ u8 casrDoIsoWordSecondPass(struct _ENGINE *pEngine)
         _tosControl(&pEngine->Object, 0x54,
             (u32)&pEngine->ParamList.DynProgParam.Accuracy, 0) != 0 ||
         _tosControl(&pEngine->Object, 0x11, 0, 0) != 0 ||
-        casrGetParamNoClearErrorLog(pEngine, 1, &TSEnable) != 0 ||
-        casrSetParamNoClearErrorLog(pEngine, 1, 0) != 0 ||
+        casrGetParamNoClearErrorLog((struct HCASR__ *)pEngine, 1, &TSEnable) != 0 ||
+        casrSetParamNoClearErrorLog((struct HCASR__ *)pEngine, 1, 0) != 0 ||
         DoLabelStart(pEngine) != 0 ||
         SendLabelsToEngine(pEngine, ActiveBlocks_UTTFORMAT_LABELS, 0) != 0 ||
         DoLabelStop(pEngine, ActiveBlocks_UTTFORMAT_LABELS) != 0 ||
         _tosControl(&pEngine->Object, 0x15, 0, 0) != 0 ||
-        casrSetParamNoClearErrorLog(pEngine, 1, TSEnable) != 0 ||
+        casrSetParamNoClearErrorLog((struct HCASR__ *)pEngine, 1, TSEnable) != 0 ||
         _tosControl(&pEngine->Object, 0x29, 0, 0) != 0 ||
         _tosControl(&pEngine->Object, 0x5A, 0, 0) != 0 ||
         _tosControl(&pEngine->Object, 0x24,
@@ -2332,19 +2334,19 @@ u8 casrDoSpelling(struct _ENGINE *pEngine)
         heap_Free(pEngine->hHeap, pNormalisedScore);
         return 1;
     }
-    if (casrGetParamNoClearErrorLog(pEngine, 1, &TSEnable) != 0) {
+    if (casrGetParamNoClearErrorLog((struct HCASR__ *)pEngine, 1, &TSEnable) != 0) {
         heap_Free(pEngine->hHeap, pNormalisedScore);
         return 1;
     }
-    if (casrSetParamNoClearErrorLog(pEngine, 1, 0) != 0) {
+    if (casrSetParamNoClearErrorLog((struct HCASR__ *)pEngine, 1, 0) != 0) {
         heap_Free(pEngine->hHeap, pNormalisedScore);
         return 1;
     }
-    if (casrGetParamNoClearErrorLog(pEngine, 0xD, &MaxNBest) != 0) {
+    if (casrGetParamNoClearErrorLog((struct HCASR__ *)pEngine, 0xD, &MaxNBest) != 0) {
         heap_Free(pEngine->hHeap, pNormalisedScore);
         return 1;
     }
-    if (casrSetParamNoClearErrorLog(pEngine, 0xD, 0x2710) != 0) {
+    if (casrSetParamNoClearErrorLog((struct HCASR__ *)pEngine, 0xD, 0x2710) != 0) {
         heap_Free(pEngine->hHeap, pNormalisedScore);
         return 1;
     }
@@ -2419,8 +2421,8 @@ u8 casrDoSpelling(struct _ENGINE *pEngine)
     heap_Free(pEngine->hHeap, pNormalisedScore);
     if (_tosControl(&pEngine->Object, 7, 0, 0) != 0) return 1;
     if (_tosControl(&pEngine->Object, 0x15, 0, 0) != 0) return 1;
-    if (casrSetParamNoClearErrorLog(pEngine, 1, TSEnable) != 0) return 1;
-    if (casrSetParamNoClearErrorLog(pEngine, 0xD, MaxNBest) != 0) return 1;
+    if (casrSetParamNoClearErrorLog((struct HCASR__ *)pEngine, 1, TSEnable) != 0) return 1;
+    if (casrSetParamNoClearErrorLog((struct HCASR__ *)pEngine, 0xD, MaxNBest) != 0) return 1;
     if (_tosControl(&pEngine->Object, 0x24, (u32)pEngine->CtxInfo.pDynProgCtxInfo, 0) != 0 ||
         _tosControl(&pEngine->Object, 0x54,
                     (u32)&pEngine->ParamList.DynProgParam.Accuracy, 0) != 0) {

@@ -241,60 +241,61 @@ static u8 InitDpGenUw(struct _BLOCK *_This)
 /* Reports the selected user-word distributions and their speech duration. */
 static void SendResultUserWords(_DPGENUW *This, u32 CParam, u32 DParam)
 {
-    struct _TOS *context = This->BaseBlock.Object.pTos;
-    _GENUWBACKTRACE *currentBacktrace;
-    _USERWORDRES *result;
-    int backtraceIndex;
-    u16 backtraceCount;
-    u32 lastFrame;
+    struct _TOS *pTos = This->BaseBlock.Object.pTos;
+    _GENUWBACKTRACE *pBackTrace;
+    _USERWORDRES *pRes;
+    int i;
+    u16 NbrPhenoms;
+    u32 StopTime;
     u32 speechDuration;
 
-    currentBacktrace = This->pDynProg[21].pBacktrace;
-    lastFrame = currentBacktrace->ExitTime;
-    backtraceCount = 0;
+    pBackTrace = This->pDynProg[21].pBacktrace;
+    StopTime = pBackTrace->ExitTime;
+    NbrPhenoms = 0;
     speechDuration = 0;
 
-    while (currentBacktrace->pPreviousBt != NULL) {
-        if (currentBacktrace->State == This->UWSilPhenom) {
-            speechDuration += lastFrame - currentBacktrace->ExitTime;
-            lastFrame = 0;
-        } else if (lastFrame == 0) {
-            lastFrame = currentBacktrace->ExitTime;
+    while (pBackTrace->pPreviousBt != NULL) {
+        if (pBackTrace->State == This->UWSilPhenom) {
+            u32 currentDuration = StopTime - pBackTrace->ExitTime;
+            speechDuration += currentDuration;
+            StopTime = 0;
+        } else if (StopTime == 0) {
+            StopTime = pBackTrace->ExitTime;
         }
 
-        currentBacktrace = currentBacktrace->pPreviousBt;
-        backtraceCount++;
+        pBackTrace = pBackTrace->pPreviousBt;
+        NbrPhenoms++;
     }
 
-    if (backtraceCount != 0) {
-        backtraceCount--;
+    if (NbrPhenoms != 0) {
+        NbrPhenoms--;
     }
 
-    result = heap_Alloc(context->hHeap, sizeof(_USERWORDRES) + (backtraceCount - 1) * sizeof(u16));
-    if (result == NULL) {
+    pRes = heap_Alloc(pTos->hHeap, sizeof(_USERWORDRES) + (NbrPhenoms - 1) * sizeof(u16));
+    if (pRes == NULL) {
         _tosErrorLog(&This->BaseBlock.Object, 1);
         return;
     }
 
-    result->SpeechFrames = speechDuration;
-    result->NbrPhenoms = backtraceCount;
+    pRes->SpeechFrames = speechDuration;
+    pRes->NbrPhenoms = NbrPhenoms;
     if (This->FrameCounter != 0) {
-        result->NormScore =
+        pRes->NormScore =
             (f32) (This->UserWordScore + This->AccumulatedScore) / (f32) This->FrameCounter;
     } else {
-        result->NormScore = 0.0f;
+        pRes->NormScore = 0.0f;
     }
 
-    currentBacktrace = This->pDynProg[21].pBacktrace;
-    for (backtraceIndex = backtraceCount - 1; backtraceIndex >= 0;) {
-        result->pPhenoms[backtraceIndex--] = currentBacktrace->State;
-        currentBacktrace = currentBacktrace->pPreviousBt;
+    pBackTrace = This->pDynProg[21].pBacktrace;
+    for (i = NbrPhenoms - 1; i >= 0;) {
+        pRes->pPhenoms[i--] = pBackTrace->State;
+        pBackTrace = pBackTrace->pPreviousBt;
     }
 
-    if (_tosControl(&This->BaseBlock.Object, 0x0C, (u32) result, 1)) {
+    if (_tosControl(&This->BaseBlock.Object, 0x0C, (u32) pRes, 1)) {
         _tosErrorLog(&This->BaseBlock.Object, 1);
     }
-    heap_Free(context->hHeap, result);
+    heap_Free(pTos->hHeap, pRes);
 }
 
 /* Puts the phoneme count in the active-distribution output. */

@@ -506,8 +506,7 @@ void mbev_Last5(void)
         winId = mbWinCreate(2, LAST5_MESS_KOOPA_INTRO, 13);
         mbWinPlayerDisable(winId, -1);
         mbWinWait(winId);
-        mbObjMotionShiftSet(koopaModelId, 2, 0.0f, 12.0f,
-            0);
+        mbObjMotionShiftSet(koopaModelId, 2, 0.0f, 12.0f, 0);
         mbAudFXPlay(MSM_SE_GUIDE_KOOPA_EXIT);
         winId = mbWinCreate(2, LAST5_MESS_KOOPA_EXIT, 13);
         mbWinPlayerDisable(winId, -1);

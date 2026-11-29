@@ -69,8 +69,8 @@ void SlidingHisto_NewItem(TriggerLR *This, f32 LogE)
 f32 SlidingHisto_LowerQuantile(TriggerLR *This, f32 Quantile)
 {
     unsigned int *pHisto = This->pHisto;
-    u32 CumSum = 0;
-    u32 QuantThr;
+    unsigned int CumSum = 0;
+    unsigned int QuantThr;
 
     // The small bias makes a zero Quantile select the first occupied bin.
     QuantThr = (u32)ceilf((f32)(0.001 + Quantile * This->NbInHisto));

@@ -917,10 +917,10 @@ static void IsoWordTokenDpProcess(struct _BLOCK *_This, void *pInputs, int NbrIn
 }
 
 /* Orders isolated-word recognition results by score. */
-static int ScoreCompare(const void *elem1, const void *elem2)
+static int ScoreCompare(void *elem1, void *elem2)
 {
-    const struct _WORDRESULT *pElem1 = elem1;
-    const struct _WORDRESULT *pElem2 = elem2;
+    struct _WORDRESULT *pElem1 = elem1;
+    struct _WORDRESULT *pElem2 = elem2;
 
     if (pElem1->Score < pElem2->Score) {
         return -1;
@@ -982,7 +982,8 @@ static u32 GetNBest(struct _ISOWORDTOKENDP *This, u32 N)
         pFromP = pFromP < pWheel->pTail ? pFromP + 1 : pWheel->pHead;
     }
     if (FreeIx != 0) {
-        qsort(pResult, FreeIx, sizeof(*pResult), ScoreCompare);
+        qsort(pResult, FreeIx, sizeof(*pResult),
+              (int (*)(const void *, const void *))ScoreCompare);
     }
     return FreeIx;
 }
