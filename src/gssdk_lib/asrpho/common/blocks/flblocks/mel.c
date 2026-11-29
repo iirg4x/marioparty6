@@ -13,10 +13,10 @@
 /* Mel filter bank and the warp supplied by control 0x01. */
 typedef struct {
     struct _BLOCK BaseBlock; /* Scheduler-owned block header. */
-    u32 NbOutputBins;       /* Number of output bands. */
+    unsigned int NbOutputBins;       /* Number of output bands. */
     f32 **Weights;          /* Weights for each band's contiguous run of input bins. */
-    u32 *StartIdx;          /* First input bin for each band. */
-    u32 *Lengths;           /* Number of weighted input bins in each band. */
+    unsigned int *StartIdx;          /* First input bin for each band. */
+    unsigned int *Lengths;           /* Number of weighted input bins in each band. */
     f32 Warp;               /* Frequency warp used when computing the filter weights. */
 } MelBlock;
 
@@ -155,14 +155,14 @@ static u8 MelInitBands(MelBlock *This, f32 Warp)
         return 1;
     }
 
-    This->StartIdx = heap_Calloc(pTos->hHeap, This->NbOutputBins, sizeof(u32));
+    This->StartIdx = heap_Calloc(pTos->hHeap, This->NbOutputBins, sizeof(unsigned int));
     if (This->StartIdx == NULL) {
         _tosErrorLog(&This->BaseBlock.Object, 0x64);
         heap_Free(pTos->hHeap, This->Weights);
         return 1;
     }
 
-    This->Lengths = heap_Calloc(pTos->hHeap, This->NbOutputBins, sizeof(u32));
+    This->Lengths = heap_Calloc(pTos->hHeap, This->NbOutputBins, sizeof(unsigned int));
     if (This->Lengths == NULL) {
         _tosErrorLog(&This->BaseBlock.Object, 0x64);
         heap_Free(pTos->hHeap, This->Weights);

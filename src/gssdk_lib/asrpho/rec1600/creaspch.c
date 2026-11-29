@@ -11,27 +11,25 @@ static void putWordInDict_ForChinese(unsigned long ItemNodeID_Minus1, unsigned s
     unsigned long Item, unsigned long *pDictIndex, struct _DICTSTATE **ppState,
     const unsigned long *pSpeechUnitLex)
 {
-    struct _DICTSTATE *dictionaryCursor = *ppState;
-    u16 encodedCount = 0;
+    struct _DICTSTATE *pState = *ppState;
+    u16 Size = 0;
 
     if (ItemType == 0) {
-        dictionaryCursor++->StateIndex = (Item * 4) & 0xFFFC;
-        encodedCount = 1;
+        pState++->StateIndex = (Item * 4) & 0xFFFC;
+        Size = 1;
     } else {
-        const u8 *sourceBytes = (const u8 *)pSpeechUnitLex;
-        s32 *offsets = (s32 *)sourceBytes;
-        u16 *first = (u16 *)(sourceBytes + offsets[Item] * 2 + 4);
-        u16 *last = (u16 *)(sourceBytes + offsets[Item + 1] * 2);
-        for (; first < last; ++first) {
-            dictionaryCursor++->StateIndex = (*first * 4) & 0xFFFC;
-            ++encodedCount;
+        const u16 *pPhenom = (const u16 *)pSpeechUnitLex + pSpeechUnitLex[Item] + 2;
+        const u16 *pPhenomEnd = (const u16 *)pSpeechUnitLex + pSpeechUnitLex[Item + 1];
+        for (; pPhenom < pPhenomEnd; ++pPhenom) {
+            pState++->StateIndex = (*pPhenom * 4) & 0xFFFC;
+            ++Size;
         }
     }
-    dictionaryCursor[-1].StateIndex |= 1;
-    dictionaryCursor[0].StateIndex = ItemNodeID_Minus1;
-    dictionaryCursor[1].StateIndex = ItemNodeID_Minus1 >> 16;
-    *pDictIndex += encodedCount + 2;
-    *ppState = dictionaryCursor + 2;
+    pState[-1].StateIndex |= 1;
+    pState[0].StateIndex = ItemNodeID_Minus1;
+    pState[1].StateIndex = ItemNodeID_Minus1 >> 16;
+    *pDictIndex += Size + 2;
+    *ppState = pState + 2;
 }
 
 /* Finds the longest pronunciation available in the enabled Chinese word lists. */

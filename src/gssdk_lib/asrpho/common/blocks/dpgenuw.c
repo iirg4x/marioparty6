@@ -637,6 +637,9 @@ static u8 ControlDpGenUw(struct _BLOCK *_This, u8 ControlId, u32 CParam1, u32 CP
 {
     _DPGENUW *block = (_DPGENUW *) _This;
 
+    u16 *ActiveDist;
+    u8 *ActiveBoolDist;
+
     switch (ControlId) {
     case 4:
         block->BaseBlock.Process = IdleDpGenUwProcess;
@@ -647,12 +650,10 @@ static u8 ControlDpGenUw(struct _BLOCK *_This, u8 ControlId, u32 CParam1, u32 CP
     case 3:
         InitViterbi(block);
         qQueueReset(block->ActDistQueue->pQ);
-        {
-            u16 *output = qEnQueueOne(block->ActDistQueue->pQ);
-
-            /* The startup packet puts flags after the full distance extent. */
-            block->MakeActiveDist(block, output, (u8 *) output + block->InQueue->Size);
-        }
+        ActiveDist = qEnQueueOne(block->ActDistQueue->pQ);
+        /* The startup packet puts flags after the full distance extent. */
+        ActiveBoolDist = (u8 *) ActiveDist + block->InQueue->Size;
+        block->MakeActiveDist(block, ActiveDist, ActiveBoolDist);
         block->BaseBlock.Process = DpGenUwProcess;
         break;
     case 5:

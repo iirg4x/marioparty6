@@ -12,9 +12,9 @@
 /* Transform coefficients and input and output frame lengths. */
 typedef struct {
     struct _BLOCK BaseBlock; /* Scheduler-owned block header. */
-    u32 nCep; /* Output cepstral coefficient count. */
-    u32 nLogPower; /* Input log-power band count. */
-    u32 FirstBand; /* First input band used by the transform. */
+    unsigned int nCep; /* Output cepstral coefficient count. */
+    unsigned int nLogPower; /* Input log-power band count. */
+    unsigned int FirstBand; /* First input band used by the transform. */
     f32 *pTransformer; /* Cosine transform weights with the lifter applied. */
     f32 Scale; /* Multiplier applied to each output coefficient. */
 } DCTLift;
@@ -77,7 +77,7 @@ static u8 ControlDCTLift(
 static unsigned char InitDCTLift(struct _BLOCK *_This)
 {
     DCTLift *This = (DCTLift *)_This;
-    u32 nCep;
+    unsigned int nCep;
     s32 HalfCycle;
     f32 *p;
     u32 j;

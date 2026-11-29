@@ -10,7 +10,7 @@
 /* Input count and vector width for the feature stream selector. */
 typedef struct {
     struct _BLOCK BaseBlock; /* Scheduler-owned block header. */
-    u32 NrInputs;           /* Number of feature inputs considered by the selector. */
+    unsigned int NrInputs;           /* Number of feature inputs considered by the selector. */
     u16 IODimension;        /* Width of the feature vector written to the output queue. */
 } GenderFilter;
 

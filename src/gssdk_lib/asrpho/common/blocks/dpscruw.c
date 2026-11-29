@@ -611,6 +611,9 @@ static u8 ControlDpScoreUw(struct _BLOCK *_This, u8 ControlId, u32 CParam1, u32 
 {
     _DPSCOREUW *block = (_DPSCOREUW *) _This;
 
+    u16 *ActiveDist;
+    u8 *ActiveBoolDist;
+
     switch (ControlId) {
     case 2:
         block->BaseBlock.Process = IdleDpScoreUwProcess;
@@ -619,12 +622,10 @@ static u8 ControlDpScoreUw(struct _BLOCK *_This, u8 ControlId, u32 CParam1, u32 
     case 1:
         InitViterbi(block);
         qQueueReset(block->ActDistQueue->pQ);
-        {
-            u16 *output = qEnQueueOne(block->ActDistQueue->pQ);
-
-            /* The startup packet puts flags after the full distance extent. */
-            block->MakeActiveDist(block, output, (u8 *) output + block->InQueue->Size);
-        }
+        ActiveDist = qEnQueueOne(block->ActDistQueue->pQ);
+        /* The startup packet puts flags after the full distance extent. */
+        ActiveBoolDist = (u8 *) ActiveDist + block->InQueue->Size;
+        block->MakeActiveDist(block, ActiveDist, ActiveBoolDist);
         block->BaseBlock.Process = DpScoreUwProcess;
         break;
     case 3:

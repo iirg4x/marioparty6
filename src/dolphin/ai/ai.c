@@ -270,7 +270,7 @@ static void __AIDHandler(s16 interrupt, OSContext *context)
 }
 
 // clang-format off
-asm void __AICallbackStackSwitch(register AIDCallback cb) {
+static asm void __AICallbackStackSwitch(register AIDCallback cb) {
   // Allocate stack frame
   fralloc
 

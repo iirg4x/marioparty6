@@ -9,7 +9,7 @@
 #include "game/board/main.h"
 #include "game/board/math.h"
 #include "game/board/masu.h"
-#include "game/board/object_data.h"
+#include "game/board/object.h"
 #include "game/board/player.h"
 #include "game/board/snpc.h"
 #include "game/board/status.h"
@@ -35,25 +35,6 @@ void mbGuideMotionShiftSet(OMOBJ *obj, s16 motNo, BOOL shiftF);
 void mbGuideMotionStop(OMOBJ *obj);
 BOOL mbGuideMotionCheck(OMOBJ *obj);
 int mbGuideSpeakerNoGet(void);
-
-MBMODELID mbObjCreate(int dataNum, const int *motFileTbl, BOOL animOffF);
-BOOL mbObjMotionEndCheck(int modelId);
-void mbObjMotionSet(int modelId, int motNo, u32 attr);
-void mbObjMotionShiftSet(int modelId, int motNo, float start, float end,
-    BOOL loopF);
-void mbObjMotionTimeSet(int modelId, float time);
-void mbObjMotionSpeedSet(int modelId, float speed);
-void mbObjPosSetV(MBMODELID modelId, const HuVecF *pos);
-void mbObjPosSet(int modelId, float x, float y, float z);
-void mbObjPosGet(int modelId, HuVecF *pos);
-void mbObjRotSet(int modelId, float rotX, float rotY, float rotZ);
-void mbObjScaleSet(MBMODELID modelId, float x, float y, float z);
-void mbObjLayerSet(int modelId, int layer);
-void mbObjAttrSet(MBMODELID modelId, u32 attr);
-void mbObjDispSet(int modelId, BOOL dispF);
-void mbObjKill(int modelId);
-void mbObjHookSet(MBMODELID modelId, char *objName, MBMODELID hookModelId);
-void mbObjHookReset(MBMODELID modelId);
 
 #define LAST5_COIN_NUM 40
 #define LAST5_COIN_SCATTER_RANGE (100.0f * 0.6f)
@@ -976,7 +957,7 @@ static void ev_Last5CapsuleAdd5(int playerNo, OMOBJ *rouletteObj,
 static void ev_Last5Koopa(playerNo, rouletteObj, modelId)
 int playerNo;
 OMOBJ *rouletteObj;
-MBMODELID modelId;
+int modelId;
 {
     HuVecF modelPos;
     HuVecF playerPos;

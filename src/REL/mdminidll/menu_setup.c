@@ -43,8 +43,6 @@ typedef struct MDMinidllAudioTable {
     s32 soundId[16]; /* Two sets of seven selection sounds, each followed by -1. */
 } MDMinidllAudioTable;
 
-extern s32 lbl_1_data_690;
-
 typedef struct MDMinidllSpriteLayoutEntry {
     /* Sprite group and member slots populated by the menu setup loop. */
     s16 groupIndex;
@@ -64,6 +62,7 @@ typedef struct MDMinidllSpriteLayoutEntry {
     f32 rotation;
 } MDMinidllSpriteLayoutEntry;
 
+/* Minigame lists used to decide which menu modes are available. */
 s16 lbl_1_data_0[23] = {
     601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 614, 615, 616, 618,
     619, 620, 621, 648, 650, -1
@@ -75,6 +74,8 @@ s16 lbl_1_data_5C[16] = {
 };
 s16 lbl_1_data_7C[12] = {601, 604, 606, 608, 615, 621, 648, 650, 646, 649, -1};
 s32 lbl_1_data_94 = -1;
+
+/* Sprite resource IDs, group sizes and initial member transforms. */
 s32 lbl_1_data_98[26] = {
     DATANUM(0x960000, 22), DATANUM(0x960000, 4), DATANUM(0x960000, 5),
     DATANUM(0x960000, 6), DATANUM(0x960000, 7), DATANUM(0x960000, 8),
@@ -176,9 +177,6 @@ void fn_1_0(HUWINID unusedWindow, u32 messageId, s16 soundIndex)
 }
 
 s16 lbl_1_data_6B6[6] = {0};
-
-
-/* Minigame lists used to decide which menu modes are available. */
 
 /* Mode availability checks the unlock records required by each menu mode. */
 s16 fn_1_1A4(s16 mode)
@@ -939,7 +937,6 @@ extern HUWINID lbl_1_bss_858[4];
 extern s16 lbl_1_data_82C[2];
 extern s32 lbl_1_data_830[3];
 
-/* Sprite resource IDs, group sizes and initial member transforms. */
 extern s16 lbl_1_bss_71C[27];
 extern s16 lbl_1_bss_752[9];
 extern ANIMDATA *lbl_1_bss_764[26];

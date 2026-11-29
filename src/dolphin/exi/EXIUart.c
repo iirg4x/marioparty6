@@ -126,7 +126,7 @@ u32 WriteUARTN(void *buf, unsigned long len)
     long xLen;
     char *ptr;
     BOOL locked;
-    u32 error;
+    int error;
 
     if (Enabled != EXI_MAGIC)
         return 2;

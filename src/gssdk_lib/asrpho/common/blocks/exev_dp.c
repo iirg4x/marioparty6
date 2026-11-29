@@ -212,20 +212,18 @@ static unsigned char ControlExtraEventDP(ExtraEventDP *This, unsigned char Contr
         /* This control ID is accepted without changing the extra-event scorer. */
         break;
     case 0x08: {
-        struct _DYNPROG_EXEV_CTXINFO *pCtx = (struct _DYNPROG_EXEV_CTXINFO *)CParam;
-
         FreeDynprog(This);
 
-        InitDynprogContext(This, pCtx);
+        InitDynprogContext(This, (struct _DYNPROG_EXEV_CTXINFO *)CParam);
         break;
     }
     case 0x06: {
-        struct _DISTCALCFUNCS *pCtx = (struct _DISTCALCFUNCS *)CParam;
+        struct _DISTCALCFUNCS *pFuncs = (struct _DISTCALCFUNCS *)CParam;
 
-        This->CalculateDistance = pCtx->CalculateDistance;
-        This->GetpCachedDistances_DISTBLK = pCtx->GetpCachedDistances;
-        This->GetDistanceOffset = pCtx->GetDistanceOffset;
-        This->pDistCalc = pCtx->pThis;
+        This->CalculateDistance = pFuncs->CalculateDistance;
+        This->GetpCachedDistances_DISTBLK = pFuncs->GetpCachedDistances;
+        This->GetDistanceOffset = pFuncs->GetDistanceOffset;
+        This->pDistCalc = pFuncs->pThis;
         break;
     }
     case 0xFF: {
