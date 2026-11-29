@@ -1067,7 +1067,7 @@ s16 mbCoinDispCreate(HuVecF *pos, int coinNum, int sign, BOOL playSe)
         0x10000000);
     omSetStatBit(displayObj, (1 << 8));
     coinDispOMObj[displaySlot] = displayObj;
-    displayWork = ((COINDISPWORK *)(&(displayObj->work[0])));
+    displayWork = ((COINDISPWORK *)&displayObj->work[0]);
     displayWork->killF = FALSE;
     if (coinNum != 0) {
         displayWork->sign = (coinNum < 0) ? 1 : 0;
@@ -1113,7 +1113,7 @@ static void CoinDispCreate(OMOBJ *displayObj, int coinNum)
     int modelSlot;
     int digit;
     int digitPlace;
-    COINDISPWORK *displayWork = ((COINDISPWORK *)(&(displayObj->work[0])));
+    COINDISPWORK *displayWork = ((COINDISPWORK *)&displayObj->work[0]);
     COINDISPMODEL *digitModel = displayObj->data;
     BOOL showLeadingDigits = FALSE;
     float displayMotionTime;
@@ -1159,7 +1159,7 @@ static void CoinDispCreate(OMOBJ *displayObj, int coinNum)
 /* Per-frame object callback: process its animation mode or remove a killed display. */
 static void CoinDispOMExec(OMOBJ *obj)
 {
-    COINDISPWORK *displayWork = ((COINDISPWORK *)(&(obj->work[0])));
+    COINDISPWORK *displayWork = ((COINDISPWORK *)&obj->work[0]);
 
     if (displayWork->killF || mbExitCheck()) {
         CoinDispObjKill(obj);
@@ -1191,7 +1191,7 @@ static void CoinDispOMExec(OMOBJ *obj)
  * preserved. */
 static void CoinDispObjUpdate(OMOBJ *displayObj)
 {
-    COINDISPWORK *displayWork = ((COINDISPWORK *)(&(displayObj->work[0])));
+    COINDISPWORK *displayWork = ((COINDISPWORK *)&displayObj->work[0]);
     COINDISPMODEL *displayModel = displayObj->data;
     HuVecF worldPos;
     HuVecF transformVec;
@@ -1232,7 +1232,7 @@ static void CoinDispObjUpdate(OMOBJ *displayObj)
 /* During the appear mode, the display callback grows and spins the coin before revealing digits. */
 static void CoinDispOn(OMOBJ *displayObj)
 {
-    COINDISPWORK *displayWork = ((COINDISPWORK *)(&(displayObj->work[0])));
+    COINDISPWORK *displayWork = ((COINDISPWORK *)&displayObj->work[0]);
     COINDISPMODEL *displayModel = displayObj->data;
     float appearanceWeight;
     float modelScale;
@@ -1264,7 +1264,7 @@ static void CoinDispOn(OMOBJ *displayObj)
  * pause. */
 static void CoinDispMain(OMOBJ *displayObj)
 {
-    COINDISPWORK *displayWork = ((COINDISPWORK *)(&(displayObj->work[0])));
+    COINDISPWORK *displayWork = ((COINDISPWORK *)&displayObj->work[0]);
     COINDISPMODEL *displayModel = displayObj->data;
     float spreadProgress = (float)displayWork->time / displayWork->maxTime;
     float slotOffsetX = -0.5f * ((displayWork->modelNum - 1) * 120.00001f);
@@ -1298,7 +1298,7 @@ static void CoinDispMain(OMOBJ *displayObj)
 /* During the exit mode, the display callback raises gains or lowers losses while fading them. */
 static void CoinDispOff(OMOBJ *displayObj)
 {
-    COINDISPWORK *displayWork = ((COINDISPWORK *)(&(displayObj->work[0])));
+    COINDISPWORK *displayWork = ((COINDISPWORK *)&displayObj->work[0]);
     COINDISPMODEL *displayModel = displayObj->data;
     float exitProgress = (float)displayWork->time / displayWork->maxTime;
     float fadeAngle;
@@ -1337,7 +1337,7 @@ static void CoinDispOff(OMOBJ *displayObj)
 /* Release every coin model owned by a floating-total object. */
 static void CoinDispObjKill(OMOBJ *obj)
 {
-    COINDISPWORK *work = ((COINDISPWORK *)(&(obj->work[0])));
+    COINDISPWORK *work = ((COINDISPWORK *)&obj->work[0]);
     int i;
 
     for (i = 0; i < work->modelNum; i++) {
@@ -1355,7 +1355,7 @@ void mbCoinDispKill(s16 no)
         return;
     }
     if (coinDispOMObj[no]) {
-        ((COINDISPWORK *)(&(coinDispOMObj[no]->work[0])))->killF = TRUE;
+        ((COINDISPWORK *)&coinDispOMObj[no]->work[0])->killF = TRUE;
     }
 }
 
@@ -1366,7 +1366,7 @@ BOOL mbCoinDispKillCheck(s16 no)
         return TRUE;
     }
     if (coinDispOMObj[no]) {
-        COINDISPWORK *work = ((COINDISPWORK *)(&(coinDispOMObj[no]->work[0])));
+        COINDISPWORK *work = ((COINDISPWORK *)&coinDispOMObj[no]->work[0]);
 
         return FALSE;
     }

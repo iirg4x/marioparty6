@@ -312,9 +312,9 @@ void mbPlayerInit(BOOL noEventF)
         playerWorkP->colObj =
             fn_8003AB38(mbObjMan, PLAYER_OBJ_PRIORITY, 0, 0, -1,
                 PlayerColOMExec);
-        ((PLAYERCOLWORK *)(&(playerWorkP->colObj->work[0])))->playerNo = playerIndex;
-        ((PLAYERCOLWORK *)(&(playerWorkP->colObj->work[0])))->resyncF = TRUE;
-        ((PLAYERCOLWORK *)(&(playerWorkP->colObj->work[0])))->masuIdNext =
+        ((PLAYERCOLWORK *)&playerWorkP->colObj->work[0])->playerNo = playerIndex;
+        ((PLAYERCOLWORK *)&playerWorkP->colObj->work[0])->resyncF = TRUE;
+        ((PLAYERCOLWORK *)&playerWorkP->colObj->work[0])->masuIdNext =
             lbl_80265750[playerIndex].masuId;
         mbPlayerMatClone(playerIndex);
         playerWorkP->motNo = 1;
@@ -977,7 +977,7 @@ void mbPlayerMoveMain(int playerNo, HuVecF *srcPos, HuVecF *dstPos, u32 motNo,
     BOOL setAngle = FALSE;
     OMOBJ *objP = playerWork[playerNo].moveObj = fn_8003AB38(mbObjMan,
         PLAYER_OBJ_PRIORITY, 0, 0, -1, PlayerMoveOMExec);
-    PLAYERMOVEWORK *workP = ((PLAYERMOVEWORK *)(&(objP->work[0])));
+    PLAYERMOVEWORK *workP = ((PLAYERMOVEWORK *)&objP->work[0]);
     int mode;
     HuVecF moveDir;
     HuVecF playerRot;
@@ -1105,7 +1105,7 @@ void mbPlayerMoveMain(int playerNo, HuVecF *srcPos, HuVecF *dstPos, u32 motNo,
 // Object update callback that interpolates movement and raises the jump arc when needed.
 static void PlayerMoveOMExec(OMOBJ *objP)
 {
-    PLAYERMOVEWORK *workP = ((PLAYERMOVEWORK *)(&(objP->work[0])));
+    PLAYERMOVEWORK *workP = ((PLAYERMOVEWORK *)&objP->work[0]);
     float weight;
 
     if (mbExitCheck() || workP->stopUpdateF) {
@@ -1212,7 +1212,7 @@ void mbPlayerRotateStart(int playerNo, s16 endAngle, s16 maxTime)
         playerWork[playerNo].rotateObj = objP = fn_8003AB38(mbObjMan,
             PLAYER_OBJ_PRIORITY, 0, 0, -1, PlayerRotateOMExec);
     }
-    workP = ((PLAYERROTATEWORK *)(&(objP->work[0])));
+    workP = ((PLAYERROTATEWORK *)&objP->work[0]);
     workP->stopUpdateF = FALSE;
     workP->totalFrames = maxTime;
     workP->playerNo = playerNo;
@@ -1245,7 +1245,7 @@ void mbPlayerRotateStart(int playerNo, s16 endAngle, s16 maxTime)
 // Rotation-object update callback that eases the player's yaw to its requested angle.
 static void PlayerRotateOMExec(OMOBJ *objP)
 {
-    PLAYERROTATEWORK *workP = ((PLAYERROTATEWORK *)(&(objP->work[0])));
+    PLAYERROTATEWORK *workP = ((PLAYERROTATEWORK *)&objP->work[0]);
     float rotY;
     float angle;
     float weight;
@@ -1334,7 +1334,7 @@ void mbMoveNumCreateColor(int playerNo, BOOL carF, int color)
     playerWork[playerNo].moveNumObj = objP = fn_8003AB38(mbObjMan,
         PLAYER_MOVE_NUM_OBJ_PRIORITY, 20, 0, -1, MoveNumOMExec);
     omSetStatBit(objP, (1 << 8));
-    workP = ((MOVENUMWORK *)(&(objP->work[0])));
+    workP = ((MOVENUMWORK *)&objP->work[0]);
     workP->dispF = TRUE;
     workP->killF = FALSE;
     workP->playerNo = playerNo;
@@ -1377,7 +1377,7 @@ void mbMoveNumCreate(int playerNo, BOOL carF)
 static void MoveNumOMExec(OMOBJ *objP)
 {
     int digitNum = 0;
-    MOVENUMWORK *workP = ((MOVENUMWORK *)(&(objP->work[0])));
+    MOVENUMWORK *workP = ((MOVENUMWORK *)&objP->work[0]);
     HU3D_CAMERA *cameraP = &Hu3DCamera[0];
     HU3D_CAMERA *camera2P = &Hu3DCamera[2];
     int i;
@@ -1457,7 +1457,7 @@ void mbMoveNumKill(int playerNo)
 {
     if (playerWork[playerNo].moveNumObj) {
         MOVENUMWORK *workP =
-            ((MOVENUMWORK *)(&(playerWork[playerNo].moveNumObj->work[0])));
+            ((MOVENUMWORK *)&playerWork[playerNo].moveNumObj->work[0]);
 
         workP->killF = TRUE;
     }
@@ -1468,7 +1468,7 @@ void mbMoveNumDispSet(int playerNo, BOOL dispF)
 {
     if (playerWork[playerNo].moveNumObj) {
         MOVENUMWORK *workP =
-            ((MOVENUMWORK *)(&(playerWork[playerNo].moveNumObj->work[0])));
+            ((MOVENUMWORK *)&playerWork[playerNo].moveNumObj->work[0]);
 
         workP->dispF = dispF;
     }
@@ -1495,9 +1495,9 @@ void mbev_PlayerColMasuAllSet(int *masuIdFix, BOOL snapF)
             if (lbl_80265750[i].masuId == 0) {
                 continue;
             }
-            ((PLAYERCOLWORK *)(&(playerWork[i].colObj->work[0])))->masuIdNext =
+            ((PLAYERCOLWORK *)&playerWork[i].colObj->work[0])->masuIdNext =
                 lbl_80265750[i].masuIdNext;
-            if (((PLAYERCOLWORK *)(&(playerWork[i].colObj->work[0])))->notRestF) {
+            if (((PLAYERCOLWORK *)&playerWork[i].colObj->work[0])->notRestF) {
                 continue;
             }
         }
@@ -1507,7 +1507,7 @@ void mbev_PlayerColMasuAllSet(int *masuIdFix, BOOL snapF)
             continue;
         }
         if (playerWork[i].colObj) {
-            if (!((PLAYERCOLWORK *)(&(playerWork[i].colObj->work[0])))->snapF) {
+            if (!((PLAYERCOLWORK *)&playerWork[i].colObj->work[0])->snapF) {
                 continue;
             }
         }
@@ -1532,9 +1532,9 @@ void mbev_PlayerColMasuAllSet(int *masuIdFix, BOOL snapF)
             mbMasuCornerRotPosGet(masuId, cornerNo - 1, &pos);
         }
         {
-            circleF = ((PLAYERCOLWORK *)(&(playerWork[i].colObj->work[0])))->circleF;
+            circleF = ((PLAYERCOLWORK *)&playerWork[i].colObj->work[0])->circleF;
 
-            ((PLAYERCOLWORK *)(&(playerWork[i].colObj->work[0])))->circleF = FALSE;
+            ((PLAYERCOLWORK *)&playerWork[i].colObj->work[0])->circleF = FALSE;
             if (snapF) {
                 mbPlayerPosSetV(i, &pos);
                 PlayerColCornerSnap(i, masuId, cornerNo);
@@ -1600,8 +1600,8 @@ void mbev_PlayerColMasu(int playerNo, int masuId, BOOL snapF)
             mbMasuPosGet(masuId, &pos);
         }
         circleF =
-            ((PLAYERCOLWORK *)(&(playerWork[i].colObj->work[0])))->circleF;
-        ((PLAYERCOLWORK *)(&(playerWork[i].colObj->work[0])))->circleF = FALSE;
+            ((PLAYERCOLWORK *)&playerWork[i].colObj->work[0])->circleF;
+        ((PLAYERCOLWORK *)&playerWork[i].colObj->work[0])->circleF = FALSE;
         if (snapF) {
             mbPlayerPosSetV(i, &pos);
             PlayerColCornerSnap(i, masuId, cornerNo);
@@ -1635,8 +1635,8 @@ void mbev_PlayerColCircleAdd(
                 continue;
             }
         }
-        ((PLAYERCOLWORK *)(&(playerWork[i].colObj->work[0])))->circleF = TRUE;
-        ((PLAYERCOLWORK *)(&(playerWork[i].colObj->work[0])))->radius = radius;
+        ((PLAYERCOLWORK *)&playerWork[i].colObj->work[0])->circleF = TRUE;
+        ((PLAYERCOLWORK *)&playerWork[i].colObj->work[0])->radius = radius;
         orderNo[num] = lbl_80265750[i].orderNo;
         if (playerNo == i) {
             // Put the requested player first before assigning the group's corners.
@@ -1704,10 +1704,10 @@ void mbev_PlayerColMasuAdd(int playerNo, int masuId, BOOL snapF)
             continue;
         }
         if (playerWork[i].colObj) {
-            ((PLAYERCOLWORK *)(&(playerWork[i].colObj->work[0])))->masuIdNext =
+            ((PLAYERCOLWORK *)&playerWork[i].colObj->work[0])->masuIdNext =
                 lbl_80265750[i].masuIdNext;
-            if (((PLAYERCOLWORK *)(&(playerWork[i].colObj->work[0])))->notRestF ||
-                !((PLAYERCOLWORK *)(&(playerWork[i].colObj->work[0])))->snapF) {
+            if (((PLAYERCOLWORK *)&playerWork[i].colObj->work[0])->notRestF ||
+                !((PLAYERCOLWORK *)&playerWork[i].colObj->work[0])->snapF) {
                 continue;
             }
         }
@@ -1728,8 +1728,8 @@ void mbev_PlayerColMasuAdd(int playerNo, int masuId, BOOL snapF)
             mbMasuPosGet(masuId, &pos);
         }
         circleF =
-            ((PLAYERCOLWORK *)(&(playerWork[i].colObj->work[0])))->circleF;
-        ((PLAYERCOLWORK *)(&(playerWork[i].colObj->work[0])))->circleF = FALSE;
+            ((PLAYERCOLWORK *)&playerWork[i].colObj->work[0])->circleF;
+        ((PLAYERCOLWORK *)&playerWork[i].colObj->work[0])->circleF = FALSE;
         if (snapF) {
             mbPlayerPosSetV(i, &pos);
             PlayerColCornerSnap(i, masuId, cornerNo);
@@ -1840,13 +1840,13 @@ static void PlayerColCornerSet(int playerNo, int masuIdNext)
         if (lbl_80265750[i].masuId == 0) {
             continue;
         }
-        ((PLAYERCOLWORK *)(&(playerWork[i].colObj->work[0])))->masuIdNext =
+        ((PLAYERCOLWORK *)&playerWork[i].colObj->work[0])->masuIdNext =
             lbl_80265750[i].masuIdNext;
         if (i == playerNo) {
             continue;
         }
-        if (((PLAYERCOLWORK *)(&(playerWork[i].colObj->work[0])))->notRestF ||
-            !((PLAYERCOLWORK *)(&(playerWork[i].colObj->work[0])))->snapF) {
+        if (((PLAYERCOLWORK *)&playerWork[i].colObj->work[0])->notRestF ||
+            !((PLAYERCOLWORK *)&playerWork[i].colObj->work[0])->snapF) {
             continue;
         }
         masuId = lbl_80265750[i].masuId;
@@ -1870,8 +1870,8 @@ static void PlayerColCornerSet(int playerNo, int masuIdNext)
             mbMasuCornerRotPosGet(masuId, cornerNo - 1, &pos);
         }
         circleF =
-            ((PLAYERCOLWORK *)(&(playerWork[i].colObj->work[0])))->circleF;
-        ((PLAYERCOLWORK *)(&(playerWork[i].colObj->work[0])))->circleF = FALSE;
+            ((PLAYERCOLWORK *)&playerWork[i].colObj->work[0])->circleF;
+        ((PLAYERCOLWORK *)&playerWork[i].colObj->work[0])->circleF = FALSE;
         if (cornerNo != mbPlayerMasuCornerGet(i) || circleF) {
             PlayerColInit(i, masuId, cornerNo);
         }
@@ -1885,7 +1885,7 @@ static void PlayerColCornerSnap(int playerNo, int masuId, int cornerNo)
 {
     MBPLAYERWORK *playerWorkP = mbPlayerWorkGet(playerNo);
     PLAYERCOLWORK *workP =
-        ((PLAYERCOLWORK *)(&(playerWorkP->colObj->work[0])));
+        ((PLAYERCOLWORK *)&playerWorkP->colObj->work[0]);
     Mtx masuMtx;
     Mtx masuMtxInv;
     HuVecF pos;
@@ -1913,7 +1913,7 @@ static void PlayerColInit(int playerNo, int masuId, int cornerNo)
 {
     MBPLAYERWORK *playerWorkP = mbPlayerWorkGet(playerNo);
     PLAYERCOLWORK *workP =
-        ((PLAYERCOLWORK *)(&(playerWorkP->colObj->work[0])));
+        ((PLAYERCOLWORK *)&playerWorkP->colObj->work[0]);
     Mtx masuMtx;
     Mtx masuMtxInv;
     HuVecF posPlayer;
@@ -1962,7 +1962,7 @@ BOOL mbPlayerColCheck(void)
 
     for (i = 0; i < 4; i++) {
         PLAYERCOLWORK *workP =
-            ((PLAYERCOLWORK *)(&(playerWork[i].colObj->work[0])));
+            ((PLAYERCOLWORK *)&playerWork[i].colObj->work[0]);
 
         if (workP->state) {
             return FALSE;
@@ -1992,7 +1992,7 @@ void mbev_PlayerColReserve(int playerNo, int masuId, BOOL snapF)
 // Installed as the callback for the player's collision object.
 static void PlayerColOMExec(OMOBJ *obj)
 {
-    PLAYERCOLWORK *workP = ((PLAYERCOLWORK *)(&(obj->work[0])));
+    PLAYERCOLWORK *workP = ((PLAYERCOLWORK *)&obj->work[0]);
     int playerNo = workP->playerNo;
     MBPLAYERWORK *playerWorkP = mbPlayerWorkGet(playerNo);
     Mtx masuMtx;
@@ -2129,7 +2129,7 @@ void mbev_PlayerColSet(int playerNo, int masuId)
         }
         mbPlayerPosSetV(i, &pos);
         playerWorkP = mbPlayerWorkGet(i);
-        workP = ((PLAYERCOLWORK *)(&(playerWorkP->colObj->work[0])));
+        workP = ((PLAYERCOLWORK *)&playerWorkP->colObj->work[0]);
         if (!workP->snapF) {
             continue;
         }
@@ -2159,7 +2159,7 @@ void mbPlayerColSnapSet(BOOL snapF)
     for (i = 0; i < 4; i++) {
         if (playerWork[i].colObj) {
             PLAYERCOLWORK *workP =
-                ((PLAYERCOLWORK *)(&(playerWork[i].colObj->work[0])));
+                ((PLAYERCOLWORK *)&playerWork[i].colObj->work[0]);
 
             workP->snapF = snap;
         }
@@ -2174,7 +2174,7 @@ void mbPlayerColSnapPlayerSet(int playerNo, BOOL snapF)
 
     if (playerWork[playerNo].colObj) {
         PLAYERCOLWORK *workP =
-            ((PLAYERCOLWORK *)(&(playerWork[playerNo].colObj->work[0])));
+            ((PLAYERCOLWORK *)&playerWork[playerNo].colObj->work[0]);
 
         workP->snapF = snap;
     }
@@ -2184,7 +2184,7 @@ void mbPlayerColSnapPlayerSet(int playerNo, BOOL snapF)
 BOOL mbPlayerColSnapGet(int playerNo)
 {
     PLAYERCOLWORK *workP =
-        ((PLAYERCOLWORK *)(&(playerWork[playerNo].colObj->work[0])));
+        ((PLAYERCOLWORK *)&playerWork[playerNo].colObj->work[0]);
 
     return workP->snapF;
 }
@@ -2196,7 +2196,7 @@ void mbPlayerColRestSet(int playerNo, BOOL restF)
 
     if (playerWork[playerNo].colObj) {
         PLAYERCOLWORK *workP =
-            ((PLAYERCOLWORK *)(&(playerWork[playerNo].colObj->work[0])));
+            ((PLAYERCOLWORK *)&playerWork[playerNo].colObj->work[0]);
 
         workP->notRestF = rest;
     }
@@ -2235,7 +2235,7 @@ void mbPlayerColOrderReset(void)
         BOOL restF = FALSE;
 
         if (playerWork[i].colObj) {
-            workP = ((PLAYERCOLWORK *)(&(playerWork[i].colObj->work[0])));
+            workP = ((PLAYERCOLWORK *)&playerWork[i].colObj->work[0]);
 
             workP->notRestF = restF;
         }
@@ -2398,7 +2398,7 @@ static void PlayerBiriQEffectSet(int playerNo, BOOL effectF);
 // Installed as the callback for the player's metal-effect object.
 static void PlayerMetalOMExec(OMOBJ *objP)
 {
-    PLAYERMETALWORK *workP = ((PLAYERMETALWORK *)(&(objP->work[0])));
+    PLAYERMETALWORK *workP = ((PLAYERMETALWORK *)&objP->work[0]);
     BOOL killF = FALSE;
     float weight;
 
@@ -2480,7 +2480,7 @@ void mbPlayerMetalSet(int playerNo, BOOL metalF)
             mbObjMetalColorSet(mbPlayerObjIDGet(playerNo),
                 metalShadowColor, metalHiliteColor);
         }
-        workP = ((PLAYERMETALWORK *)(&(objP->work[0])));
+        workP = ((PLAYERMETALWORK *)&objP->work[0]);
         workP->playerNo = playerNo;
         workP->fadeOutF = FALSE;
         workP->fadeInDoneF = FALSE;
@@ -2503,7 +2503,7 @@ static void PlayerMetalKill(int playerNo)
     OMOBJ *objP = playerWork[playerNo].metalObj;
 
     if (objP != NULL) {
-        PLAYERMETALWORK *workP = ((PLAYERMETALWORK *)(&(objP->work[0])));
+        PLAYERMETALWORK *workP = ((PLAYERMETALWORK *)&objP->work[0]);
 
         workP->killF = TRUE;
         playerWork[playerNo].metalObj = NULL;
@@ -2519,7 +2519,7 @@ void mbPlayerEffectSet(int playerNo, BOOL effectF)
     OMOBJ *objP = playerWork[playerNo].metalObj;
 
     if (objP) {
-        PLAYERMETALWORK *workP = ((PLAYERMETALWORK *)(&(objP->work[0])));
+        PLAYERMETALWORK *workP = ((PLAYERMETALWORK *)&objP->work[0]);
 
         workP->effectF = effectF;
     }
@@ -2666,7 +2666,7 @@ static float GetBiriQEffectRadius(
 // Creates the metal particles and groups player mesh vertices for their spawn points.
 static void MetalEffectCreate(OMOBJ *objP)
 {
-    PLAYERMETALWORK *workP = ((PLAYERMETALWORK *)(&(objP->work[0])));
+    PLAYERMETALWORK *workP = ((PLAYERMETALWORK *)&objP->work[0]);
     HSF_DATA *hsfP;
     HuVecF size;
     HuVecF min;
@@ -2811,7 +2811,7 @@ static void MetalEffectHook(
     HSF_OBJECT *objectP = NULL;
     OMOBJ *objP = particleP->hookData;
     int i;
-    PLAYERMETALWORK *workP = ((PLAYERMETALWORK *)(&(objP->work[0])));
+    PLAYERMETALWORK *workP = ((PLAYERMETALWORK *)&objP->work[0]);
     int objectNo = -1;
     HSF_DATA *hsfP;
     MBPARTICLEDATA *dataP;
@@ -2918,7 +2918,7 @@ static void MetalEffectHook(
 // Installed as the callback for the player's electric-effect object.
 static void PlayerBiriQOMExec(OMOBJ *objP)
 {
-    PLAYERBIRIQWORK *workP = ((PLAYERBIRIQWORK *)(&(objP->work[0])));
+    PLAYERBIRIQWORK *workP = ((PLAYERBIRIQWORK *)&objP->work[0]);
     BOOL killF = FALSE;
     BOOL dispF = TRUE;
 
@@ -3023,7 +3023,7 @@ void mbPlayerBiriQSet(int playerNo, BOOL biriQF)
             mbObjBiriQColorSet(
                 mbPlayerObjIDGet(playerNo), TRUE, 0.0f, color);
         }
-        workP = ((PLAYERBIRIQWORK *)(&(objP->work[0])));
+        workP = ((PLAYERBIRIQWORK *)&objP->work[0]);
         workP->playerNo = playerNo;
         workP->statusEndedF = FALSE;
         workP->initialFlashDoneF = FALSE;
@@ -3042,7 +3042,7 @@ static void PlayerBiriQFlashSet(int playerNo)
     OMOBJ *objP = playerWork[playerNo].biriQObj;
 
     if (objP != NULL) {
-        PLAYERBIRIQWORK *workP = ((PLAYERBIRIQWORK *)(&(objP->work[0])));
+        PLAYERBIRIQWORK *workP = ((PLAYERBIRIQWORK *)&objP->work[0]);
 
         workP->flashF = TRUE;
     }
@@ -3055,7 +3055,7 @@ static void PlayerBiriQKill(int playerNo)
     OMOBJ *objP = playerWork[playerNo].biriQObj;
 
     if (objP != NULL) {
-        PLAYERBIRIQWORK *workP = ((PLAYERBIRIQWORK *)(&(objP->work[0])));
+        PLAYERBIRIQWORK *workP = ((PLAYERBIRIQWORK *)&objP->work[0]);
 
         workP->killF = TRUE;
         playerWork[playerNo].biriQObj = NULL;
@@ -3077,7 +3077,7 @@ static void PlayerBiriQEffectSet(int playerNo, BOOL effectF)
     OMOBJ *objP = playerWork[playerNo].biriQObj;
 
     if (objP) {
-        PLAYERBIRIQWORK *workP = ((PLAYERBIRIQWORK *)(&(objP->work[0])));
+        PLAYERBIRIQWORK *workP = ((PLAYERBIRIQWORK *)&objP->work[0]);
 
         workP->effectF = effectF;
     }
@@ -3086,7 +3086,7 @@ static void PlayerBiriQEffectSet(int playerNo, BOOL effectF)
 // Creates the two electric particle layers around the player's mesh.
 static void BiriQEffectCreate(OMOBJ *objP)
 {
-    PLAYERBIRIQWORK *workP = ((PLAYERBIRIQWORK *)(&(objP->work[0])));
+    PLAYERBIRIQWORK *workP = ((PLAYERBIRIQWORK *)&objP->work[0]);
     MBPARTICLE *particleP;
     HU3D_MODELID modelId;
     HU3D_MODELID modelId2;
@@ -3149,7 +3149,7 @@ static void BiriQEffect1Hook(
     HSF_OBJECT *objectP = NULL;
     OMOBJ *objP = particleP->hookData;
     int i;
-    PLAYERBIRIQWORK *workP = ((PLAYERBIRIQWORK *)(&(objP->work[0])));
+    PLAYERBIRIQWORK *workP = ((PLAYERBIRIQWORK *)&objP->work[0]);
     int objectNo = -1;
     HSF_DATA *hsfP;
     MBPARTICLEDATA *dataP;

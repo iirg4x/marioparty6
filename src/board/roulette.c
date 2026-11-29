@@ -102,7 +102,7 @@ static BOOL RouletteCreate(int playerNo, int maxPlayer, BOOL capsuleF)
         return FALSE;
     }
     rouletteOMObj = fn_8003AB38(mbObjMan, 259, 0, 0, -1, RouletteOMExec);
-    rouletteWork = ((ROULETTE_WORK *)(&(rouletteOMObj->work[0])));
+    rouletteWork = ((ROULETTE_WORK *)&rouletteOMObj->work[0]);
     rouletteWork->killF = FALSE;
     rouletteWork->stopF = FALSE;
     rouletteWork->maxPlayer = maxPlayer;
@@ -162,7 +162,7 @@ void mbRouletteMaxSpeedSet(float speed)
 // Object-manager callback that advances the roulette states and deletes the object on exit.
 static void RouletteOMExec(OMOBJ *obj)
 {
-    ROULETTE_WORK *work = ((ROULETTE_WORK *)(&(obj->work[0])));
+    ROULETTE_WORK *work = ((ROULETTE_WORK *)&obj->work[0]);
     if(work->killF || mbExitCheck()) {
         RouletteKill();
         rouletteOMObj = NULL;
@@ -560,7 +560,7 @@ static int RoulettePadGet(ROULETTE_WORK *work)
     } else {
         pressedButtons = RouletteComPadGet(work);
         if(rouletteComValueF) {
-            ROULETTE_WORK *rouletteWork = ((ROULETTE_WORK *)(&(rouletteOMObj->work[0])));
+            ROULETTE_WORK *rouletteWork = ((ROULETTE_WORK *)&rouletteOMObj->work[0]);
             float angleStart;
             float angleEnd;
             float angle;

@@ -139,7 +139,7 @@ static void ev_Last5Koopa();
 // Draws one weighted effect and removes it from the current shuffle cycle.
 static inline void Last5RouletteResultSet(OMOBJ *obj)
 {
-    LAST5ROULETTEWORK *work = ((LAST5ROULETTEWORK *)(&(obj->work[0])));
+    LAST5ROULETTEWORK *work = ((LAST5ROULETTEWORK *)&obj->work[0]);
     s8 *resultTable = obj->data;
     int i;
     int index;
@@ -425,7 +425,7 @@ void mbev_Last5(void)
     }
 
     ev_Last5Dice(playerNo);
-    result = ((LAST5ROULETTEWORK *)(&(rouletteObj->work[0])))->result;
+    result = ((LAST5ROULETTEWORK *)&rouletteObj->work[0])->result;
     if (result != 3) {
         mbGuideMotionShiftSet(guideObj, 12, TRUE);
         winId = mbWinCreate(2, last5EffMesTbl[result] + messageOffset,
@@ -553,7 +553,7 @@ static OMOBJ *Last5RouletteCreate(int masuId)
     obj = fn_8003AB38(mbObjMan, LAST5_ROULETTE_PRIORITY,
         LAST5_ROULETTE_MODEL_NUM, 0, -1, Last5RouletteOMExec);
     omSetStatBit(obj, (1 << 8));
-    work = ((LAST5ROULETTEWORK *)(&(obj->work[0])));
+    work = ((LAST5ROULETTEWORK *)&obj->work[0]);
     memset(work, 0, sizeof(*work));
 
     for (i = 0; i < LAST5_ROULETTE_MODEL_NUM; i++) {
@@ -600,7 +600,7 @@ static OMOBJ *Last5RouletteCreate(int masuId)
 // Called by mbev_Last5 to request cleanup from the roulette object's next process callback.
 static void Last5RouletteKill(OMOBJ *obj)
 {
-    LAST5ROULETTEWORK *work = ((LAST5ROULETTEWORK *)(&(obj->work[0])));
+    LAST5ROULETTEWORK *work = ((LAST5ROULETTEWORK *)&obj->work[0]);
 
     work->killF = TRUE;
 }
@@ -608,7 +608,7 @@ static void Last5RouletteKill(OMOBJ *obj)
 // Object-manager callback installed by Last5RouletteCreate; animates results and frees the object.
 static void Last5RouletteOMExec(OMOBJ *obj)
 {
-    LAST5ROULETTEWORK *work = ((LAST5ROULETTEWORK *)(&(obj->work[0])));
+    LAST5ROULETTEWORK *work = ((LAST5ROULETTEWORK *)&obj->work[0]);
     int i;
 
     if (mbExitCheck() || work->killF) {
@@ -710,8 +710,8 @@ static void ev_Last5Dice(int playerNo)
     mbObjDispSet(obj->mdlId[1], FALSE);
     mbObjDispSet(obj->mdlId[2], TRUE);
     mbObjHookSet(obj->mdlId[0], "target", obj->mdlId[2]);
-    ((LAST5ROULETTEWORK *)(&(obj->work[0])))->rouletteF = TRUE;
-    ((LAST5ROULETTEWORK *)(&(obj->work[0])))->diceF = TRUE;
+    ((LAST5ROULETTEWORK *)&obj->work[0])->rouletteF = TRUE;
+    ((LAST5ROULETTEWORK *)&obj->work[0])->diceF = TRUE;
     mbDiceProcExec(playerNo, 6, NULL, NULL, TRUE, FALSE, NULL, 0);
     mbDiceMotHookSet(playerNo, ev_Last5SDiceMotHook);
     while (!mbDiceKillCheck(playerNo)) {
@@ -730,7 +730,7 @@ static void ev_Last5SDiceMotHook(int playerNo)
     i = 0;
     do {
         if (i++ == 27) {
-            ((LAST5ROULETTEWORK *)(&(last5RouletteOMObj->work[0])))->diceHitF = TRUE;
+            ((LAST5ROULETTEWORK *)&last5RouletteOMObj->work[0])->diceHitF = TRUE;
             mbDiceObjHit(playerNo);
         }
         HuPrcVSleep();
@@ -834,7 +834,7 @@ static void ev_Last5CapsuleAdd5(int playerNo, OMOBJ *rouletteObj,
     mbPlayerDispSet(playerNo, FALSE);
     {
         LAST5ROULETTEWORK *rouletteWork =
-            ((LAST5ROULETTEWORK *)(&(rouletteObj->work[0])));
+            ((LAST5ROULETTEWORK *)&rouletteObj->work[0]);
 
         mbObjDispSet(rouletteObj->mdlId[0], FALSE);
         if (rouletteWork->diceF) {
@@ -930,7 +930,7 @@ static void ev_Last5CapsuleAdd5(int playerNo, OMOBJ *rouletteObj,
     }
     mbPlayerDispSet(playerNo, TRUE);
     {
-        finalRouletteWork = ((LAST5ROULETTEWORK *)(&(rouletteObj->work[0])));
+        finalRouletteWork = ((LAST5ROULETTEWORK *)&rouletteObj->work[0]);
 
         mbObjDispSet(rouletteObj->mdlId[0], TRUE);
         if (finalRouletteWork->diceF) {
@@ -1029,7 +1029,7 @@ int modelId;
     mbPlayerPosResetAll();
     mbObjDispSet(modelId, FALSE);
     {
-        hideWork = ((LAST5ROULETTEWORK *)(&(rouletteObj->work[0])));
+        hideWork = ((LAST5ROULETTEWORK *)&rouletteObj->work[0]);
 
         mbObjDispSet(rouletteObj->mdlId[0], FALSE);
         if (hideWork->diceF) {
@@ -1096,7 +1096,7 @@ int modelId;
     mbPlayerPosSetV(playerNo, &playerPos);
     mbObjDispSet(modelId, TRUE);
     {
-        showWork = ((LAST5ROULETTEWORK *)(&(rouletteObj->work[0])));
+        showWork = ((LAST5ROULETTEWORK *)&rouletteObj->work[0]);
 
         mbObjDispSet(rouletteObj->mdlId[0], TRUE);
         if (showWork->diceF) {
