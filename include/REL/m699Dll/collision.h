@@ -7,22 +7,27 @@
 
 extern OMOBJ *lbl_1_bss_A68;
 
-/* Actor payload beginning at record offset 0x24. */
-typedef struct M699CollisionActor {
-    void (*callback)(void *self, void *other);
+/* Position, velocity, and collision bounds of a registered actor. */
+typedef struct M699CollisionActorMotion {
     Vec *position;
     Vec *velocity;
     Vec savedPosition;
     Vec extent;
     f32 collisionScale;
-    s32 ready;
+} M699CollisionActorMotion;
+
+/* Actor payload beginning at record offset 0x24. */
+typedef struct M699CollisionActor {
+    void (*callback)(void *self, void *other);
+    M699CollisionActorMotion motion;
+    s32 unk28; /* The game's code never reads this field. */
     u8 unknown_02C[4]; /* No code names this field. */
     f32 positiveExtent[3];
     f32 negativeExtent[3];
 } M699CollisionActor;
 
-/* The state at +0x10 selects the actor or volume payload at +0x24. */
-typedef struct M699CollisionRecord {
+/* The record state selects the actor or volume payload. */
+typedef struct M699CollisionHeader {
     u32 flags;
     u32 mask;
     u32 mode;
@@ -30,8 +35,19 @@ typedef struct M699CollisionRecord {
     s32 state;
     void *identity;
     void *excludedIdentity;
-    void (*update)(s32 id);
-    s32 status;
+    OMOBJ_FUNC update;
+    s32 unk20; /* The game's code never reads this field. */
+} M699CollisionHeader;
+
+typedef struct M699CollisionCircle {
+    Vec *position;
+    f32 radius;
+    f32 extraRadius;
+    s32 collisionState;
+} M699CollisionCircle;
+
+typedef struct M699CollisionRecord {
+    M699CollisionHeader header;
     union {
         M699CollisionActor actor;
         struct {
@@ -44,12 +60,7 @@ typedef struct M699CollisionRecord {
             f32 radiusZ;
             s32 direction;
         } ellipse;
-        struct {
-            Vec *position;
-            f32 radius;
-            f32 extraRadius;
-            s32 collisionState;
-        } circle;
+        M699CollisionCircle circle;
     } shape;
 } M699CollisionRecord;
 

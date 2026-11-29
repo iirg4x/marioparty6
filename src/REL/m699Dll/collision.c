@@ -39,6 +39,7 @@ typedef struct M699PointerSlots {
     void *values[40];
 } M699PointerSlots;
 
+/* Checks whether an actor position has a non-finite coordinate. */
 static inline s32 M699CollisionPositionInvalid(Vec *position)
 {
     return isnan(position->x) || isinf(position->x) ||
@@ -46,13 +47,14 @@ static inline s32 M699CollisionPositionInvalid(Vec *position)
         isnan(position->z) || isinf(position->z);
 }
 
+/* Processes contacts among the objects registered with the collision manager. */
 void fn_1_1B780(OMOBJ *obj)
 {
     M699PointerSlots *work;
     M699CollisionRecord *first;
     M699CollisionRecord *second;
-    M699CollisionRecord *firstHeader;
-    M699CollisionRecord *secondHeader;
+    M699CollisionHeader *firstHeader;
+    M699CollisionHeader *secondHeader;
     M699CollisionRecord *positionNode;
     Vec *position;
     s32 i;
@@ -61,15 +63,15 @@ void fn_1_1B780(OMOBJ *obj)
     work = obj->data;
     for (i = 0; i < 20; i++) {
         first = work->values[i];
-        if (first != NULL && first->state == 0) {
-            first->shape.actor.ready = 0;
+        if (first != NULL && first->header.state == 0) {
+            first->shape.actor.unk28 = 0;
         }
     }
     for (j = 0; j < 20; j++) {
         second = (&work->values[20])[j];
         if (second != NULL) {
-            secondHeader = second;
-            secondHeader->status = 0;
+            secondHeader = &second->header;
+            secondHeader->unk20 = 0;
         }
     }
 
@@ -78,7 +80,7 @@ void fn_1_1B780(OMOBJ *obj)
         if (first == NULL) {
             continue;
         }
-        firstHeader = first;
+        firstHeader = &first->header;
         if ((firstHeader->flags & 1) == 0 || firstHeader->state != 0) {
             continue;
         }
@@ -88,7 +90,7 @@ void fn_1_1B780(OMOBJ *obj)
                 if (second == NULL) {
                     continue;
                 }
-                secondHeader = second;
+                secondHeader = &second->header;
                 if ((secondHeader->flags & 1) == 0) {
                     continue;
                 }
@@ -111,7 +113,7 @@ void fn_1_1B780(OMOBJ *obj)
                     if (second == NULL) {
                         continue;
                     }
-                    secondHeader = second;
+                    secondHeader = &second->header;
                     if ((secondHeader->flags & 1) == 0) {
                         continue;
                     }
@@ -128,27 +130,27 @@ void fn_1_1B780(OMOBJ *obj)
                         switch (secondHeader->state) {
                         case 10:
                             if (fn_1_1C280(first, second) != 0) {
-                                secondHeader->status = 1;
+                                secondHeader->unk20 = 1;
                             }
                             break;
                         case 11:
                             if (fn_1_1C4D4(first, second) != 0) {
-                                secondHeader->status = 1;
+                                secondHeader->unk20 = 1;
                             }
                             break;
                         case 12:
                             if (fn_1_1CA4C(first, second) != 0) {
-                                secondHeader->status = 1;
+                                secondHeader->unk20 = 1;
                             }
                             break;
                         case 13:
                             if (fn_1_1CD80(first, second) != 0) {
-                                secondHeader->status = 1;
+                                secondHeader->unk20 = 1;
                             }
                             break;
                         case 14:
                             if (fn_1_1CE08(first, second) != 0) {
-                                secondHeader->status = 1;
+                                secondHeader->unk20 = 1;
                             }
                             break;
                         }
@@ -163,26 +165,29 @@ void fn_1_1B780(OMOBJ *obj)
         if (first == NULL) {
             continue;
         }
-        firstHeader = first;
+        firstHeader = &first->header;
         {
             if (firstHeader->state == 0) {
                 positionNode = first;
-                position = positionNode->shape.actor.position;
+                position = positionNode->shape.actor.motion.position;
                 if (M699CollisionPositionInvalid(position)) {
-                    *positionNode->shape.actor.position = positionNode->shape.actor.savedPosition;
+                    *positionNode->shape.actor.motion.position =
+                        positionNode->shape.actor.motion.savedPosition;
                 }
             }
             if (firstHeader->update != NULL) {
-                firstHeader->update((s32)firstHeader->identity);
+                firstHeader->update(firstHeader->identity);
             }
             if (firstHeader->state == 0) {
                 positionNode = first;
-                positionNode->shape.actor.savedPosition = *positionNode->shape.actor.position;
+                positionNode->shape.actor.motion.savedPosition =
+                    *positionNode->shape.actor.motion.position;
             }
         }
     }
 }
 
+/* Separates overlapping actors horizontally and invokes their contact callbacks. */
 s32 fn_1_1BED0(M699CollisionRecord *first, M699CollisionRecord *second)
 {
     Vec *firstPosition;
@@ -195,13 +200,13 @@ s32 fn_1_1BED0(M699CollisionRecord *first, M699CollisionRecord *second)
     f32 xDirection;
     f32 zDirection;
 
-    firstPosition = first->shape.actor.position;
-    secondPosition = second->shape.actor.position;
+    firstPosition = first->shape.actor.motion.position;
+    secondPosition = second->shape.actor.motion.position;
     x = secondPosition->x - firstPosition->x;
     y = secondPosition->y - firstPosition->y;
     z = secondPosition->z - firstPosition->z;
     distance = sqrtf((z * z) + ((x * x) + (y * y)));
-    reach = first->shape.actor.extent.x + second->shape.actor.extent.x;
+    reach = first->shape.actor.motion.extent.x + second->shape.actor.motion.extent.x;
     if (reach > distance) {
         if (0.0 == distance) {
             xDirection = 0.0f;
@@ -210,13 +215,15 @@ s32 fn_1_1BED0(M699CollisionRecord *first, M699CollisionRecord *second)
             xDirection = x / distance;
             zDirection = z / distance;
         }
-        if ((0.0 != first->shape.actor.collisionScale) || (0.0 == second->shape.actor.collisionScale)) {
-            first->shape.actor.position->x += x - (xDirection * reach);
-            first->shape.actor.position->z += z - (zDirection * reach);
+        if ((0.0 != first->shape.actor.motion.collisionScale) ||
+            (0.0 == second->shape.actor.motion.collisionScale)) {
+            first->shape.actor.motion.position->x += x - (xDirection * reach);
+            first->shape.actor.motion.position->z += z - (zDirection * reach);
         }
-        if ((0.0 != second->shape.actor.collisionScale) || (0.0 == first->shape.actor.collisionScale)) {
-            second->shape.actor.position->x += -x + (xDirection * reach);
-            second->shape.actor.position->z += -z + (zDirection * reach);
+        if ((0.0 != second->shape.actor.motion.collisionScale) ||
+            (0.0 == first->shape.actor.motion.collisionScale)) {
+            second->shape.actor.motion.position->x += -x + (xDirection * reach);
+            second->shape.actor.motion.position->z += -z + (zDirection * reach);
         }
         if (first->shape.actor.callback != NULL) {
             first->shape.actor.callback(first, second);
@@ -229,6 +236,7 @@ s32 fn_1_1BED0(M699CollisionRecord *first, M699CollisionRecord *second)
     return 0;
 }
 
+/* Pushes the actor to the volume's perimeter when their height ranges allow contact. */
 s32 fn_1_1C280(M699CollisionRecord *actor, M699CollisionRecord *volume)
 {
     Vec *actorPosition;
@@ -238,15 +246,16 @@ s32 fn_1_1C280(M699CollisionRecord *actor, M699CollisionRecord *volume)
     f32 distance;
     f32 reach;
 
-    actorPosition = actor->shape.actor.position;
+    actorPosition = actor->shape.actor.motion.position;
     volumePosition = &volume->shape.box.minimum;
-    if (!((actorPosition->y - actor->shape.actor.extent.x) < volumePosition->y) &&
-        !((actorPosition->y + actor->shape.actor.extent.x) > (volumePosition->y + volume->shape.box.maximum.y))) {
+    if (!((actorPosition->y - actor->shape.actor.motion.extent.x) < volumePosition->y) &&
+        !((actorPosition->y + actor->shape.actor.motion.extent.x) >
+          (volumePosition->y + volume->shape.box.maximum.y))) {
         xDistance = actorPosition->x - volumePosition->x;
         zDistance = actorPosition->z - volumePosition->z;
         distance = sqrtf((xDistance * xDistance) + (zDistance * zDistance));
 
-        reach = actor->shape.actor.extent.x + volume->shape.box.maximum.x;
+        reach = actor->shape.actor.motion.extent.x + volume->shape.box.maximum.x;
         if (!(distance > reach)) {
             if (0.0 == distance) {
                 xDistance = 0.0f;
@@ -263,6 +272,7 @@ s32 fn_1_1C280(M699CollisionRecord *actor, M699CollisionRecord *volume)
     return 0;
 }
 
+/* Projects the actor onto an ellipse when it crosses the configured side of its boundary. */
 s32 fn_1_1C4D4(M699CollisionRecord *motion, M699CollisionRecord *settings)
 {
     f32 radius;
@@ -272,14 +282,14 @@ s32 fn_1_1C4D4(M699CollisionRecord *motion, M699CollisionRecord *settings)
     f32 angle;
 
     radius = settings->shape.ellipse.radiusZ / settings->shape.ellipse.radiusX;
-    x = radius * (motion->shape.actor.position->x - settings->shape.ellipse.center.x);
-    z = motion->shape.actor.position->z - settings->shape.ellipse.center.z;
+    x = radius * (motion->shape.actor.motion.position->x - settings->shape.ellipse.center.x);
+    z = motion->shape.actor.motion.position->z - settings->shape.ellipse.center.z;
     distance = sqrtf(x * x + z * z);
     if (((settings->shape.ellipse.direction != 0) && (distance > settings->shape.ellipse.radiusZ)) || ((settings->shape.ellipse.direction == 0) && (distance < settings->shape.ellipse.radiusZ))) {
         angle = (f32)(180.0 * (atan2((f64)x, (f64)z) / M_PI));
-        motion->shape.actor.position->x = settings->shape.ellipse.center.x +
+        motion->shape.actor.motion.position->x = settings->shape.ellipse.center.x +
             settings->shape.ellipse.radiusX * sin((M_PI * (f64)angle) / 180.0);
-        motion->shape.actor.position->z = settings->shape.ellipse.center.z +
+        motion->shape.actor.motion.position->z = settings->shape.ellipse.center.z +
             settings->shape.ellipse.radiusZ * cos((M_PI * (f64)angle) / 180.0);
         if (motion->shape.actor.callback != NULL) {
             motion->shape.actor.callback(motion, settings);
@@ -289,6 +299,7 @@ s32 fn_1_1C4D4(M699CollisionRecord *motion, M699CollisionRecord *settings)
     return 0;
 }
 
+/* Tests the actor's movement against the box bounds on all three axes. */
 s32 fn_1_1C7C0(M699CollisionRecord *work, M699CollisionRecord *bounds)
 {
     s32 axis;
@@ -307,18 +318,18 @@ s32 fn_1_1C7C0(M699CollisionRecord *work, M699CollisionRecord *bounds)
     f32 *minimumValues;
     f32 *maximumValues;
 
-    axisPositions = &work->shape.actor.position->x;
-    positionCoordinates = &work->shape.actor.savedPosition.x;
+    axisPositions = &work->shape.actor.motion.position->x;
+    positionCoordinates = &work->shape.actor.motion.savedPosition.x;
     positiveExtentValues = work->shape.actor.positiveExtent;
     negativeExtentValues = work->shape.actor.negativeExtent;
     minimumValues = &bounds->shape.box.minimum.x;
     maximumValues = &bounds->shape.box.maximum.x;
-    positiveExtentValues[0] = work->shape.actor.extent.x;
-    positiveExtentValues[1] = work->shape.actor.extent.z;
-    positiveExtentValues[2] = work->shape.actor.extent.x;
-    negativeExtentValues[0] = -work->shape.actor.extent.x;
-    negativeExtentValues[1] = work->shape.actor.extent.y;
-    negativeExtentValues[2] = -work->shape.actor.extent.x;
+    positiveExtentValues[0] = work->shape.actor.motion.extent.x;
+    positiveExtentValues[1] = work->shape.actor.motion.extent.z;
+    positiveExtentValues[2] = work->shape.actor.motion.extent.x;
+    negativeExtentValues[0] = -work->shape.actor.motion.extent.x;
+    negativeExtentValues[1] = work->shape.actor.motion.extent.y;
+    negativeExtentValues[2] = -work->shape.actor.motion.extent.x;
     for (axis = 0; axis < 3; axis++) {
         axisCenter = axisPositions[axis];
         otherCenter = positionCoordinates[axis];
@@ -333,9 +344,9 @@ s32 fn_1_1C7C0(M699CollisionRecord *work, M699CollisionRecord *bounds)
                 movement = lowerBound - (otherCenter + positiveExtent);
                 if (!(movement < 0.0f) &&
                     fn_1_1CB70(axis, work, bounds, movement / separation) != 0) {
-                    if (axis == 1 && work->mode != 1 &&
-                        work->shape.actor.velocity->y > 0.0) {
-                        work->shape.actor.velocity->y *= 0.8;
+                    if (axis == 1 && work->header.mode != 1 &&
+                        work->shape.actor.motion.velocity->y > 0.0) {
+                        work->shape.actor.motion.velocity->y *= 0.8;
                     }
                     return 1;
                 }
@@ -362,20 +373,21 @@ s32 fn_1_1CA4C(M699CollisionRecord *work, M699CollisionRecord *bounds) {
     Vec *position;
     s32 collided;
     collided = fn_1_1C7C0(work, bounds);
-    if (work->mode == 1U && (collided != 0))
+    if (work->header.mode == 1U && (collided != 0))
     {
-        position = work->shape.actor.position;
-        previousPosition = &work->shape.actor.savedPosition;
+        position = work->shape.actor.motion.position;
+        previousPosition = &work->shape.actor.motion.savedPosition;
         if (position->x == previousPosition->x && position->y == previousPosition->y &&
             position->z == previousPosition->z)
         {
             if (position->x < 0.0)
             {
-                work->shape.actor.position->x += 2.0;
+                work->shape.actor.motion.position->x += 2.0;
             }
             else
             {
-                work->shape.actor.position->x = (f32)((f64)work->shape.actor.position->x - 2.0);
+                work->shape.actor.motion.position->x =
+                    (f32)((f64)work->shape.actor.motion.position->x - 2.0);
             }
         }
     }
@@ -388,6 +400,7 @@ s32 fn_1_1CA4C(M699CollisionRecord *work, M699CollisionRecord *bounds) {
 
 extern void fn_1_539C(Point3d *start, Point3d *end, f32 t, Point3d *out);
 
+/* Tests box contact at the interpolated position on the other two axes. */
 s32 fn_1_1CB70(s32 axis, M699CollisionRecord *work,
                const M699CollisionRecord *bounds, f32 fraction)
 {
@@ -397,7 +410,8 @@ s32 fn_1_1CB70(s32 axis, M699CollisionRecord *work,
 
     minimumBounds = &bounds->shape.box.minimum;
     maximumBounds = &bounds->shape.box.maximum;
-    fn_1_539C(&work->shape.actor.savedPosition, work->shape.actor.position, fraction, &position);
+    fn_1_539C(&work->shape.actor.motion.savedPosition, work->shape.actor.motion.position,
+             fraction, &position);
     if (axis != 0) {
         if (position.x + work->shape.actor.positiveExtent[0] < minimumBounds->x) {
             return 0;
@@ -405,7 +419,7 @@ s32 fn_1_1CB70(s32 axis, M699CollisionRecord *work,
         if (position.x + work->shape.actor.negativeExtent[0] > maximumBounds->x) {
             return 0;
         }
-        position.x = work->shape.actor.position->x;
+        position.x = work->shape.actor.motion.position->x;
     }
     if (axis != 1) {
         if (position.y + work->shape.actor.positiveExtent[1] < minimumBounds->y) {
@@ -414,7 +428,7 @@ s32 fn_1_1CB70(s32 axis, M699CollisionRecord *work,
         if (position.y + work->shape.actor.negativeExtent[1] > maximumBounds->y) {
             return 0;
         }
-        position.y = work->shape.actor.position->y;
+        position.y = work->shape.actor.motion.position->y;
     }
     if (axis != 2) {
         if (position.z + work->shape.actor.positiveExtent[2] < minimumBounds->z) {
@@ -423,43 +437,45 @@ s32 fn_1_1CB70(s32 axis, M699CollisionRecord *work,
         if (position.z + work->shape.actor.negativeExtent[2] > maximumBounds->z) {
             return 0;
         }
-        position.z = work->shape.actor.position->z;
+        position.z = work->shape.actor.motion.position->z;
     }
 
-    *work->shape.actor.position = position;
-    if (work->mode == 1) {
+    *work->shape.actor.motion.position = position;
+    if (work->header.mode == 1) {
         switch (axis) {
         case 0:
-            work->shape.actor.velocity->x *= -0.7;
+            work->shape.actor.motion.velocity->x *= -0.7;
             break;
         case 1:
-            work->shape.actor.velocity->y *= -0.7;
+            work->shape.actor.motion.velocity->y *= -0.7;
             break;
         case 2:
-            work->shape.actor.velocity->z *= -0.7;
+            work->shape.actor.motion.velocity->z *= -0.7;
             break;
         }
     }
     return 1;
 }
 
+/* Clamps the actor's horizontal coordinates to the box bounds. */
 s32 fn_1_1CD80(M699CollisionRecord *positionRecord,
                const M699CollisionRecord *boundsRecord) {
-    if (positionRecord->shape.actor.position->x < boundsRecord->shape.box.minimum.x) {
-        positionRecord->shape.actor.position->x = boundsRecord->shape.box.minimum.x;
+    if (positionRecord->shape.actor.motion.position->x < boundsRecord->shape.box.minimum.x) {
+        positionRecord->shape.actor.motion.position->x = boundsRecord->shape.box.minimum.x;
     }
-    if (positionRecord->shape.actor.position->x > boundsRecord->shape.box.maximum.x) {
-        positionRecord->shape.actor.position->x = boundsRecord->shape.box.maximum.x;
+    if (positionRecord->shape.actor.motion.position->x > boundsRecord->shape.box.maximum.x) {
+        positionRecord->shape.actor.motion.position->x = boundsRecord->shape.box.maximum.x;
     }
-    if (positionRecord->shape.actor.position->z < boundsRecord->shape.box.minimum.z) {
-        positionRecord->shape.actor.position->z = boundsRecord->shape.box.minimum.z;
+    if (positionRecord->shape.actor.motion.position->z < boundsRecord->shape.box.minimum.z) {
+        positionRecord->shape.actor.motion.position->z = boundsRecord->shape.box.minimum.z;
     }
-    if (positionRecord->shape.actor.position->z > boundsRecord->shape.box.maximum.z) {
-        positionRecord->shape.actor.position->z = boundsRecord->shape.box.maximum.z;
+    if (positionRecord->shape.actor.motion.position->z > boundsRecord->shape.box.maximum.z) {
+        positionRecord->shape.actor.motion.position->z = boundsRecord->shape.box.maximum.z;
     }
     return 0;
 }
 
+/* Applies circular collision response and calls the actor's contact callback. */
 s32 fn_1_1CE08(M699CollisionRecord *work,
                M699CollisionRecord *other)
 {
@@ -467,21 +483,21 @@ s32 fn_1_1CE08(M699CollisionRecord *work,
     Vec *direction;
     s32 moved = 0;
 
-    if (work->mode == 1) {
+    if (work->header.mode == 1) {
         if (fn_1_1CF50(work, other, &offset) != 0) {
-            PSVECAdd(work->shape.actor.velocity, &offset, work->shape.actor.velocity);
+            PSVECAdd(work->shape.actor.motion.velocity, &offset, work->shape.actor.motion.velocity);
             moved = 1;
         }
         other->shape.circle.collisionState = fn_1_1D3E4(work, other);
         if (other->shape.circle.collisionState != 0) {
-            work->shape.actor.collisionScale = 0.0f;
+            work->shape.actor.motion.collisionScale = 0.0f;
         }
         if (other->shape.circle.collisionState != 0) {
-            work->shape.actor.velocity->x *= 0.8;
-            work->shape.actor.velocity->z *= 0.8;
+            work->shape.actor.motion.velocity->x *= 0.8;
+            work->shape.actor.motion.velocity->z *= 0.8;
         }
-        direction = fn_1_19080(&work->shape.actor.position->x);
-        PSVECAdd(work->shape.actor.velocity, direction, work->shape.actor.velocity);
+        direction = fn_1_19080(&work->shape.actor.motion.position->x);
+        PSVECAdd(work->shape.actor.motion.velocity, direction, work->shape.actor.motion.velocity);
     }
     if (moved != 0 && work->shape.actor.callback != NULL) {
         work->shape.actor.callback(work, other);
@@ -489,6 +505,7 @@ s32 fn_1_1CE08(M699CollisionRecord *work,
     return moved;
 }
 
+/* Computes a finite separation vector when an actor overlaps a circular boundary. */
 s32 fn_1_1CF50(M699CollisionRecord *first, M699CollisionRecord *second,
                Point3d *separation)
 {
@@ -496,16 +513,17 @@ s32 fn_1_1CF50(M699CollisionRecord *first, M699CollisionRecord *second,
     Point3d displacement;
     f32 distance;
 
-    PSVECSubtract(first->shape.actor.position, second->shape.circle.position, &direction);
+    PSVECSubtract(first->shape.actor.motion.position, second->shape.circle.position, &direction);
     direction.y = 0.0f;
     PSVECScale(&direction, &direction,
                second->shape.circle.radius / PSVECMag(&direction));
     PSVECAdd(second->shape.circle.position, &direction, &direction);
-    PSVECSubtract(first->shape.actor.position, &direction, &displacement);
+    PSVECSubtract(first->shape.actor.motion.position, &direction, &displacement);
     distance = PSVECMag(&displacement);
-    if (distance > 0.0f && distance < first->shape.actor.extent.x) {
+    if (distance > 0.0f && distance < first->shape.actor.motion.extent.x) {
         PSVECScale(&displacement, separation,
-                   ((first->shape.actor.extent.x + second->shape.circle.extraRadius) - distance) /
+                   ((first->shape.actor.motion.extent.x + second->shape.circle.extraRadius) -
+                    distance) /
                        distance);
         if ((isnan(separation->x) || isinf(separation->x) ||
                   isnan(separation->y) || isinf(separation->y) ||
@@ -520,6 +538,7 @@ s32 fn_1_1CF50(M699CollisionRecord *first, M699CollisionRecord *second,
     return 0;
 }
 
+/* Tests whether the actor crosses downward through the plane within the circle's inner radius. */
 s32 fn_1_1D3E4(M699CollisionRecord *work, M699CollisionRecord *bounds)
 {
     f32 planeY;
@@ -530,12 +549,16 @@ s32 fn_1_1D3E4(M699CollisionRecord *work, M699CollisionRecord *bounds)
     f64 horizontalZ;
 
     planeY = bounds->shape.circle.position->y;
-    startY = work->shape.actor.savedPosition.y;
-    endY = work->shape.actor.position->y;
+    startY = work->shape.actor.motion.savedPosition.y;
+    endY = work->shape.actor.motion.position->y;
     if ((startY >= planeY) && (endY < planeY)) {
         fraction = ((f64)startY - (f64)planeY) / ((f64)startY - (f64)endY);
-        horizontalX = ((fraction * (f64)work->shape.actor.position->x) + ((1.0 - fraction) * (f64)work->shape.actor.savedPosition.x)) - (f64)bounds->shape.circle.position->x;
-        horizontalZ = ((fraction * (f64)work->shape.actor.position->z) + ((1.0 - fraction) * (f64)work->shape.actor.savedPosition.z)) - (f64)bounds->shape.circle.position->z;
+        horizontalX = ((fraction * (f64)work->shape.actor.motion.position->x) +
+                       ((1.0 - fraction) * (f64)work->shape.actor.motion.savedPosition.x)) -
+                      (f64)bounds->shape.circle.position->x;
+        horizontalZ = ((fraction * (f64)work->shape.actor.motion.position->z) +
+                       ((1.0 - fraction) * (f64)work->shape.actor.motion.savedPosition.z)) -
+                      (f64)bounds->shape.circle.position->z;
         if (sqrt((horizontalX * horizontalX) +
                  (horizontalZ * horizontalZ)) <
             (bounds->shape.circle.radius - bounds->shape.circle.extraRadius)) {
@@ -613,6 +636,7 @@ void *fn_1_1D810(s32 registrationIndex)
     return NULL;
 }
 
+/* Finds a registered collision record by mode and ID. */
 void *fn_1_1D880(u32 type, s32 id)
 {
     OMOBJ *object;
@@ -628,7 +652,7 @@ void *fn_1_1D880(u32 type, s32 id)
             entry = (&slots->values[20])[index];
             if (entry != NULL) {
                 record = entry;
-                if (record->mode == type && record->id == id) {
+                if (record->header.mode == type && record->header.id == id) {
                     return entry;
                 }
             }

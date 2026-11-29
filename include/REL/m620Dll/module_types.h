@@ -2,6 +2,7 @@
 #ifndef REL_M620DLL_MODULE_TYPES_H
 #define REL_M620DLL_MODULE_TYPES_H
 
+#include "REL/minigame_light.h"
 #include "dolphin/math.h"
 #include "dolphin/gx.h"
 #include "game/main.h"
@@ -34,32 +35,6 @@
 #include "stdio.h"
 
 #include "REL/m620Dll/module_data.h"
-
-/*
- * The light object is allocated as 48 bytes by fn_1_1244. Its setup routine
- * writes the fields at +0, +4, +8, +20, +32 and +44, so the
- * ordinary ABI layout below names only those observed members.
- */
-typedef struct M620LightData_s {
-    HU3D_LIGHTID lightId;
-    OMOBJ_FUNC callback;
-    HuVecF position;
-    HuVecF target;
-    HuVecF direction;
-    GXColor color;
-} M620LightData;
-
-/*
- * fn_1_2D7C allocates the callback state and initializes its first word from
- * the caller.  fn_1_2FA8 installs the second word, and fn_1_2E18 invokes it
- * with the OMOBJ delivered by the object manager.
- */
-typedef void (*M620ObjectCallback)(OMOBJ *obj);
-
-typedef struct M620ObjectState_s {
-    void *userData;
-    M620ObjectCallback callback;
-} M620ObjectState;
 
 /* The effect records are copied and processed with a 36-byte stride. */
 typedef struct M620VectorRecord_s {
@@ -105,5 +80,21 @@ typedef struct M620ActorDataView_s {
     /* Multiplier applied when the pending motion is selected. */
     f32 motionSpeed;
 } M620ActorDataView;
+
+typedef struct M620EventProfile {
+    s32 initialTimer;
+    s32 timerRange;
+    f32 advanceChance;
+    s32 nearbyObjectLimit;
+} M620EventProfile;
+
+typedef struct M620EffectRecordView {
+    s32 active; /* Zero suppresses drawing. */
+    s32 blendMode; /* Zero uses ordinary alpha blending; other values add the glow. */
+    f32 radius; /* Ring radius in world units. */
+    Vec *position; /* Ring center; drawing uses only X and Z. */
+} M620EffectRecordView;
+
+void fn_1_E4E0(M620EffectRecordView *effect);
 
 #endif

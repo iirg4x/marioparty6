@@ -12,6 +12,7 @@
 #include "dolphin/mtx.h"
 
 #include "REL/m699Dll/m699_natural_views.h"
+#include "REL/m699Dll/score_display.h"
 
 #include "game/object.h"
 
@@ -87,8 +88,6 @@
 
 #include "game/board/player.h"
 
-#include "include/game/gamework.h"
-
 
 extern void fn_1_1923C(OMOBJ *obj);
 
@@ -131,6 +130,7 @@ extern void fn_1_19B94(OMOBJ *obj);
 
 extern void fn_1_1B2A0(OMOBJ *obj);
 
+/* Updates the score, rank, and timer displays. */
 void fn_1_19288(OMOBJ *obj) {
     fn_1_19434(obj);
     fn_1_19B94(obj);
@@ -138,33 +138,16 @@ void fn_1_19288(OMOBJ *obj) {
 }
 
 
-typedef struct M699ScoreItem {
-    s32 value;
-    s16 boxId;
-    u8 unk_6[2]; /* No code names this field. */
-    MGSCORE *score;
-} M699ScoreItem;
-
-typedef struct M699ScoreTransition {
-    s32 active;
-    u8 unk_4[8]; /* No code names this field. */
-    s32 previousScoreA;
-    s32 previousScoreB;
-    s32 scoreA;
-    s32 scoreB;
-    s32 changedPlayer;
-} M699ScoreTransition;
-
 typedef struct M699ScoreWork {
     u8 unk_0[0x24]; /* No code names this field. */
     M699ScoreItem items[2];
-    M699ScoreTransition transition;
 } M699ScoreWork;
 
 Vec lbl_1_data_EC8[2] = {{60.0f, 60.0f, 0.0f}, {516.0f, 60.0f, 0.0f}};
 
 Vec lbl_1_data_EE0 = {288.0f, 56.0f, 0.0f};
 
+/* Creates the two hidden team score panels with their red and blue backgrounds. */
 void fn_1_192C8(OMOBJ *controller)
 {
     M699ScoreWork *work;
@@ -195,18 +178,11 @@ void fn_1_192C8(OMOBJ *controller)
     }
 }
 
-typedef struct M699ScoreDisplayItem {
-    s32 value;
-    s16 boxId;
-    u8 unk_6[2]; /* No code names this field. */
-    MGSCORE *score;
-} M699ScoreDisplayItem;
-
 typedef struct M699DualScoreDisplayWork {
     s32 phase;
     f32 transitionAlpha;
     u8 unk_8[0x1C]; /* No code names this field. */
-    M699ScoreDisplayItem items[2];
+    M699ScoreItem items[2];
 } M699DualScoreDisplayWork;
 
 void fn_1_19434(OMOBJ *controller)
@@ -267,18 +243,23 @@ typedef struct M699SpriteDisplaySlot {
     u8 unk_8[8]; /* No code names this field. */
 } M699SpriteDisplaySlot;
 
-typedef struct M699SpriteClearGroup {
-    s16 values[3];
-    u8 unk_6[0x2E]; /* No code names this field. */
-} M699SpriteClearGroup;
+typedef struct M699EffectLayoutWork {
+    s16 effectIds[3];
+    u8 unk_6[2]; /* No code names this field. */
+    f32 heights[3];
+    f32 centerX;
+    f32 centerY;
+    f32 velocityX;
+    f32 velocityY;
+    f32 horizontalScale;
+    f32 verticalScale;
+    f32 alpha;
+    f32 angle;
+} M699EffectLayoutWork;
 
 typedef struct M699SpriteLayoutWork {
     u8 unk_0[0x20]; /* No code names this field. */
-    M699SpriteClearGroup clearGroups[2];
-    s16 thirdDisplayEffectIds[3];
-    u8 unk_8E[0x2E]; /* No code names this field. */
-    s16 fourthDisplayEffectIds[3];
-    u8 unk_C2[0x2E]; /* No code names this field. */
+    M699EffectLayoutWork displays[4];
     M699SpriteDisplaySlot slots[3][30];
     s32 extraDisplayIds[2];
 } M699SpriteLayoutWork;
@@ -302,6 +283,7 @@ M699SpriteAssetRecord lbl_1_data_EEC[11] = {
     {{DATANUM(0x240000, 0x50), 0, 0, 0}}
 };
 
+/* Initializes score display sprite slots and loads the first image. */
 void fn_1_195BC(OMOBJ *object)
 {
     M699SpriteWork *work;
@@ -337,29 +319,15 @@ void fn_1_195BC(OMOBJ *object)
     }
     for (group = 0; group < 2; group++) {
         for (slot = 0; slot < 3; slot++) {
-            layout->clearGroups[group].values[slot] = -1;
+            layout->displays[group].effectIds[slot] = -1;
         }
     }
     for (slot = 0; slot < 3; slot++) {
-        layout->thirdDisplayEffectIds[slot] = -1;
-        layout->fourthDisplayEffectIds[slot] = -1;
+        layout->displays[2].effectIds[slot] = -1;
+        layout->displays[3].effectIds[slot] = -1;
     }
     fn_800097F4(lbl_1_data_EEC[0].imageIds[0]);
 }
-
-typedef struct M699EffectLayoutWork {
-    s16 effectIds[3];
-    u8 unk_6[2]; /* No code names this field. */
-    f32 heights[3];
-    f32 centerX;
-    f32 centerY;
-    f32 velocityX;
-    f32 velocityY;
-    f32 horizontalScale;
-    f32 verticalScale;
-    f32 alpha;
-    f32 angle;
-} M699EffectLayoutWork;
 
 void fn_1_19870(M699EffectLayoutWork *work)
 {
@@ -391,9 +359,8 @@ typedef struct M699RankEntry {
     u8 unk_8[8]; /* No code names this field. */
 } M699RankEntry;
 
-typedef M699EffectLayoutWork M699RankDisplay;
-
-void fn_1_199C8(M699RankEntry *entries, M699RankDisplay *display, u32 value)
+/* Sets the digit sprites and starts the score animation. */
+void fn_1_199C8(M699RankEntry *entries, M699EffectLayoutWork *display, u32 value)
 {
     u32 ones;
     u32 tens;
@@ -607,7 +574,7 @@ void fn_1_19B94(OMOBJ *object) {
     for (groupIndex = 0; groupIndex < 3; groupIndex++)
     {
         entry = rank->digitEntries[groupIndex];
-        for (entryIndex = 0; entryIndex < 0x14; entryIndex++, entry++)
+        for (entryIndex = 0; entryIndex < 20; entryIndex++, entry++)
         {
             if ((s32) entry->value >= 0)
             {
@@ -635,6 +602,7 @@ void fn_1_19B94(OMOBJ *object) {
     rank->frame = (u32)(rank->frame + 1);
 }
 
+/* Saves the old ranks and records the latest scores. */
 void fn_1_1AEDC(s32 firstScore, s32 secondScore, s32 changedPlayer)
 {
     OMOBJ *object = lbl_1_bss_A60;
@@ -661,19 +629,10 @@ typedef struct M699ScoreDisplayWork {
     MGSCORE *seconds;
 } M699ScoreDisplayWork;
 
-typedef struct M699ScoreSetupWork {
-    u8 unk_0[0x10]; /* No code names this field. */
-    s32 gameDuration;
-    s16 scoreBox;
-    s16 spriteGroup;
-    MGSCORE *hours;
-    MGSCORE *minutes;
-    MGSCORE *seconds;
-} M699ScoreSetupWork;
-
+/* Creates the timer digits and sets the starting duration for the selected game. */
 void fn_1_1AF38(OMOBJ *object)
 {
-    M699ScoreSetupWork *work;
+    M699ScoreDisplayWork *work;
     MGSCORE *score;
     ANIMDATA *digitAnim;
     s16 scoreBox;
@@ -684,19 +643,19 @@ void fn_1_1AF38(OMOBJ *object)
     work = object->data;
     switch (MgGameNo) {
     case 1:
-        gameDuration = 0xE10;
+        gameDuration = 3600;
         break;
     case 2:
-        gameDuration = 0x2A30;
+        gameDuration = 10800;
         break;
     case 3:
-        gameDuration = 0x4650;
+        gameDuration = 18000;
         break;
     default:
-        gameDuration = 0x2A30;
+        gameDuration = 10800;
         break;
     }
-    work->gameDuration = gameDuration;
+    work->time = gameDuration;
     work->scoreBox = scoreBox = MgScoreBoxCreate(0x88, 0x20);
     MgScoreBoxPosSet(scoreBox, lbl_1_data_EE0.x, lbl_1_data_EE0.y);
     MgScoreBoxDispSet(scoreBox, 0);
@@ -817,11 +776,12 @@ void fn_1_1B2A0(OMOBJ *object)
 }
 
 
+/* Adds points to a team, caps the total at 999, and starts the score-change display. */
 void fn_1_1B5A0(s32 player, s32 points)
 {
-    M699ScoreWork *displayWork;
+    M699RankOwner *displayWork;
     M699ScoreItem *score;
-    M699ScoreTransition *transition;
+    M699RankLayout *rank;
     s32 scoreA;
     s32 scoreB;
     OMOBJ *displayObject;
@@ -838,16 +798,17 @@ void fn_1_1B5A0(s32 player, s32 points)
     scoreA = scoreWork->items[0].value;
     displayObject = lbl_1_bss_A60;
     displayWork = displayObject->data;
-    transition = &displayWork->transition;
-    transition->active = 1;
-    transition->previousScoreA = transition->scoreA;
-    transition->previousScoreB = transition->scoreB;
-    transition->scoreA = scoreA;
-    transition->scoreB = scoreB;
-    transition->changedPlayer = player;
+    rank = &displayWork->rank;
+    rank->phase = 1;
+    rank->previousScores[0] = rank->scores[0];
+    rank->previousScores[1] = rank->scores[1];
+    rank->scores[0] = scoreA;
+    rank->scores[1] = scoreB;
+    rank->changedPlayer = player;
     HuAudFXPlay(0x927);
 }
 
+/* Returns the displayed score for the selected player. */
 s32 fn_1_1B650(s32 index)
 {
     OMOBJ *object;
@@ -870,7 +831,7 @@ s32 fn_1_1B690(void) {
     M699SequenceWork *work;
 
     object = lbl_1_bss_A60;
-    work = (M699SequenceWork *)object->data;
+    work = object->data;
     if (fn_80071A8C() == 6U) {
         work->gameTimeRemaining = 0;
     }

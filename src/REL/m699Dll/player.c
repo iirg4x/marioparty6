@@ -23,7 +23,7 @@ extern int frand(void);
 extern s32 fn_1_39D8(Vec *position);
 typedef struct M699MotionRecord {
     u16 motionListIndex;
-    u16 unknown_002;
+    u16 unk02; /* The game's code never reads this field. */
     f32 blendWeight;
     u32 attributes;
 } M699MotionRecord;
@@ -80,8 +80,6 @@ extern void *fn_1_14ACC(Vec *position, Vec *rotation);
 extern s32 fn_1_14F80(void);
 extern f32 fn_1_5230(Vec *first, Vec *second);
 extern void fn_1_10E0(s32 mode);
-extern void *fn_1_10B8(s32 motionData);
-extern s32 fn_1_4CB0(void);
 
 extern s32 lbl_1_bss_444[25];
 extern void fn_1_76E8(OMOBJ *object, s32 mode);
@@ -131,7 +129,7 @@ extern void fn_1_14D50(void *camera, s32 value);
 extern void fn_1_539C(Vec *start, Vec *end, f32 fraction, Vec *out);
 extern void fn_1_435C(s32 motion, Vec *position);
 extern Vec *fn_1_14778(s32 index);
-extern void fn_1_14EB0(s32 value);
+extern void fn_1_14EB0(s32 score);
 extern void fn_1_14E58(void *work, void *target);
 extern s32 fn_1_53F4(Vec *from, Vec *to, f32 gravity, f32 initialVerticalSpeed, Vec *velocity);
 extern void fn_1_14DA8(void *camera, s32 value);
@@ -195,6 +193,7 @@ typedef M699CharacterWorkCallback M699UpdateCallback;
 
 extern void fn_1_DBA8(M699CharacterWorkPrefix *work);
 extern void fn_1_E300(M699CharacterWorkPrefix *work);
+
 /* Debug hook: preserve the release build's evaluation of this data address. */
 static inline void M699DebugParameterAddress(const M699MovementProfile *value)
 {
@@ -257,6 +256,7 @@ void fn_1_597C(void) {
     lbl_1_bss_428 = 0;
 }
 
+/* Links the character objects on the first update and advances state and timers each frame. */
 void fn_1_59CC(int argument)
 {
     int index;
@@ -280,6 +280,7 @@ void fn_1_59CC(int argument)
     fn_1_6020();
 }
 
+/* Links each character to the other members of its group before character updates begin. */
 void fn_1_5A90(int unusedArgument)
 {
     M699RelatedWorkTable table[2];
@@ -321,6 +322,7 @@ void fn_1_5A90(int unusedArgument)
     }
 }
 
+/* Scales the character into view at its starting position. */
 void fn_1_5C24(M699CharacterWorkPrefix *work)
 {
     f32 scale;
@@ -353,6 +355,7 @@ void fn_1_5D78(M699CharacterWorkPrefix *work) {
     fn_800269E8((HU3D_MODELID)work->itemModelId, 1);
 }
 
+/* Projects the character position onto an arc around the course center. */
 void fn_1_5DD0(M699CharacterWorkPrefix *work)
 {
     f32 x;
@@ -372,6 +375,7 @@ void fn_1_5DD0(M699CharacterWorkPrefix *work)
     }
 }
 
+/* Selects the closest eligible character during the selection phase. */
 void fn_1_6020(void)
 {
     Vec position;
@@ -413,6 +417,7 @@ void fn_1_6020(void)
     }
 }
 
+/* Registers a character controller and places its model at the initial position. */
 void fn_1_6154(M699CharacterWorkPrefix *work)
 {
     s32 index;
@@ -431,8 +436,7 @@ void fn_1_6154(M699CharacterWorkPrefix *work)
             work->acceleration = 1.0f;
             work->motionAdjustment = 1.0f;
             work->characterEffectPlayed = 0;
-            fn_1_10B8(lbl_1_data_5CC[work->groupId]);
-            work->modelId = fn_1_4CB0();
+            work->modelId = fn_1_4CB0(fn_1_10B8(lbl_1_data_5CC[work->groupId]));
             fn_800269E8((s16)work->modelId, ((1 << 30) | (1 << 0)));
             fn_80026B8C((s16)work->modelId, 3);
             work->animating = 0;
@@ -443,6 +447,7 @@ void fn_1_6154(M699CharacterWorkPrefix *work)
     }
 }
 
+/* Allocates the player controller and loads its models and motions. */
 void fn_1_62CC(OMOBJ *object)
 {
     s32 motionIndex;
@@ -493,8 +498,7 @@ void fn_1_62CC(OMOBJ *object)
     state->motionState = -1;
     fn_1_76E8(object, 0);
     state->itemState = 0;
-    fn_1_10B8(0x16);
-    state->itemModelId = fn_1_4CB0();
+    state->itemModelId = fn_1_4CB0(fn_1_10B8(0x16));
     modelHook = fn_8005C0F0(characterNumber, 4, 0);
     fn_8002741C(characterModel, modelHook, state->itemModelId);
     fn_80026B8C(state->itemModelId, 5);
@@ -539,6 +543,7 @@ void fn_1_62CC(OMOBJ *object)
     object->objFunc = fn_1_67A0;
 }
 
+/* Advances the player state, updates the held item pose and handles contacts for this frame. */
 void fn_1_67A0(OMOBJ *object)
 {
     M699CharacterWorkPrefix *work = object->data;
@@ -692,6 +697,7 @@ s32 fn_1_6B10(M699CharacterWorkPrefix *work)
     return result;
 }
 
+/* Updates character movement during the phase, using pad input for the lead character. */
 s32 fn_1_6C74(M699CharacterWorkPrefix *work)
 {
     M699PlayerMotionData *motionWork;
@@ -757,7 +763,7 @@ s32 fn_1_6C74(M699CharacterWorkPrefix *work)
             work->animating = 0;
         }
     case 3:
-        if (++work->phaseTimer < 0xA) {
+        if (++work->phaseTimer < 10) {
             break;
         }
         work->phaseState++;
@@ -785,6 +791,7 @@ s32 fn_1_6C74(M699CharacterWorkPrefix *work)
     return done;
 }
 
+/* Advances the timed character phase and returns its completion status. */
 s32 fn_1_717C(M699CharacterWorkPrefix *work)
 {
     M699PlayerMotionData *subWork;
@@ -819,7 +826,7 @@ s32 fn_1_717C(M699CharacterWorkPrefix *work)
     case 3:
             frame = work->phaseTimer++;
             motionComplete = fn_1_9B60(work, &lbl_1_data_2C4[work->groupNumber], 0.0f, 1.5f);
-            if (motionComplete != 0 || frame >= 0xB4) {
+            if (motionComplete != 0 || frame >= 180) {
                 work->phaseState++;
                 work->phaseTimer = 0;
                 work->state |= 1;
@@ -891,6 +898,7 @@ void fn_1_74B4(OMOBJ *self) {
                          fn_1_39D8(&motion->initialPosition));
 }
 
+/* Plays a character sound with pan based on the character position. */
 void fn_1_753C(OMOBJ *object, s32 effect)
 {
     M699CharacterWorkPrefix *work = object->data;
@@ -913,11 +921,13 @@ void fn_1_75B0(OMOBJ *object)
     fn_1_F740(state, model);
 }
 
+/* Clears the requested motion and restores normal playback speed. */
 void fn_1_760C(M699CharacterWorkPrefix *work) {
     work->motion = -1;
     work->motionSpeed = 1.0f;
 }
 
+/* Sets the requested character motion and its playback speed. */
 void fn_1_7628(M699CharacterWorkPrefix *work, s32 motion, f32 speed) {
     work->motion = motion;
     work->motionSpeed = speed;
@@ -935,6 +945,7 @@ void fn_1_7634(M699CharacterWorkPrefix *state, s32 motion, f32 speed)
     state->motionSpeed = speed;
 }
 
+/* Applies the pending character motion and playback speed. */
 void fn_1_7680(OMOBJ *object)
 {
     M699CharacterWorkPrefix *work = object->data;
@@ -946,6 +957,7 @@ void fn_1_7680(OMOBJ *object)
     }
 }
 
+/* Switches character motions using the blend and attributes for that motion. */
 void fn_1_76E8(OMOBJ *object, s32 motionIndex)
 {
     M699CharacterWorkPrefix *work;
@@ -963,7 +975,7 @@ void fn_1_76E8(OMOBJ *object, s32 motionIndex)
         state->resetCounter = 0;
         return;
     }
-    if (state->motionState != motionIndex && motionIndex < 0x11) {
+    if (state->motionState != motionIndex && motionIndex < 17) {
         if (state->motionState < 0) {
             blend = 0.0f;
         } else {
@@ -985,6 +997,7 @@ void fn_1_76E8(OMOBJ *object, s32 motionIndex)
     }
 }
 
+/* Reports whether the character motion has finished. */
 s32 fn_1_7864(OMOBJ *object)
 {
     M699CharacterWorkPrefix *work = object->data;
@@ -1000,6 +1013,7 @@ s32 fn_1_7864(OMOBJ *object)
     return 0;
 }
 
+/* Checks whether the character can start the tracked action or needs a retry delay. */
 void fn_1_78F0(M699CharacterWorkPrefix *work)
 {
     Vec position;
@@ -1062,6 +1076,7 @@ void fn_1_78F0(M699CharacterWorkPrefix *work)
     }
 }
 
+/* Moves the character to and from the tracked position while advancing the selection state. */
 void fn_1_7D04(M699CharacterWorkPrefix *work)
 {
     f32 *heightPointer;
@@ -1185,6 +1200,7 @@ void fn_1_7D04(M699CharacterWorkPrefix *work)
     }
 }
 
+/* Updates the pointer movement sequence for the current group. */
 void fn_1_8170(M699CharacterWorkPrefix *work)
 {
     M699PlayerMotionData *subWork;
@@ -1203,7 +1219,7 @@ void fn_1_8170(M699CharacterWorkPrefix *work)
     case 1:
             work->padDown = 0;
             work->buttonsHeld = 0;
-            if (work->pointerMotionTimer >= 0x96 ||
+            if (work->pointerMotionTimer >= 150 ||
                 fn_1_9B60(work,
                           &lbl_1_data_264[work->groupNumber].position,
                           lbl_1_data_2AC[work->groupNumber], 1.5f) != 0) {
@@ -1237,6 +1253,7 @@ void fn_1_8170(M699CharacterWorkPrefix *work)
     work->pointerMotionTimer++;
 }
 
+/* Updates the active item sequence, including the transition into the exit and return motions. */
 void fn_1_83C0(M699CharacterWorkPrefix *work)
 {
     M699PlayerMotionData *profile = &work->motionData;
@@ -1296,7 +1313,7 @@ void fn_1_83C0(M699CharacterWorkPrefix *work)
         if (work->actionTimer == 0 && cameraObject != work &&
             (work->padDown & 0x200U) != 0) {
             fn_1_7628(work, profile->actionMotion, 1.0f);
-            work->actionTimer = 0xC;
+            work->actionTimer = 12;
         }
         if (work->actionTimer != 0) {
             work->actionTimer--;
@@ -1365,6 +1382,7 @@ void fn_1_83C0(M699CharacterWorkPrefix *work)
     }
 }
 
+/* Start the chase, track the target and set the launch velocity. */
 void *fn_1_8BB4(M699CharacterWorkPrefix *work, void *camera,
                 Vec *cameraPosition, Vec *cameraVelocity)
 {
@@ -1413,7 +1431,7 @@ void *fn_1_8BB4(M699CharacterWorkPrefix *work, void *camera,
             }
             work->rotation.y = fn_1_4EC8(work->rotation.y, heading, 0.3f);
             work->acceleration = (f32)((f64) work->acceleration + (0.3 * (0.5 - (f64) work->acceleration)));
-            if (++work->actionFrame == 0xD)
+            if (++work->actionFrame == 13)
             {
                 work->cooldown = 0xC;
                 otherPosition = * fn_1_14778(work->groupId ^ 1);
@@ -1460,6 +1478,7 @@ void *fn_1_8BB4(M699CharacterWorkPrefix *work, void *camera,
     return camera;
 }
 
+/* Updates the exit motion and releases the tracked position when the character finishes leaving. */
 void *fn_1_909C(M699CharacterWorkPrefix *work, void *camera,
                 Vec *position, Vec *cameraVelocity)
 {
@@ -1503,7 +1522,7 @@ void *fn_1_909C(M699CharacterWorkPrefix *work, void *camera,
             work->position.z *= 0.98;
             work->actionFrame++;
             if ((work->buttonsHeld & 0x100U) != 0) {
-                if (work->actionFrame >= 0x27) {
+                if (work->actionFrame >= 39) {
                     finished = 1;
                 }
             } else {
@@ -1558,7 +1577,7 @@ void *fn_1_909C(M699CharacterWorkPrefix *work, void *camera,
                     heightScale = 300.0f;
                 }
                 adjustedHeading = heading;
-                randomFrame = 0x1B;
+                randomFrame = 27;
                 if (work->actionFrame >= randomFrame - 1 &&
                     work->actionFrame <= randomFrame + 1) {
                     adjustedHeading = (f32)((f64)adjustedHeading +
@@ -1594,6 +1613,7 @@ void *fn_1_909C(M699CharacterWorkPrefix *work, void *camera,
     return camera;
 }
 
+/* Updates the return motion and releases the tracked position when the character is back. */
 void *fn_1_96F4(M699CharacterWorkPrefix *work, void *camera,
                 Vec *cameraPosition, Vec *velocity)
 {
@@ -1649,7 +1669,7 @@ void *fn_1_96F4(M699CharacterWorkPrefix *work, void *camera,
             velocity->x = 0.0f;
             velocity->y = 0.0f;
             velocity->z = 0.0f;
-            if (++work->actionFrame < 0x23) {
+            if (++work->actionFrame < 35) {
                 work->rotation.y = fn_1_4EC8(work->rotation.y, work->targetAngle,
                                         0.2f);
                 targetAngle = work->targetAngle;
@@ -1682,6 +1702,7 @@ void *fn_1_96F4(M699CharacterWorkPrefix *work, void *camera,
     return camera;
 }
 
+/* Moves toward the destination and chooses a motion and speed for the remaining distance. */
 s32 fn_1_9B60(M699CharacterWorkPrefix *work, Vec *data,
               f32 targetAngle, f32 speed)
 {
@@ -1782,6 +1803,7 @@ s32 fn_1_9B60(M699CharacterWorkPrefix *work, Vec *data,
     return 0;
 }
 
+/* Moves along the current heading and selects the motion for the movement speed. */
 void fn_1_A160(M699CharacterWorkPrefix *work)
 {
     M699PlayerMotionData *segment = &work->motionData;
@@ -1979,6 +2001,7 @@ void fn_1_A4F4(M699CharacterWorkPrefix *work)
     }
 }
 
+/* Updates the character velocity and timing on a collision event. */
 s32 fn_1_AA54(M699MotionCallbackView *motion, M699MotionEventView *event)
 {
     M699CharacterWorkPrefix *callbackState;
@@ -2008,14 +2031,14 @@ s32 fn_1_AA54(M699MotionCallbackView *motion, M699MotionEventView *event)
             if (verticalDifference < (0.7 * -eventWork->boundary)) {
                 callbackState->lowerMotionTriggered = 1;
                 if (callbackState->readPadInput != 0) {
-                    fn_8006A030((s16)motionState->groupNumberCopy, 0x14, 0x14, 0);
+                    fn_8006A030((s16)motionState->groupNumberCopy, 20, 20, 0);
                 }
             }
             if (callbackState->selected == 0 &&
                 verticalDifference > 0.7 * motionWork->boundary) {
                 callbackState->upperMotionTriggered = 1;
                 if (callbackState->readPadInput != 0) {
-                    fn_8006A030((s16)motionState->groupNumberCopy, 0x14, 0x14, 0);
+                    fn_8006A030((s16)motionState->groupNumberCopy, 20, 20, 0);
                     if (callbackState->soundPlayed == 0 &&
                         callbackState->characterEffectPlayed == 0) {
                         fn_1_753C(motionOwner, 0x24C);
@@ -2057,6 +2080,7 @@ s32 fn_1_AA54(M699MotionCallbackView *motion, M699MotionEventView *event)
     return 1;
 }
 
+/* Starts the requested lower motion and resets its trigger. */
 void fn_1_AD3C(M699CharacterWorkPrefix *work)
 {
     M699PlayerMotionData *angleInfo;
@@ -2097,6 +2121,7 @@ void fn_1_AD3C(M699CharacterWorkPrefix *work)
     }
 }
 
+/* Adjusts the character acceleration and motion blend for the current action. */
 void fn_1_AEF4(M699CharacterWorkPrefix *work)
 {
     M699PlayerMotionData *blendState = &work->motionData;
@@ -2172,6 +2197,7 @@ void fn_1_AEF4(M699CharacterWorkPrefix *work)
     work->motionAdjustment = targetValue;
 }
 
+/* Updates heading and speed from the character controls. */
 void fn_1_B340(M699CharacterWorkPrefix *work)
 {
     M699MovementProfile *dataRecord;
@@ -2214,6 +2240,7 @@ void fn_1_B340(M699CharacterWorkPrefix *work)
     work->previousSpeed = work->outputSpeed;
 }
 
+/* Install the callback and reset its state and movement timers. */
 void fn_1_B518(M699CharacterWorkPrefix *work,
                M699CharacterWorkCallback callback) {
     work->callback_ec = callback;
@@ -2225,6 +2252,7 @@ void fn_1_B518(M699CharacterWorkPrefix *work,
     work->avoidanceTimer = 0;
 }
 
+/* Requests movement toward a destination and turns the character toward the requested heading. */
 s32 fn_1_B558(M699CharacterWorkPrefix *work, Vec *target,
               f32 heading, f32 speed)
 {
@@ -2280,6 +2308,7 @@ M699SequenceCallback fn_1_B8E8(M699CharacterWorkPrefix *work)
     return fn_1_C188;
 }
 
+/* Selects a character callback for the current relation and runs its first update. */
 void fn_1_B944(M699CharacterWorkPrefix *work)
 {
     M699SequenceCallback callback;
@@ -2312,16 +2341,12 @@ void fn_1_B944(M699CharacterWorkPrefix *work)
             break;
         }
     }
-    work->callback_ec = selected;
-    work->callbackState = 0;
-    work->callbackStateTimer = 0;
-    work->callbackValue = 0.0f;
-    work->transitionDuration = 0;
-    work->randomTurn = 0;
-    work->avoidanceTimer = 0;
+    fn_1_B518(work, selected);
+
     work->callback_ec(work);
 }
 
+/* Chooses the next callback when a character starts its approach to the target. */
 void fn_1_BA5C(M699CharacterWorkPrefix *work)
 {
     Vec position;
@@ -2352,15 +2377,11 @@ void fn_1_BA5C(M699CharacterWorkPrefix *work)
         }
         break;
     }
-    work->callback_ec = callback;
-    work->callbackState = 0;
-    work->callbackStateTimer = 0;
-    work->callbackValue = 0.0f;
-    work->transitionDuration = 0;
-    work->randomTurn = 0;
-    work->avoidanceTimer = 0;
+    fn_1_B518(work, callback);
+
 }
 
+/* Chooses the next callback according to the target object and the character's relation to it. */
 void fn_1_BB64(M699CharacterWorkPrefix *work)
 {
     Vec position;
@@ -2389,15 +2410,10 @@ void fn_1_BB64(M699CharacterWorkPrefix *work)
         }
         break;
     }
-    work->callback_ec = callback;
-    work->callbackState = 0;
-    work->callbackStateTimer = 0;
-    work->callbackValue = 0.0f;
-    work->transitionDuration = 0;
-    work->randomTurn = 0;
-    work->avoidanceTimer = 0;
+    fn_1_B518(work, callback);
 }
 
+/* Selects the character update for the current round state and resets the transition timers. */
 void fn_1_BC70(M699CharacterWorkPrefix *controller)
 {
     Vec position;
@@ -2430,15 +2446,10 @@ void fn_1_BC70(M699CharacterWorkPrefix *controller)
         }
         break;
     }
-    controller->callback_ec = update;
-    controller->callbackState = 0;
-    controller->callbackStateTimer = 0;
-    controller->callbackValue = 0.0f;
-    controller->transitionDuration = 0;
-    controller->randomTurn = 0;
-    controller->avoidanceTimer = 0;
+    fn_1_B518(controller, update);
 }
 
+/* Updates the current controller action and resets its timers when it finishes. */
 void fn_1_BDE0(M699CharacterWorkPrefix *work)
 {
     M699MovementProfile *dataRecord;
@@ -2473,13 +2484,7 @@ void fn_1_BDE0(M699CharacterWorkPrefix *work)
         if (++work->callbackStateTimer < 30) {
             break;
         }
-        work->callback_ec = fn_1_B944;
-        work->callbackState = 0;
-        work->callbackStateTimer = 0;
-        work->callbackValue = 0.0f;
-        work->transitionDuration = 0;
-        work->randomTurn = 0;
-        work->avoidanceTimer = 0;
+        fn_1_B518(work, fn_1_B944);
         break;
     }
 }
@@ -2487,16 +2492,11 @@ void fn_1_BDE0(M699CharacterWorkPrefix *work)
 /* Reset callback state when the game enters state 2. */
 void fn_1_BFC0(M699CharacterWorkPrefix *work) {
     if (fn_1_10C0() == 2) {
-        work->callback_ec = fn_1_B944;
-        work->callbackState = 0;
-        work->callbackStateTimer = 0;
-        work->callbackValue = 0.0f;
-        work->transitionDuration = 0;
-        work->randomTurn = 0;
-        work->avoidanceTimer = 0;
+        fn_1_B518(work, fn_1_B944);
     }
 }
 
+/* Waits on the tracked object and resets the action state when it leaves. */
 void fn_1_C038(M699CharacterWorkPrefix *work)
 {
     struct {
@@ -2530,18 +2530,13 @@ void fn_1_C038(M699CharacterWorkPrefix *work)
         work->callbackStateTimer = 0;
     case 3:
         if (++work->callbackStateTimer >= 0x12) {
-            work->callback_ec = fn_1_B944;
-            work->callbackState = 0;
-            work->callbackStateTimer = 0;
-            work->callbackValue = 0.0f;
-            work->transitionDuration = 0;
-            work->randomTurn = 0;
-            work->avoidanceTimer = 0;
+            fn_1_B518(work, fn_1_B944);
         }
         break;
     }
 }
 
+/* Steers toward the group position facing the related character until the next update is due. */
 void fn_1_C188(M699CharacterWorkPrefix *work)
 {
     M699CharacterWorkPrefix *relatedObject;
@@ -2602,6 +2597,7 @@ void fn_1_C588(M699CharacterWorkPrefix *work)
     fn_1_B558(work, &work->destinationPosition, heading, 1.0f);
 }
 
+/* Steers the computer-controlled character around nearby characters and chooses when to turn. */
 void fn_1_CA68(M699CharacterWorkPrefix *work)
 {
     M699MovementProfile *profile;
@@ -2695,7 +2691,7 @@ void fn_1_CA68(M699CharacterWorkPrefix *work)
                 shouldTurn = 0;
             }
             if (shouldTurn == 0) {
-                work->avoidanceTimer = 0x2A;
+                work->avoidanceTimer = 42;
                 if (work->initialPosition.z < foundObject->initialPosition.z) {
                     work->avoidanceAngle = 180.0f;
                 } else {
@@ -2810,6 +2806,7 @@ void fn_1_D720(M699CharacterWorkPrefix *work)
     fn_1_B558(work, &targetPosition, targetAngle, 1.0f);
 }
 
+/* Moves the computer-controlled character toward its destination and times its button inputs. */
 void fn_1_DBA8(M699CharacterWorkPrefix *work)
 {
     M699MovementProfile *profile;
@@ -2866,13 +2863,10 @@ void fn_1_DBA8(M699CharacterWorkPrefix *work)
             }
             return;
         }
-        goto updateFlags;
-    }
-    if (work->randomTurn != 0) {
+    } else if (work->randomTurn != 0) {
         work->requestedHeading += 15.0;
     }
 
-updateFlags:
     if (work->timer == 0 && fn_1_5230(&work->initialPosition, &cameraPosition) < 250.0 &&
         (1.52587890625e-05 * (f64)(f32)(frand() & 0xFFFF)) < profile->nearbyActionProbability) {
         work->buttonsHeld |= 0x200;
@@ -2884,6 +2878,7 @@ updateFlags:
     }
 }
 
+/* Steers the character toward a point between the player and the tracked position. */
 void fn_1_E300(M699CharacterWorkPrefix *work)
 {
     M699MovementProfile * profile;
@@ -2927,20 +2922,21 @@ void fn_1_E300(M699CharacterWorkPrefix *work)
                       fn_1_5098(& work->initialPosition, & cameraPosition), 0.5f);
             return;
         }
-        goto update;
-    }
-    if (work->timer == 0 && distance < 250.0 && (1.52587890625e-05 * (f64)(f32)(frand() & 0xFFFF)) < profile->nearbyActionProbability)
+    } else if (work->timer == 0 && distance < 250.0 &&
+               (1.52587890625e-05 * (f64)(f32)(frand() & 0xFFFF)) <
+                   profile->nearbyActionProbability)
     {
         work->buttonsHeld = work->buttonsHeld | 0x200;
         work->padDown |= 0x200;
         work->timer = 60;
     }
-    update : playerPosition = * fn_1_14778(work->groupId);
+    playerPosition = * fn_1_14778(work->groupId);
     heading = fn_1_5098(& work->initialPosition, & cameraPosition);
     fn_1_539C(& playerPosition, & cameraPosition, 0.4f, & targetPosition);
     fn_1_B558(work, & targetPosition, heading, 1.0f);
 }
 
+/* Returns the character to its group position until another controller action takes over. */
 void fn_1_EB74(M699CharacterWorkPrefix *work)
 {
     M699MovementProfile *dataRecord;
@@ -2969,6 +2965,7 @@ void fn_1_EB74(M699CharacterWorkPrefix *work)
               lbl_1_data_24C[targetIndex], 1.0f);
 }
 
+/* Adjusts the requested destination to make room for the other characters. */
 void fn_1_EFDC(M699CharacterWorkPrefix *work)
 {
     M699MovementProfile *dataRecord;
@@ -3026,6 +3023,7 @@ void fn_1_EFDC(M699CharacterWorkPrefix *work)
     }
 }
 
+/* Adjusts the movement heading and distance at the course boundaries. */
 s32 fn_1_F2D0(Vec *position, f32 *heading, f32 *distance, s32 reflect)
 {
     Vec candidatePosition;
@@ -3119,6 +3117,7 @@ s32 fn_1_F660(M699CharacterWorkPrefix *work, void *target, f32 distanceLimit)
     return 1;
 }
 
+/* Clears character input and its heading and speed outputs. */
 void fn_1_F70C(M699CharacterWorkPrefix *work)
 {
     work->padDown = 0;
@@ -3127,6 +3126,7 @@ void fn_1_F70C(M699CharacterWorkPrefix *work)
     work->outputSpeed = 0.0f;
 }
 
+/* Updates the model transform and tracks the progress of the current motion. */
 void fn_1_F740(M699CharacterWorkPrefix *work, s32 modelId)
 {
     f32 motionDuration;
@@ -3237,6 +3237,7 @@ s32 lbl_1_bss_444[25];
 M699CharacterWorkPrefix *lbl_1_bss_42C[6];
 s32 lbl_1_bss_428;
 
+/* Finds the character slot with the requested group key. */
 s32 fn_1_FCBC(u32 key)
 {
     OMOBJ *object;

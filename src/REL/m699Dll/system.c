@@ -1,4 +1,9 @@
 /* Dunk Bros. camera, lighting, fog, audio and model services. */
+#include "REL/minigame_fog_work.h"
+#include "REL/minigame_light.h"
+#include "REL/minigame_positional_audio.h"
+#include "REL/minigame_camera_fit.h"
+#include "REL/minigame_fog.h"
 #include <math.h>
 #include "dolphin/gx.h"
 #include "dolphin/mtx.h"
@@ -10,31 +15,8 @@
 #include "game/data.h"
 #include <string.h>
 #include "REL/m699Dll.h"
+#include "REL/m699Dll/m699_natural_views.h"
 #include "humath.h"
-
-/* Fog object (lbl_1_bss_418): the layer table, a callback and the fog distance factor. */
-typedef struct M699FogParam {
-    s32 layer;
-    u32 cameras;
-    GXFogType type;
-    float start, end;
-    GXColor color;
-} M699FogParam;
-
-typedef struct M699FogWork {
-    M699FogParam *parameters;
-    OMOBJ_FUNC callback;
-    float factor;
-} M699FogWork;
-
-/* Light object (lbl_1_bss_41C): the global light's id, a callback, its position, target,
- * direction and color. */
-typedef struct M699LightWork {
-    HU3D_LIGHTID lightId;
-    OMOBJ_FUNC callback;
-    Vec position, target, direction;
-    GXColor color;
-} M699LightWork;
 
 /* Camera object (lbl_1_bss_414): shadow settings, a callback and one entry per camera. */
 typedef struct M699CameraEntry {
@@ -58,49 +40,6 @@ typedef struct M699CameraWork {
     M699CameraEntry entries[16];
     u8 unk_BA0[8]; /* No code names this field. */
 } M699CameraWork;
-
-/* Sound object (lbl_1_bss_410): per-camera pan/volume ranges and the playing effects. */
-typedef struct AudioRange {
-    u32 cameraMask;
-    s32 panMin;
-    s32 panMax;
-    s32 volumeMin;
-    s32 volumeMiddle;
-    s32 volumeMax;
-    float distanceFar;
-    float distanceMiddle;
-    float distanceNear;
-} AudioRange;
-
-typedef struct AudioRecord {
-    s32 handle;
-    s32 effect;
-    u32 cameraMask;
-    s32 panEnabled;
-    s32 volumeEnabled;
-    HuVecF *position;
-} AudioRecord;
-
-typedef struct AudioState {
-    AudioRange *ranges;
-    OMOBJ_FUNC callback;
-    AudioRecord records[64];
-} AudioState;
-
-typedef struct CameraFitParams {
-    Vec direction;
-    Vec up;
-    float fov;
-    s32 width;
-    s32 height;
-    s32 marginX;
-    s32 marginY;
-} CameraFitParams;
-
-typedef struct CameraFitSphere {
-    Vec center;
-    float radius;
-} CameraFitSphere;
 
 void fn_1_137C(OMOBJ *object);
 void fn_1_1488(OMOBJ *object);
@@ -146,16 +85,17 @@ void fn_1_137C(OMOBJ *object)
 {
 }
 
+/* Creates the global light controller and calculates its starting direction. */
 void fn_1_1380(OMOBJMAN *manager, HuVecF *position, HuVecF *target, GXColor *color)
 {
-    M699LightWork *work;
+    MinigameLightWork *work;
     OMOBJ *object;
 
     object = fn_8003AB38(manager, 24, 0, 0, -1, fn_1_1488);
     lbl_1_bss_41C = object;
-    work = HuMemDirectMallocNum(HEAP_HEAP, sizeof(M699LightWork), 0x10000000);
+    work = HuMemDirectMallocNum(HEAP_HEAP, sizeof(MinigameLightWork), 0x10000000);
     object->data = work;
-    memset(work, 0, sizeof(M699LightWork));
+    memset(work, 0, sizeof(MinigameLightWork));
     work->position = *position;
     work->target = *target;
     work->color = *color;
@@ -164,17 +104,19 @@ void fn_1_1380(OMOBJMAN *manager, HuVecF *position, HuVecF *target, GXColor *col
     PSVECNormalize(&work->direction, &work->direction);
 }
 
+/* Runs the light controller callback when one is installed. */
 void fn_1_1488(OMOBJ *object)
 {
-    M699LightWork *work = lbl_1_bss_41C->data;
+    MinigameLightWork *work = lbl_1_bss_41C->data;
     if (work->callback != NULL) {
         work->callback(object);
     }
 }
 
+/* Creates a static directional light from the controller settings. */
 void fn_1_14E0(void)
 {
-    M699LightWork *work = lbl_1_bss_41C->data;
+    MinigameLightWork *work = lbl_1_bss_41C->data;
 
     work->lightId = fn_800286D0(&work->position, &work->direction, &work->color);
     Hu3DGLightInfinitytSet(work->lightId);
@@ -182,10 +124,11 @@ void fn_1_14E0(void)
     fn_1_2A48(&work->direction);
 }
 
+/* Uses a model light to initialize the scene lighting and shadow direction. */
 void fn_1_1544(s32 model, char *lightName)
 {
     HU3D_LIGHT *globalLight;
-    M699LightWork *work;
+    MinigameLightWork *work;
 
     work = lbl_1_bss_41C->data;
     globalLight = Hu3DGlobalLight;
@@ -201,35 +144,40 @@ void fn_1_1544(s32 model, char *lightName)
     }
 }
 
+/* Sets the update callback for the global light controller. */
 void fn_1_15F8(OMOBJ_FUNC callback)
 {
-    M699LightWork *work = lbl_1_bss_41C->data;
+    MinigameLightWork *work = lbl_1_bss_41C->data;
     work->callback = callback;
 }
 
+/* Moves the global light while keeping its current direction. */
 void fn_1_1620(HuVecF *position)
 {
-    M699LightWork *work = lbl_1_bss_41C->data;
+    MinigameLightWork *work = lbl_1_bss_41C->data;
     work->position = *position;
     Hu3DGLightPosSetV(work->lightId, &work->position, &work->direction);
 }
 
+/* Changes the direction of the global light. */
 void fn_1_1688(HuVecF *direction)
 {
-    M699LightWork *work = lbl_1_bss_41C->data;
+    MinigameLightWork *work = lbl_1_bss_41C->data;
     work->direction = *direction;
     Hu3DGLightPosSetV(work->lightId, &work->position, &work->direction);
 }
 
+/* Returns the direction stored by the global light controller. */
 Vec *fn_1_16F0(void)
 {
-    M699LightWork *work = lbl_1_bss_41C->data;
+    MinigameLightWork *work = lbl_1_bss_41C->data;
     return &work->direction;
 }
 
+/* Sets the color of the global light. */
 void fn_1_1718(int red, int green, int blue, int alpha)
 {
-    M699LightWork *work = lbl_1_bss_41C->data;
+    MinigameLightWork *work = lbl_1_bss_41C->data;
     work->color.r = red;
     work->color.g = green;
     work->color.b = blue;
@@ -242,16 +190,17 @@ Vec lbl_1_data_E8 = { 0.0f, -1.0f, 0.0f };
  * The split's one-byte symbol and following three-byte gap form this GXColor. */
 static GXColor lbl_1_data_F4 = { 0, 0, 0, 0 };
 
-void fn_1_179C(OMOBJMAN *manager, M699FogParam *parameters)
+/* Creates the fog controller and registers the fog hook for each configured layer. */
+void fn_1_179C(OMOBJMAN *manager, MinigameFogParams *parameters)
 {
-    M699FogWork *work;
+    MinigameFogWork *work;
     s32 i;
     OMOBJ *object;
     object = fn_8003AB38(manager, 26, 0, 0, -1, fn_1_189C);
     lbl_1_bss_418 = object;
-    work = HuMemDirectMallocNum(HEAP_HEAP, sizeof(M699FogWork), 0x10000000);
+    work = HuMemDirectMallocNum(HEAP_HEAP, sizeof(MinigameFogWork), 0x10000000);
     object->data = work;
-    memset(work, 0, sizeof(M699FogWork));
+    memset(work, 0, sizeof(MinigameFogWork));
     work->parameters = parameters;
     work->factor = 1.0f;
     for (i = 0; parameters->layer != -1; i++, parameters++) {
@@ -261,18 +210,20 @@ void fn_1_179C(OMOBJMAN *manager, M699FogParam *parameters)
     }
 }
 
+/* Runs the fog controller callback when one is installed. */
 void fn_1_189C(OMOBJ *object)
 {
-    M699FogWork *work = lbl_1_bss_418->data;
+    MinigameFogWork *work = lbl_1_bss_418->data;
     if (work->callback != NULL) {
         work->callback(object);
     }
 }
 
+/* Applies the fog settings for the current model layer. */
 void fn_1_18F4(s16 layer)
 {
-    M699FogWork *work;
-    M699FogParam *parameters;
+    MinigameFogWork *work;
+    MinigameFogParams *parameters;
     float fov, nearPlane, farPlane;
     float end;
     work = lbl_1_bss_418->data;
@@ -286,9 +237,10 @@ void fn_1_18F4(s16 layer)
     }
 }
 
+/* Sets the update callback for the fog controller if it exists. */
 void fn_1_19E8(OMOBJ_FUNC callback)
 {
-    M699FogWork *work;
+    MinigameFogWork *work;
 
     if (lbl_1_bss_418 != NULL) {
         work = lbl_1_bss_418->data;
@@ -296,9 +248,10 @@ void fn_1_19E8(OMOBJ_FUNC callback)
     }
 }
 
+/* Sets the fog distance multiplier if the fog controller exists. */
 void fn_1_1A28(f32 factor)
 {
-    M699FogWork *work;
+    MinigameFogWork *work;
 
     if (lbl_1_bss_418 != NULL) {
         work = lbl_1_bss_418->data;
@@ -637,7 +590,8 @@ BOOL fn_1_3058(u32 cameras)
 #define FIT_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define FIT_MAX(a, b) ((a) > (b) ? (a) : (b))
 
-double fn_1_30DC(CameraFitParams *params, CameraFitSphere *spheres, s32 count, Vec *out)
+/* Find the camera center and distance that fit the spheres inside the viewport margins. */
+double fn_1_30DC(CameraFitParams *params, MinigameCameraFitSphere *spheres, s32 count, Vec *out)
 {
     Mtx view;
     Mtx inverse;
@@ -653,7 +607,7 @@ double fn_1_30DC(CameraFitParams *params, CameraFitSphere *spheres, s32 count, V
     double distanceY;
     double tangent;
     double distance;
-    CameraFitSphere *sphere;
+    MinigameCameraFitSphere *sphere;
     s32 i;
 
     MTXLookAt(view, &origin, &params->up, &params->direction);
@@ -707,23 +661,25 @@ double fn_1_30DC(CameraFitParams *params, CameraFitSphere *spheres, s32 count, V
     return distance;
 }
 
-void fn_1_3624(OMOBJMAN *manager, AudioRange *ranges)
+/* Creates the audio controller for the configured camera ranges. */
+void fn_1_3624(OMOBJMAN *manager, MinigameAudioRange *ranges)
 {
     OMOBJ *object;
-    AudioState *state;
+    MinigameAudioWork *state;
 
     object = fn_8003AB38(manager, 30, 0, 0, -1, fn_1_36C0);
     lbl_1_bss_410 = object;
-    state = HuMemDirectMallocNum(HEAP_HEAP, sizeof(AudioState), 0x10000000);
+    state = HuMemDirectMallocNum(HEAP_HEAP, sizeof(MinigameAudioWork), 0x10000000);
     object->data = state;
-    memset(state, 0, sizeof(AudioState));
-    state->ranges = ranges;
+    memset(state, 0, sizeof(MinigameAudioWork));
+    state->config = ranges;
     fn_1_3728(object);
 }
 
+/* Updates the active sounds and runs the audio controller callback. */
 void fn_1_36C0(OMOBJ *object)
 {
-    AudioState *state = lbl_1_bss_410->data;
+    MinigameAudioWork *state = lbl_1_bss_410->data;
 
     fn_1_3780(object);
     if (state->callback != NULL) {
@@ -731,10 +687,11 @@ void fn_1_36C0(OMOBJ *object)
     }
 }
 
+/* Marks every tracked sound slot as available. */
 void fn_1_3728(OMOBJ *object)
 {
-    AudioState *state = lbl_1_bss_410->data;
-    AudioRecord *record = state->records;
+    MinigameAudioWork *state = lbl_1_bss_410->data;
+    MinigameAudioRecord *record = state->entries;
     s32 index;
 
     for (index = 0; index < 64; index++, record++) {
@@ -742,14 +699,15 @@ void fn_1_3728(OMOBJ *object)
     }
 }
 
+/* Updates the panning and volume of sounds tracked by the audio controller. */
 void fn_1_3780(OMOBJ *object)
 {
-    AudioState *state;
-    AudioRecord *record;
+    MinigameAudioWork *state;
+    MinigameAudioRecord *record;
     s32 index;
 
     state = lbl_1_bss_410->data;
-    record = state->records;
+    record = state->entries;
     for (index = 0; index < 64; index++, record++) {
         if (record->handle != -1) {
             if (HuAudFXStatusGet(record->handle) != 2) {
@@ -768,9 +726,10 @@ void fn_1_3780(OMOBJ *object)
     }
 }
 
+/* Sets the update callback for the audio controller if it exists. */
 void fn_1_3850(OMOBJ_FUNC callback)
 {
-    AudioState *state;
+    MinigameAudioWork *state;
 
     if (lbl_1_bss_410 != NULL) {
         state = lbl_1_bss_410->data;
@@ -783,15 +742,16 @@ s32 fn_1_3890(float x)
     return fn_1_38BC(1, x);
 }
 
+/* Maps a horizontal screen coordinate into the selected camera pan range. */
 s32 fn_1_38BC(s32 cameras, float x)
 {
-    AudioState *state;
-    AudioRange *range;
+    MinigameAudioWork *state;
+    MinigameAudioRange *range;
     s32 pan = 64;
 
     if (lbl_1_bss_410 != NULL) {
         state = lbl_1_bss_410->data;
-        for (range = state->ranges; range->cameraMask; range++) {
+        for (range = state->config; range->cameraMask; range++) {
             if (range->cameraMask & cameras) {
                 x *= (range->panMax - range->panMin) / 576.0f;
                 pan = range->panMin + x;
@@ -827,10 +787,11 @@ s32 fn_1_3BF8(HuVecF *position)
     return fn_1_3C24(1, position);
 }
 
+/* Calculates sound volume for a world position and camera mask. */
 s32 fn_1_3C24(u32 cameras, HuVecF *position)
 {
-    AudioState *audio;
-    AudioRange *range;
+    MinigameAudioWork *audio;
+    MinigameAudioRange *range;
     M699CameraWork *work;
     M699CameraEntry *camera;
     Mtx matrix;
@@ -843,7 +804,7 @@ s32 fn_1_3C24(u32 cameras, HuVecF *position)
         audio = lbl_1_bss_410->data;
         work = lbl_1_bss_414->data;
         camera = &work->entries[fn_1_2670(cameras)];
-        for (range = audio->ranges; range->cameraMask; range++) {
+        for (range = audio->config; range->cameraMask; range++) {
             if (range->cameraMask & cameras) {
                 C_MTXLookAt(matrix, &camera->position, &camera->up, &camera->target);
                 PSMTXMultVec(matrix, position, &local);
@@ -939,11 +900,12 @@ void fn_1_4B10(s32 effect, s32 handle, HuVecF *position, s32 panEnabled, s32 vol
     fn_1_4B5C(1, effect, handle, position, panEnabled, volumeEnabled);
 }
 
+/* Records a playing sound in the first available audio slot. */
 void fn_1_4B5C(u32 cameraMask, s32 effect, s32 handle, HuVecF *position, s32 panEnabled,
     s32 volumeEnabled)
 {
-    AudioState *state = lbl_1_bss_410->data;
-    AudioRecord *record = state->records;
+    MinigameAudioWork *state = lbl_1_bss_410->data;
+    MinigameAudioRecord *record = state->entries;
     s32 index;
     for (index = 0; index < 64; index++, record++) {
         if (record->handle == -1) {

@@ -14,6 +14,7 @@
 #include "dolphin/types.h"
 #include "game/gamemes.h"
 #include "game/audio.h"
+#include "REL/m620Dll/m620.h"
 
 #define M620_SCORE_UPDATE_SOUND_ID 1774
 
@@ -65,17 +66,6 @@ void fn_1_ED40(OMOBJ *obj) {
 
 void fn_1_EF00(OMOBJ *object);
 void fn_1_ED7C(OMOBJ *object) { fn_1_EF00(object); }
-
-typedef struct M620ScoreEntryView {
-    s32 value;
-    s16 box;
-    MGSCORE *score;
-} M620ScoreEntryView;
-
-typedef struct M620ScoreWorkView {
-    s32 state;
-    M620ScoreEntryView entries[4];
-} M620ScoreWorkView;
 
 typedef struct M620ScoreBoxLayout {
     f32 positionX;
@@ -137,9 +127,9 @@ void fn_1_EDA4(OMOBJ *object)
 /* Show score displays when the board enters its active state and refresh values each tick. */
 void fn_1_EF00(OMOBJ *object)
 {
-    M620ScoreEntryView *entry;
+    M620ScoreEntry *entry;
     s32 i;
-    M620ScoreWorkView *work = object->data;
+    M620ScoreBoardWork *work = object->data;
     MGSCORE *score;
     HUSPR_GROUPID box;
     switch (work->state) {
@@ -148,7 +138,7 @@ void fn_1_EF00(OMOBJ *object)
     case 1:
         for (i = 0; i < 4; i++) {
             entry = &work->entries[i];
-            box = entry->box;
+            box = entry->characterBoxId;
             MgScoreBoxDispSet(box, 1);
             MgScoreBoxTPLvlSet(box, 1.0f);
             score = entry->score;
@@ -188,7 +178,7 @@ void fn_1_EFF4(s32 playerIndex, s32 points)
 /* Mark the score-board state active on its first sequence update. */
 void fn_1_F070(void) {
     OMOBJ *object = lbl_1_bss_658[0];
-    s32 *state = (s32 *)object->data;
+    s32 *state = object->data;
     if (*state == 0) {
         ++*state;
     }
@@ -207,7 +197,6 @@ s32 fn_1_F0EC(void)
 }
 
 extern OMOBJ *lbl_1_bss_660;
-extern void fn_1_F180(OMOBJ *obj);
 
 /* Create and clear the collision-registration object's pointer tables during setup. */
 void fn_1_F0F4(OMOBJMAN *objectManager)

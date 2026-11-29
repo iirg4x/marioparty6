@@ -1,4 +1,6 @@
 /* Trap Ease Artist particle effects, path trails, and render callbacks. */
+#include <string.h>
+
 #include "dolphin/math.h"
 
 #include "dolphin/types.h"
@@ -34,15 +36,10 @@
 #include "game/data.h"
 
 #include "game/sprite.h"
+#include "game/sprput.h"
 
 #include "REL/m620Dll/module_types.h"
-
-typedef struct Position {
-    /* Position and offset vectors; these helpers do not inspect the intervening bytes. */
-    HuVecF position;
-    unsigned char unreadBeforeOffset[12];
-    HuVecF offset;
-} Position;
+#include "REL/m620Dll/m620.h"
 
 extern s32 lbl_1_data_F18;
 
@@ -107,21 +104,6 @@ void fn_1_B8A8(OMOBJ *object)
     fn_1_C458(object);
 }
 
-typedef struct M620Particle {
-    s16 state; /* -1 is free, 0 starts the particle, and 1 updates it. */
-    u8 unreadBeforeVelocity[18]; /* Other particle attributes are not used here. */
-    Vec velocity; /* World-space displacement added each particle update. */
-    u8 unreadBeforeScale[12]; /* Other particle attributes are not used here. */
-    f32 scale; /* Sprite size, increased by four on each update. */
-    u8 unreadBeforeRotation[4]; /* The separate Y scale is not used here. */
-    f32 rotation; /* Rotation about the sprite's Z axis, in radians. */
-    Vec position; /* World-space particle position. */
-    u8 unreadBeforeAlpha[3]; /* RGB channels are not changed by this callback. */
-    u8 alpha; /* Opacity; wrapping below zero marks the particle for release. */
-} M620Particle;
-
-extern s32 fn_1_FB8(s32 value);
-
 extern void fn_1_B9F0(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx matrix);
 
 extern void fn_1_BD10(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx matrix);
@@ -135,11 +117,10 @@ void fn_1_B8D0(OMOBJ *object)
     HU3D_PARTICLE *particle;
     s32 index;
 
-    animation = HuSprAnimRead(fn_80008DD0(fn_1_FB8(22), 0x10000000,
-                                                    2));
+    animation = HuSprAnimDataRead(fn_1_FB8(22));
     modelId = fn_8003216C(animation, 160);
     object->mdlId[0] = modelId;
-    particle = (HU3D_PARTICLE *)lbl_802C01C8[(s16)modelId].hookData;
+    particle = lbl_802C01C8[(s16)modelId].hookData;
     fn_800325B0(modelId, 218, 203, 158);
     fn_8003269C(modelId, 0);
     fn_800326D0(modelId, fn_1_B9F0);
@@ -155,38 +136,38 @@ void fn_1_B8D0(OMOBJ *object)
 /* Updates falling particles when the particle model's draw callback runs. */
 void fn_1_B9F0(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx matrix)
 {
-    M620Particle *entry = (M620Particle *)particle->data;
+    HU3D_PARTICLE_DATA *entry = particle->data;
     s32 index;
 
     for (index = 0; index < particle->maxCnt; index++, entry++) {
-        switch (entry->state) {
+        switch (entry->time) {
         case 0:
-            entry->state++;
+            entry->time++;
             entry->scale = (f32)(10.0 + 5.0 *
                 (1.52587890625e-05 * (f64)(f32)(s32)(frand() & 0xFFFF)));
-            entry->rotation = 0.0f;
-            entry->alpha = 180;
+            entry->zRot = 0.0f;
+            entry->color.a = 180;
             /* fall through */
         case 1:
             entry->scale += 4.0;
-            entry->rotation += 0.008726646192371845;
-            entry->alpha -= 4;
+            entry->zRot += 0.008726646192371845;
+            entry->color.a -= 4;
             /* Unsigned alpha wraps above 240 when the fade passes zero. */
-            if (entry->position.y < -100.0 || entry->scale <= 0.0f ||
-                entry->alpha > 240) {
-                entry->state = -1;
+            if (entry->pos.y < -100.0 || entry->scale <= 0.0f ||
+                entry->color.a > 240) {
+                entry->time = -1;
                 entry->scale = 0.0f;
             } else {
-                PSVECAdd(&entry->position, &entry->velocity, &entry->position);
-                entry->velocity.x *= 0.95;
-                entry->velocity.y -= 0.05;
-                entry->velocity.z *= 0.95;
+                PSVECAdd(&entry->pos, &entry->accel, &entry->pos);
+                entry->accel.x *= 0.95;
+                entry->accel.y -= 0.05;
+                entry->accel.z *= 0.95;
             }
             break;
         }
     }
 
-    DCStoreRangeNoSync(particle->data, particle->maxCnt * sizeof(M620Particle));
+    DCStoreRangeNoSync(particle->data, particle->maxCnt * sizeof(HU3D_PARTICLE_DATA));
     PPCSync();
 }
 
@@ -199,11 +180,10 @@ void fn_1_BC04(OMOBJ *object)
     HU3D_PARTICLE *particle;
     s32 index;
 
-    animation = HuSprAnimRead(fn_80008DD0(fn_1_FB8(23), 0x10000000,
-                                                    2));
+    animation = HuSprAnimDataRead(fn_1_FB8(23));
     modelId = fn_8003216C(animation, 100);
     object->mdlId[1] = modelId;
-    particle = (HU3D_PARTICLE *)lbl_802C01C8[(s16)modelId].hookData;
+    particle = lbl_802C01C8[(s16)modelId].hookData;
     fn_8003269C(modelId, 0);
     fn_800326D0(modelId, fn_1_BD10);
     fn_80026B8C(modelId, 6);
@@ -263,18 +243,18 @@ void fn_1_BD10(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx matrix)
     PPCSync();
 }
 
-typedef struct M620RingHookDataView {
-    u8 unreadRecords[140]; /* Ring pointers are accessed through the draw callback's view. */
-    f32 xOffsets[16]; /* Unit-circle X components used to build ring vertices. */
-    f32 zOffsets[16]; /* Unit-circle Z components used to build ring vertices. */
-} M620RingHookDataView;
+typedef struct M620EffectCollectionView {
+    M620EffectRecordView *records[35]; /* Registered ring records; NULL slots are free. */
+    f32 xOffsets[16]; /* Unit-circle X components computed at setup. */
+    f32 zOffsets[16]; /* Unit-circle Z components computed at setup. */
+} M620EffectCollectionView;
 
 void fn_1_C050(HU3D_MODEL *model, Mtx *view);
 
 /* Called by fn_1_B7D4 to create the ring hook and precompute its directions. */
 void fn_1_BF14(OMOBJ *owner)
 {
-    M620RingHookDataView *hookData;
+    M620EffectCollectionView *hookData;
     HU3D_MODEL *modelData;
     s16 modelId;
     f32 angle;
@@ -297,19 +277,6 @@ void fn_1_BF14(OMOBJ *owner)
         angle += (22.0f);
     }
 }
-
-typedef struct M620EffectRecordView {
-    s32 active; /* Zero suppresses drawing. */
-    s32 blendMode; /* Zero uses ordinary alpha blending; other values add the glow. */
-    f32 radius; /* Ring radius in world units. */
-    Vec *position; /* Ring center; drawing uses only X and Z. */
-} M620EffectRecordView;
-
-typedef struct M620EffectCollectionView {
-    M620EffectRecordView *records[35]; /* Registered ring records; NULL slots are free. */
-    f32 xOffsets[16]; /* Unit-circle X components computed at setup. */
-    f32 zOffsets[16]; /* Unit-circle Z components computed at setup. */
-} M620EffectCollectionView;
 
 #define M620_RING_CENTER_SOLID_BIT_PATTERN 0x00000080U
 #define M620_RING_POINT_SOLID_BIT_PATTERN 0x00000018U
@@ -385,8 +352,6 @@ void fn_1_C050(HU3D_MODEL *model, Mtx *view)
     }
 }
 
-#include <string.h>
-
 s32 lbl_1_data_6D0[4] = {17, 18, 19, 20};
 
 extern void fn_1_C4E0(HU3D_MODEL *model, Mtx *matrix);
@@ -414,9 +379,7 @@ void fn_1_C358(OMOBJ *object)
     memset(work, 0, sizeof(M620HookWork));
 
     for (index = 0; index < 4; index++) {
-        work->animations[index] = HuSprAnimRead(
-            fn_80008DD0(fn_1_FB8(lbl_1_data_6D0[index]),
-                                 0x10000000, 2));
+        work->animations[index] = HuSprAnimDataRead(fn_1_FB8(lbl_1_data_6D0[index]));
     }
 
     for (index = 0; index < 8; index++) {
@@ -498,17 +461,6 @@ typedef struct M620C5E8Target {
     f32 innerRadius; /* First contribution to the horizontal collision radius. */
     f32 radialThickness; /* Additional horizontal margin, in world units. */
 } M620C5E8Target;
-
-/* Measures horizontal distance between two points. */
-static inline float fn_1_488C(Vec *firstPoint, Vec *secondPoint)
-{
-    float deltaX, deltaZ;
-    deltaX = secondPoint->x - firstPoint->x;
-    deltaZ = secondPoint->z - firstPoint->z;
-    return sqrtf(deltaX * deltaX + deltaZ * deltaZ);
-}
-
-extern void *fn_1_10118(u32 type, s32 id);
 
 /* Adjusts trail points against the linked object before the trail is smoothed. */
 void fn_1_C5E8(M620ParticleBatch *work, s32 pointCount)
@@ -714,11 +666,7 @@ extern void fn_1_D014(M620ParticleBatch *batch, s32 count);
 
 extern void fn_1_D0B4(M620ParticleBatch *work, s32 count);
 
-typedef M620ParticleBatch M620WorkD194;
-
-typedef M620VectorRecord M620WorkFrameD194;
-
-extern void fn_1_D194(M620WorkD194 *work);
+extern void fn_1_D194(M620ParticleBatch *work);
 
 /* Called by fn_1_C458 and fn_1_C9D0 to update one trail before it is drawn. */
 void fn_1_CF8C(M620ParticleBatch *batch)
@@ -760,18 +708,18 @@ void fn_1_D0B4(M620ParticleBatch *work, s32 count)
 }
 
 /* Smooths trail spacing in forward and reverse passes during fn_1_CF8C. */
-void fn_1_D194(M620WorkD194 *work)
+void fn_1_D194(M620ParticleBatch *work)
 {
     Vec originalFirst;
     Vec originalLast;
     Vec deltaForward;
     Vec deltaReverse;
-    M620WorkFrameD194 *frame;
-    M620WorkFrameD194 *reverseFrame;
+    M620VectorRecord *frame;
+    M620VectorRecord *reverseFrame;
     s32 divisor;
     s32 frameOffset;
     s32 passCount;
-    M620WorkFrameD194 *frameLimit;
+    M620VectorRecord *frameLimit;
     s32 pass;
     s32 frameIndex;
     f32 threshold;
@@ -797,7 +745,7 @@ void fn_1_D194(M620WorkD194 *work)
         }
         frameLimit = &work->records[32 - frameOffset];
 
-        while (frame != frameLimit) {
+        for (; frame != frameLimit; frame++) {
             s32 forwardMode = work->target;
 
             PSVECSubtract(&frame[1].origin, &frame[0].origin, &deltaForward);
@@ -805,17 +753,15 @@ void fn_1_D194(M620WorkD194 *work)
             if (forwardMode != 0) {
                 if (forwardDistance == threshold ||
                      0.0f == forwardDistance) {
-                    goto forward_next;
+                    continue;
                 }
             } else if (forwardDistance <= threshold) {
-                goto forward_next;
+                continue;
             }
             PSVECScale(&deltaForward, &deltaForward,
                        ((forwardDistance - threshold) / forwardDistance) / 2.0f);
             PSVECAdd(&frame[0].origin, &deltaForward, &frame[0].origin);
             PSVECSubtract(&frame[1].origin, &deltaForward, &frame[1].origin);
-forward_next:
-            frame++;
         }
 
         if (work->active != 0) {
@@ -856,8 +802,6 @@ forward_next:
     }
 }
 
-extern int HuSprTexLoad(int texture, int x, int y, int width, int height, int format);
-
 const GXVtxDescList lbl_1_rodata_484[3] = {
     {9, 1}, {13, 1}, {255, 0}
 };
@@ -872,7 +816,7 @@ void fn_1_D45C(const void *matrix, const M620HookWork *work,
 {
     GXLoadPosMtxImm(matrix, 0);
     GXSetNumChans(0);
-    HuSprTexLoad((u32)work->animations[entry->source], 0, 0, 0, 0, 1);
+    HuSprTexLoad(work->animations[entry->source], 0, 0, 0, 0, 1);
     GXSetNumTexGens(1);
     GXSetTexCoordGen2(0, 1, 4, GX_IDENTITY, 0, GX_PTIDENTITY);
     GXSetCullMode(2);
@@ -1072,20 +1016,6 @@ void fn_1_DD18(const Vec *origin, f32 radius, s32 count)
     }
 }
 
-typedef struct M620EffectRecordE1F4 {
-    s16 state; /* Negative values mark a free burst-particle slot. */
-    u8 unreadBeforePosition[54]; /* Other particle attributes are initialized by the callback. */
-    Vec position; /* Initial world-space position. */
-    u8 unreadColor[4]; /* Color is selected by the burst-particle callback. */
-} M620EffectRecordE1F4;
-
-typedef struct M620EffectWorkE1F4 {
-    u8 beforeCount[48]; /* Particle-model settings are not inspected here. */
-    s16 count; /* Number of particle slots to search. */
-    u8 beforeRecords[22]; /* Counters and animation settings are not inspected here. */
-    M620EffectRecordE1F4 *records; /* Burst-particle slots owned by the model. */
-} M620EffectWorkE1F4;
-
 typedef struct M620EffectHookRecordView {
     s16 active; /* Negative values mark a free burst-particle slot. */
     u8 unreadBeforePosition[54]; /* Other particle attributes are initialized by the callback. */
@@ -1112,24 +1042,6 @@ void fn_1_E148(const Vec *position)
     for (index = 0; index < work->count; index++, record++) {
         if (record->active < 0) {
             record->active = 0;
-            record->position = *position;
-            return;
-        }
-    }
-}
-
-/* Called by fn_1_E1F4 to start one burst particle, if a slot is available. */
-static inline void M620EffectPositionSet(const Vec *position)
-{
-    OMOBJ *object = lbl_1_bss_650;
-    s16 modelId = object->mdlId[1];
-    M620EffectWorkE1F4 *work = lbl_802C01C8[modelId].hookData;
-    M620EffectRecordE1F4 *record = work->records;
-    s32 index;
-
-    for (index = 0; index < work->count; index++, record++) {
-        if (record->state < 0) {
-            record->state = 0;
             record->position = *position;
             return;
         }
@@ -1163,35 +1075,25 @@ void fn_1_E1F4(const Vec *origin, f32 radius, s32 count)
                                (f64)(f32)(s32)((frand() & 0xFFFF) - 32768) *
                                (20.0));
 
-        M620EffectPositionSet(&position);
+        fn_1_E148(&position);
     }
 }
 
-typedef struct M620EffectView_s {
-    s32 active, blendMode; /* Drawing enable and ring blend selection. */
-    u8 unreadAfterBlendMode[16]; /* Remaining record fields are not read by registration. */
-    s32 unreadTail; /* This word is not read by registration. */
-} M620EffectView;
-
-typedef struct M620EffectSlotsView_s {
-    M620EffectView *entries[5]; /* Pointer storage scanned by the ring registration helper. */
-} M620EffectSlotsView;
-
 /* Called by actor setup to add its ring record to the first available draw slot. */
-void fn_1_E4E0(M620EffectView *effect)
+void fn_1_E4E0(M620EffectRecordView *effect)
 {
-    M620EffectView **entry;
+    M620EffectRecordView **entry;
     s32 index;
     OMOBJ *object;
     HU3D_MODEL *model;
     s16 modelId;
-    M620EffectSlotsView *work;
+    M620EffectCollectionView *work;
 
     object = lbl_1_bss_650;
     modelId = object->mdlId[2];
     model = &lbl_802C01C8[modelId];
     work = model->hookData;
-    entry = work->entries;
+    entry = work->records;
     for (index = 0; index < 35; index++, entry++) {
         if (*entry == NULL) {
             *entry = effect;
@@ -1256,17 +1158,6 @@ typedef struct M620EffectData {
     M620ParticleBatch records[1]; /* Trail records indexed by the selected slot. */
 } M620EffectData;
 
-typedef struct M620EffectModelView {
-    u8 unreadBeforeHookData[288]; /* Other model state is not accessed here. */
-    M620EffectData *effectData; /* Trail-model hook data. */
-    u8 unreadAfterHookData[16]; /* Other model callbacks and counters. */
-} M620EffectModelView;
-
-typedef struct M620EffectObject {
-    u8 unreadBeforeModelIds[64]; /* Other object state is not accessed here. */
-    s16 *modelIds; /* Effect model IDs. */
-} M620EffectObject;
-
 /* Called by fn_1_73A0 to place the last sample at the requested endpoint,
  * limited to the trail length from the first sample. */
 s32 fn_1_E6D0(s32 recordIndex, Vec *position, Vec *adjustedPosition)
@@ -1289,20 +1180,6 @@ s32 fn_1_E6D0(s32 recordIndex, Vec *position, Vec *adjustedPosition)
     return 0;
 }
 
-typedef struct M620EffectModel {
-    u8 unreadBeforeHookData[288]; /* Other model state is not accessed here. */
-    u8 *effectData; /* Trail-model hook data. */
-} M620EffectModel;
-
-typedef struct M620EffectVectorFrame {
-    Vec positions[3]; /* Current position, previous position, and carried displacement. */
-} M620EffectVectorFrame;
-
-typedef struct M620EffectBatch {
-    u8 unreadBeforeFrames[20]; /* Trail settings precede the sample vectors. */
-    M620EffectVectorFrame frames[32]; /* Ordered samples from the source to the endpoint. */
-} M620EffectBatch;
-
 static inline f64 m620_interpolate_component(f64 start, f64 end, f64 amount)
 {
     return (1.0 - amount) * start + amount * end;
@@ -1324,12 +1201,12 @@ void fn_1_E8A8(s32 effectIndex)
     OMOBJ *object;
     Vec *frame;
     s32 step;
-    M620EffectBatch *trail;
-    M620EffectVectorFrame *firstFrame;
-    M620EffectVectorFrame *lastFrame;
+    M620ParticleBatch *trail;
+    M620VectorRecord *firstFrame;
+    M620VectorRecord *lastFrame;
     s16 modelId;
-    M620EffectModel *model;
-    u8 *effectData;
+    HU3D_MODEL *model;
+    M620HookWork *effectData;
     f64 interpolationAmount;
 
     if (effectIndex < 0) {
@@ -1340,15 +1217,15 @@ void fn_1_E8A8(s32 effectIndex)
     }
     object = lbl_1_bss_650;
     modelId = object->mdlId[3];
-    model = (M620EffectModel *)&lbl_802C01C8[modelId];
-    effectData = model->effectData;
-    trail = (M620EffectBatch *)(effectData + effectIndex * sizeof(M620EffectBatch) + 16);
-    firstFrame = &trail->frames[0];
-    lastFrame = &trail->frames[31];
+    model = &lbl_802C01C8[modelId];
+    effectData = model->hookData;
+    trail = &effectData->entries[effectIndex];
+    firstFrame = &trail->records[0];
+    lastFrame = &trail->records[31];
     for (step = 1; step < 31; step += 1) {
-        frame = trail->frames[step].positions;
+        frame = &trail->records[step].origin;
         interpolationAmount = (f64)(s32)step / 31.0;
-        m620_interpolate_vector(firstFrame->positions, lastFrame->positions, interpolationAmount,
+        m620_interpolate_vector(&firstFrame->origin, &lastFrame->origin, interpolationAmount,
                                 &interpolated);
 
         fn_1_CCE8(frame, &interpolated, 1.0f);
@@ -1366,12 +1243,6 @@ typedef struct M620EffectPointBatch {
     M620EffectPoint points[31]; /* Samples indexed while the endpoints remain fixed. */
     u8 unreadAfterPoints[40]; /* Not accessed by this helper. */
 } M620EffectPointBatch;
-
-typedef struct M620PointModelView {
-    u8 unreadBeforeHookData[288]; /* Other model state is not accessed here. */
-    M620EffectPointBatch *hookData; /* Trail-model hook data. */
-    u8 unreadAfterHookData[16]; /* Other model callbacks and counters. */
-} M620PointModelView;
 
 /* Called by fn_1_73A0 at launch to displace interior trail points along a radial arc. */
 void fn_1_EB28(s32 recordIndex, f32 amount)

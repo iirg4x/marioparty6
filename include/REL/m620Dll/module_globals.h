@@ -8,6 +8,22 @@
 extern "C" {
 #endif
 
+typedef struct M620ConfigurationPrefix {
+    u32 header[8]; /* Flags and registration fields read by the collision manager. */
+    Vec center; /* Center of the configured stage bounds. */
+    f32 radiusX;
+    f32 radiusZ;
+    s32 direction;
+} M620ConfigurationPrefix;
+
+typedef struct M620ConfigurationBlock {
+    M620ConfigurationPrefix prefix;
+    u8 unk38[8]; /* No code names this field. */
+} M620ConfigurationBlock;
+
+extern M620ConfigurationBlock lbl_1_bss_338;
+extern s32 lbl_1_bss_1B0[80];
+
 extern OMOBJ *lbl_1_bss_2F4;
 extern s32 lbl_1_bss_3A4;
 extern OMOBJMAN *lbl_1_bss_6C;

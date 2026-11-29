@@ -4,6 +4,20 @@
 #include "game/memory.h"
 #include "datadir_enum.h"
 #include "msm_stream.h"
+#include "game/wipe.h"
+#include "game/audio.h"
+#include "dolphin/types.h"
+#include "game/object.h"
+#include "REL/m620Dll/module_globals.h"
+#include "game/data.h"
+#define fn_80071C18 m620_seqman_MgSeqWinnerSet
+#include "game/mg/seqman.h"
+#undef fn_80071C18
+#include "game/mg/timer.h"
+#include "game/hu3d.h"
+#include "REL/m620Dll/module_data.h"
+#include "game/gamework.h"
+#include "REL/m620Dll/m620.h"
 
 static const f64 m620_rodata_leading_constants[2] = {0.5, 3.0};
 
@@ -48,35 +62,12 @@ void _epilog(void)
     }
 }
 
-#include "dolphin/types.h"
-#include "game/object.h"
-#include "REL/m620Dll/module_globals.h"
-#include "game/data.h"
-#define fn_80071C18 m620_seqman_MgSeqWinnerSet
-#include "game/mg/seqman.h"
-#undef fn_80071C18
 s16 fn_80071C18(s16, s16, s16, s16);
-#include "game/mg/timer.h"
-#include "game/hu3d.h"
-#include "REL/m620Dll/module_data.h"
 extern s32 lbl_1_bss_144;
 extern s16 lbl_1_bss_170[4];
 extern void fn_1_600(s16, s16);
-extern void fn_1_117C(OMOBJMAN *);
-extern void fn_1_1244(OMOBJMAN *, void *, void *, void *);
 extern void fn_1_18C8(void);
-extern void fn_1_13A4(void);
-extern void fn_1_192C(OMOBJMAN *, u32, f32, f32, f32, f32, OM_CAMERA_VIEW *);
-extern s32 fn_1_FB8(s32);
-extern void fn_1_26F8(s32, s32);
-extern void fn_1_BF0(OMOBJ *, s32, s32);
-extern void fn_1_24F4(void (*)(void));
-extern void fn_1_2D7C(OMOBJMAN *, void *);
-extern void fn_1_ECB4(OMOBJMAN *);
-extern void fn_1_F0F4(OMOBJMAN *);
-extern void fn_1_4A50(OMOBJMAN *);
-extern void fn_1_64A8(OMOBJMAN *);
-extern void fn_1_B7D4(OMOBJMAN *);
+void fn_1_BF0(OMOBJ *object, u32 mode, s32 entryIndex);
 
 /* Create the minigame manager, sequence hooks, camera, and actor setup from _prolog. */
 void ObjectSetup(void)
@@ -104,8 +95,8 @@ void ObjectSetup(void)
     fn_1_13A4();
     fn_1_192C(lbl_1_bss_6C, 1, 45.0f, 20.0f, 5000.0f,
               0.0f, (OM_CAMERA_VIEW *)&lbl_1_data_0);
-    fn_1_26F8(1, (s32)fn_80008DD0(fn_1_FB8(0), 0x10000000, 2));
-    fn_1_24F4((void (*)(void))fn_1_BF0);
+    fn_1_26F8(1, fn_80008DD0(fn_1_FB8(0), 0x10000000, 2));
+    fn_1_24F4(fn_1_BF0);
     fn_1_2D7C(lbl_1_bss_6C, lbl_1_data_38);
     fn_1_ECB4(lbl_1_bss_6C);
     fn_1_F0F4(lbl_1_bss_6C);
@@ -124,14 +115,7 @@ void fn_1_2E8(s16 mode, s16 state)
     }
 }
 
-#include "game/gamework.h"
-
 s32 fn_1_B1C(s16, s16);
-s32 HuAudBGMPlay(s32);
-s32 HuAudFXPlay(s32);
-void HuAudFXFadeOut(s32, s32);
-void WipeCreate(s32, s32, s32);
-u8 WipeCheck(void);
 
 /* Run the fade-in hook: start the music, wait for the opening camera, and perform both wipes. */
 void fn_1_324(s16 checkValue, s16 frameNo)
@@ -206,8 +190,6 @@ void fn_1_5C8(s16 mode, s16 state)
     }
 }
 
-extern s32 fn_1_B4D8(void);
-
 /* Phase-four sequence hook; it currently performs no work after the phase check. */
 void fn_1_600(s16 mode, s16 state)
 {
@@ -228,8 +210,6 @@ void fn_1_638(s16 mode, s16 state)
     }
 }
 
-extern void HuAudSStreamFadeOut(s32, s32);
-
 /* Fade out the minigame music on the first frame of the finish phase. */
 void fn_1_684(s16 checkValue, s16 frameNo)
 {
@@ -240,10 +220,6 @@ void fn_1_684(s16 checkValue, s16 frameNo)
         }
     }
 }
-
-s32 fn_1_F0B4(s32);
-void fn_1_F070(void);
-s32 fn_1_B7C4(void);
 
 /* Select every nonzero top scorer and release the sequence after the result display. */
 void fn_1_708(s16 checkValue, s16 frameNo)
@@ -320,26 +296,17 @@ void fn_1_708(s16 checkValue, s16 frameNo)
 void fn_1_9E0(s16 checkValue, s16 frameNo)
 {
     s16 newBonus;
-    s16 oldBonus;
     s32 playerIndex;
 
     if (fn_1_B1C(checkValue, frameNo) == 0 && frameNo == 0) {
         for (playerIndex = 0; playerIndex < 4; playerIndex++) {
             if (lbl_1_bss_34[playerIndex] >= 0) {
-                oldBonus = lbl_80265750[playerIndex].mgCoinBonus;
-                newBonus = oldBonus + 10;
-                if (fn_8006A124(65551) == 0) {
-                    lbl_80265750[playerIndex].mgCoinBonus = newBonus;
-                }
+                newBonus = GWMgCoinBonusGet(playerIndex) + 10;
+                GWMgCoinBonusSet(playerIndex, newBonus);
             }
         }
     }
 }
-
-extern void fn_1_65C0(void);
-extern void fn_1_4B4C(void);
-extern void fn_1_F17C(void);
-extern void fn_1_ED3C(void);
 
 /* No-op sequence hook after the shared phase check. */
 void fn_1_AB8(s16 mode, s16 state)
@@ -371,8 +338,6 @@ void fn_1_B24(void)
     lbl_1_bss_1C = 0.0f;
 }
 
-extern void fn_1_49F8(Vec *start, Vec *end, f32 factor, Vec *result);
-
 /* Interpolate camera center, rotation, and zoom for a camera-view transition. */
 void fn_1_B58(OM_CAMERA_VIEW *start, OM_CAMERA_VIEW *end, OM_CAMERA_VIEW *result,
               f32 factor)
@@ -383,28 +348,25 @@ void fn_1_B58(OM_CAMERA_VIEW *start, OM_CAMERA_VIEW *end, OM_CAMERA_VIEW *result
 }
 
 typedef struct M620BF0Entry {
-    u8 unread_00_to_0B[12];
+    u8 unk_0[12]; /* No code names this field. */
     /* Camera view currently applied while this entry runs. */
     M620BF0PositionData activeView;
     /* Camera view copied in when the sequence requests the next view. */
     M620BF0PositionData pendingView;
-    u8 unread_44_to_87[68];
+    u8 unk_44[68]; /* No code names this field. */
     /* Transition phase and elapsed object-manager frames within that phase. */
     s32 phase;
     s32 frameCount;
-    u8 unread_90_to_A7[24];
+    u8 unk_90[24]; /* No code names this field. */
 } M620BF0Entry;
 
 typedef struct M620BF0Work {
-    u8 unread_00_to_1F[32];
+    u8 unk_0[32]; /* No code names this field. */
     M620BF0Entry entries[1];
 } M620BF0Work;
 
-s32 fn_1_27B0(u32 cameras);
-void fn_1_2320(Vec *direction, Vec *target, f32 fieldOfView, f32 distance);
-
 /* Update a camera-view entry and apply the decaying shake on each object-manager tick. */
-void fn_1_BF0(OMOBJ *object, s32 mode, s32 entryIndex)
+void fn_1_BF0(OMOBJ *object, u32 mode, s32 entryIndex)
 {
     M620BF0Work *work = (M620BF0Work *)object->data;
     M620BF0Entry *entry = &work->entries[entryIndex];
@@ -530,7 +492,7 @@ void fn_1_110C(unsigned int playerIndex) {
 }
 
 /* Return whether all four player readiness slots have been marked. */
-int fn_1_112C() {
+int fn_1_112C(void) {
     int playerIndex;
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
         if (lbl_1_bss_3C[playerIndex] == 0) return 0;
@@ -576,7 +538,7 @@ u32 lbl_1_bss_384;
 u32 lbl_1_bss_380;
 u32 lbl_1_bss_37C;
 u32 lbl_1_bss_378;
-u32 lbl_1_bss_338[16];
+M620ConfigurationBlock lbl_1_bss_338;
 u32 lbl_1_bss_330[2];
 u8 lbl_1_bss_320[16];
 void *lbl_1_bss_310[4];
@@ -587,8 +549,8 @@ OMOBJ *lbl_1_bss_2FC;
 OMOBJ *lbl_1_bss_2F8;
 OMOBJ *lbl_1_bss_2F4;
 OMOBJ *lbl_1_bss_2F0;
-int lbl_1_bss_1B0[80];
-int lbl_1_bss_70[80];
+s32 lbl_1_bss_1B0[80];
+s32 lbl_1_bss_70[80];
 
 OMOBJMAN *lbl_1_bss_6C;
 s32 lbl_1_bss_68;
