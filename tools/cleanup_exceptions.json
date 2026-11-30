@@ -3749,11 +3749,19 @@
    "path": "src/gssdk_lib/asrpho/common/blocks/dpgenuw.c",
    "category": "typed-cast",
    "text": "_DPGENUW *This = (_DPGENUW *) _This;",
-   "count": 1,
+   "count": 3,
    "requires": [
     {
      "path": "src/gssdk_lib/asrpho/common/blocks/dpgenuw.c",
      "text": "_DPGENUW *This = (_DPGENUW *) _This;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/dpgenuw.c",
+     "text": "static u8 ControlDpGenUw(struct _BLOCK *_This, u8 ControlId, u32 CParam1, u32 CParam2)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/dpgenuw.c",
+     "text": "static u8 InitDpGenUw(struct _BLOCK *_This)"
     },
     {
      "path": "src/gssdk_lib/asrpho/common/blocks/dpgenuw.c",
@@ -3764,7 +3772,8 @@
      "text": "typedef struct _DPGENUW _DPGENUW;"
     }
    ],
-   "basis": "_This, struct _BLOCK *; This, struct _DPGENUW *"
+   "basis": "voice dpgenuw.c DIE 0x1471a2 (struct _BLOCK *_This). Voice DIE 0x1471ce in the same CU declares the struct _DPGENUW *This receiver. | voice dpgenuw.c DIE 0x147e06 (struct _BLOCK *_This). Voice DIE 0x147e5b in the same CU declares the struct _DPGENUW *This receiver. | voice dpgenuw.c DIE 0x14a0c2 (struct _BLOCK *_This). Voice DIE 0x14a165 in the same CU declares the struct _DPGENUW *This receiver.",
+   "decision": "dossier-ruling"
   },
   {
    "class": "A",
@@ -3893,11 +3902,19 @@
    "path": "src/gssdk_lib/asrpho/common/blocks/dpscruw.c",
    "category": "typed-cast",
    "text": "_DPSCOREUW *This = (_DPSCOREUW *) _This;",
-   "count": 1,
+   "count": 3,
    "requires": [
     {
      "path": "src/gssdk_lib/asrpho/common/blocks/dpscruw.c",
      "text": "_DPSCOREUW *This = (_DPSCOREUW *) _This;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/dpscruw.c",
+     "text": "static u8 ControlDpScoreUw(struct _BLOCK *_This, u8 ControlId, u32 CParam1, u32 CParam2)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/dpscruw.c",
+     "text": "static u8 InitDpScoreUw(struct _BLOCK *_This)"
     },
     {
      "path": "src/gssdk_lib/asrpho/common/blocks/dpscruw.c",
@@ -3908,7 +3925,8 @@
      "text": "typedef struct _DPSCOREUW _DPSCOREUW;"
     }
    ],
-   "basis": "_This, struct _BLOCK *; This, struct _DPSCOREUW *"
+   "basis": "voice dpscruw.c DIE 0x14c624 (struct _BLOCK *_This). Voice DIE 0x14c650 in the same CU declares the struct _DPSCOREUW *This receiver. | voice dpscruw.c DIE 0x14d271 (struct _BLOCK *_This). Voice DIE 0x14d2c6 in the same CU declares the struct _DPSCOREUW *This receiver. | voice dpscruw.c DIE 0x14f5a4 (struct _BLOCK *_This). Voice DIE 0x14f647 in the same CU declares the struct _DPSCOREUW *This receiver.",
+   "decision": "dossier-ruling"
   },
   {
    "class": "A",
@@ -10639,7 +10657,7 @@
    "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/specsub.c",
    "category": "cast-offset",
    "text": "f32 *pIn = (f32 *) (pDWord + 3);",
-   "count": 1,
+   "count": 2,
    "requires": [
     {
      "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/specsub.c",
@@ -10650,7 +10668,8 @@
      "text": "u32 *pDWord = pSpecSubSession;"
     }
    ],
-   "basis": "pDWord, unsigned long *; pIn, float *"
+   "basis": "voice specsub.c DIE 0x184d94 (unsigned long *pDWord) / voice specsub.c DIE 0x184ddc (float *pIn) | voice specsub.c DIE 0x184ea3 (unsigned long *pDWord) / voice specsub.c DIE 0x184eeb (float *pIn)",
+   "decision": "dossier-ruling"
   },
   {
    "class": "A",
@@ -10675,7 +10694,7 @@
    "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/specsub.c",
    "category": "primitive-cast",
    "text": "pDWord = (u32 *) pIn;",
-   "count": 1,
+   "count": 2,
    "requires": [
     {
      "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/specsub.c",
@@ -10686,7 +10705,8 @@
      "text": "u32 *pDWord = pSpecSubSession;"
     }
    ],
-   "basis": "pIn, float *; pDWord, unsigned long *"
+   "basis": "voice specsub.c DIE 0x184ddc (float *pIn) / voice specsub.c DIE 0x184d94 (unsigned long *pDWord) | voice specsub.c DIE 0x184eeb (float *pIn) / voice specsub.c DIE 0x184ea3 (unsigned long *pDWord)",
+   "decision": "dossier-ruling"
   },
   {
    "class": "A",
@@ -25472,6 +25492,3217 @@
    "decision": "retained-casts",
    "basis": "Line 636. Retail uses r25 as the common base for a PhoID-indexed word read followed by a halfword read. It doubles the offset word and adds four bytes before loading the phoneme-state ID.",
    "class": "mixed-width-storage"
+  },
+  {
+   "class": "C",
+   "path": "include/dolphin/math.h",
+   "category": "deref-cast",
+   "text": "#define NAN (*(float *)__float_nan)",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/float.h",
+     "text": "#define NAN (*(float*)__float_nan)"
+    },
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/float.h",
+     "text": "extern unsigned long __float_nan[];"
+    },
+    {
+     "path": "include/dolphin/math.h",
+     "text": "extern int __float_nan[];"
+    }
+   ],
+   "basis": "MSL NAN reads its integer backing array with the float view. The retail __float_nan symbol occupies 4 bytes of .sdata and is marked float. The Dolphin declaration uses int elements and the MSL declaration uses unsigned long elements. Both forms apply the float view to the same retail symbol.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "include/dolphin/math.h",
+   "category": "deref-cast",
+   "text": "#define HUGE_VAL (*(double *)__double_huge)",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/float.h",
+     "text": "#define HUGE_VAL (*(double*)__double_huge)"
+    },
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/float.h",
+     "text": "extern int __double_huge[];"
+    },
+    {
+     "path": "include/dolphin/math.h",
+     "text": "extern int __double_huge[];"
+    }
+   ],
+   "basis": "MSL HUGE_VAL reads its integer backing array with the double view. The SDK and MSL declarations agree on the array element type.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "include/dolphin/os.h",
+   "category": "primitive-cast",
+   "text": "#define OSPhysicalToCached(paddr) ((void*)((u32)(paddr) + OS_BASE_CACHED))",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os.h",
+     "text": "#define OSPhysicalToCached(paddr) ((void*)((u32)(paddr) + OS_BASE_CACHED))"
+    }
+   ],
+   "basis": "The release OSPhysicalToCached macro implements the same SDK address conversion as July scoped 0x3af84, with unsigned long paddr at 0x3afb5. Its u32 address expression requires the outer cast to produce the SDK void * result.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "include/dolphin/os.h",
+   "category": "primitive-cast",
+   "text": "#define OSPhysicalToUncached(paddr) ((void*)((u32)(paddr) + OS_BASE_UNCACHED))",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os.h",
+     "text": "#define OSPhysicalToUncached(paddr) ((void*)((u32)(paddr) + OS_BASE_UNCACHED))"
+    }
+   ],
+   "basis": "The release OSPhysicalToUncached macro implements the same SDK address conversion as July scoped 0x3afda, with unsigned long paddr at 0x3b00d. Its u32 address expression requires the outer cast to produce the SDK void * result.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "include/dolphin/os.h",
+   "category": "primitive-cast",
+   "text": "#define OSCachedToPhysical(caddr) ((u32)((u8*)(caddr)-OS_BASE_CACHED))",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os.h",
+     "text": "#define OSCachedToPhysical(caddr) ((u32)((u8*)(caddr)-OS_BASE_CACHED))"
+    }
+   ],
+   "basis": "The release OSCachedToPhysical macro implements the same SDK address conversion as July scoped 0x3b032, with void *caddr at 0x3b063. The void * input requires a byte-pointer view for address subtraction.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "include/dolphin/os.h",
+   "category": "primitive-cast",
+   "text": "#define OSUncachedToPhysical(ucaddr) ((u32)((u8*)(ucaddr)-OS_BASE_UNCACHED))",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os.h",
+     "text": "#define OSUncachedToPhysical(ucaddr) ((u32)((u8*)(ucaddr)-OS_BASE_UNCACHED))"
+    }
+   ],
+   "basis": "The release OSUncachedToPhysical macro implements the same SDK address conversion as July scoped 0x3b088, with void *ucaddr at 0x3b0bb. The void * input requires a byte-pointer view for address subtraction.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/ar/ar.c",
+   "category": "primitive-cast",
+   "text": "*(u32*)OSPhysicalToUncached(0x00D0) = ARAM_size;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os.h",
+     "text": "#define OSPhysicalToUncached(paddr) ((void*)((u32)(paddr) + OS_BASE_UNCACHED))"
+    }
+   ],
+   "basis": "The SDK OSPhysicalToUncached result is void * (July scoped 0x3afda). The store requires a u32 lvalue.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/card/CARDFormat.c",
+   "category": "typed-cast",
+   "text": "dir = (CARDDir *)((u8 *)card->workArea + (1 + i) * CARD_SYSTEM_BLOCK_SIZE);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "BOOL attached;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback apiCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback eraseCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback exiCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback extCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback txCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback unlockCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback xferCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDDir* currentDir;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDFileInfo* fileInfo;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "DSPTaskInfo task;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "OSAlarm alarm;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "OSThreadQueue threadQueue;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "const DVDDiskID* diskID;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int formatStep;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int mountStep;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int repeat;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int retry;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 cmdlen;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 latency;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 result;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 sectorSize;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 xferred;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "typedef struct CARDControl {"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "typedef struct CARDDir {"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 cBlock;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 freeNo;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 iconFormat;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 iconSpeed;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 length;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 pageSize;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 size;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 startBlock;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 vendorID;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16* currentFat;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 addr;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 cid;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 commentAddr; // 0xffffffff if not used"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 iconAddr; // 0xffffffff if not used"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 scramble;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 time; // seconds since 01/01/2000 midnight"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 _padding0;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 _padding1[2];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 bannerFormat;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 cmd[9];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 company[2];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 copyTimes;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 fileName[CARD_FILENAME_MAX];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 gameName[4];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 id[12];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 permission;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "void* buffer;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "void* workArea;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "vu32 mode;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "} CARDControl;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "} CARDDir;"
+    },
+    {
+     "path": "src/dolphin/card/CARDFormat.c",
+     "text": "CARDControl *card;"
+    }
+   ],
+   "basis": "July full #17092 (CARDControl.workArea : void *). July full #17096 gives the CARDDir * work-area view; this site addresses the named directory system block.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/card/CARDFormat.c",
+   "category": "primitive-cast",
+   "text": "fat = (u16 *)((u8 *)card->workArea + (3 + i) * CARD_SYSTEM_BLOCK_SIZE);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "BOOL attached;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback apiCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback eraseCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback exiCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback extCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback txCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback unlockCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDCallback xferCallback;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDDir* currentDir;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "CARDFileInfo* fileInfo;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "DSPTaskInfo task;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "OSAlarm alarm;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "OSThreadQueue threadQueue;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "const DVDDiskID* diskID;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int formatStep;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int mountStep;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int repeat;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "int retry;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 cmdlen;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 latency;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 result;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 sectorSize;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "s32 xferred;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "typedef struct CARDControl {"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 cBlock;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 freeNo;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 pageSize;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 size;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 startBlock;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16 vendorID;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u16* currentFat;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 addr;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 cid;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u32 scramble;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 cmd[9];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 id[12];"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "void* buffer;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "void* workArea;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "vu32 mode;"
+    },
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "} CARDControl;"
+    },
+    {
+     "path": "src/dolphin/card/CARDFormat.c",
+     "text": "CARDControl *card;"
+    }
+   ],
+   "basis": "July full #17092 (CARDControl.workArea : void *). July full #17100 gives the unsigned short * FAT view; this site addresses the named FAT system block.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/card/CARDRdwr.c",
+   "category": "primitive-cast",
+   "text": "card->buffer = (u8 *)card->buffer + CARD_SEG_SIZE;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "void* buffer;"
+    }
+   ],
+   "basis": "The SDK CARDControl.buffer slot is void * (July scoped 0x83f06). CARD_SEG_SIZE advances that buffer in bytes, so the intermediate u8 * is required even though the assignment receiver is void *.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/card/CARDWrite.c",
+   "category": "primitive-cast",
+   "text": "DCStoreRange((void *)buf, (u32)length);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/card.h",
+     "text": "s32 CARDWriteAsync(CARDFileInfo* fileInfo, const void* addr, s32 length, s32 offset,"
+    },
+    {
+     "path": "include/dolphin/os/OSCache.h",
+     "text": "void DCStoreRange(void* addr, u32 nBytes);"
+    }
+   ],
+   "basis": "The SDK CARDWriteAsync input is const void *. The SDK DCStoreRange first parameter is void *. The cast is required at that qualification boundary.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/card/CARDWrite.c",
+   "category": "primitive-cast",
+   "text": "card->buffer = (void *)buf;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "void* buffer;"
+    },
+    {
+     "path": "include/dolphin/card.h",
+     "text": "s32 CARDWriteAsync(CARDFileInfo* fileInfo, const void* addr, s32 length, s32 offset,"
+    }
+   ],
+   "basis": "The SDK CARDWriteAsync input is const void *. The SDK CARDControl.buffer slot is void * (July scoped 0x83f06). The cast is required at that qualification boundary.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/exi/EXIBios.c",
+   "category": "primitive-cast",
+   "text": "buf = (u8*)buf + xLen;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/exi.h",
+     "text": "BOOL EXIImmEx(s32 channel, void *buffer, s32 length, u32 type);"
+    }
+   ],
+   "basis": "The SDK EXIImmEx declares its input buffer as void * (July scoped parameter 0xce81c). Byte stepping requires u8 *.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/exi/EXIUart.c",
+   "category": "primitive-cast",
+   "text": "buf = (char *)buf + xLen;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/exi/EXIUart.c",
+     "text": "u32 WriteUARTN(void *buf, unsigned long len)"
+    }
+   ],
+   "basis": "The SDK WriteUARTN definition declares void *buf, confirmed in the July scoped parameter DIE 0xd021e. Byte stepping requires char *.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/gx/GXDisplayList.c",
+   "category": "primitive-cast",
+   "text": "DisplayListFifo.top = (u8 *)list + size - 4;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/gx/GXDispList.h",
+     "text": "void GXBeginDisplayList(void* list, u32 size);"
+    },
+    {
+     "path": "include/dolphin/gx/GXPriv.h",
+     "text": "u8 *top;"
+    }
+   ],
+   "basis": "The SDK GXBeginDisplayList input is void *. The private SDK FIFO top member is unsigned char * (July scoped 0x96992); the cast is required for byte-address arithmetic.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/gx/GXDisplayList.c",
+   "category": "typed-cast",
+   "text": "GXSetCPUFifo((GXFifoObj *)&DisplayListFifo);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/gx/GXFifo.h",
+     "text": "void GXSetCPUFifo(GXFifoObj* fifo);"
+    },
+    {
+     "path": "include/dolphin/gx/GXFifo.h",
+     "text": "void __GXSaveCPUFifoAux(struct __GXFifoObj *realFifo);"
+    },
+    {
+     "path": "include/dolphin/gx/GXPriv.h",
+     "text": "struct __GXFifoObj {"
+    },
+    {
+     "path": "src/dolphin/gx/GXDisplayList.c",
+     "text": "__GXSaveCPUFifoAux(&DisplayListFifo);"
+    },
+    {
+     "path": "src/dolphin/gx/GXDisplayList.c",
+     "text": "static struct __GXFifoObj DisplayListFifo;"
+    }
+   ],
+   "basis": "The SDK GXSetCPUFifo takes GXFifoObj * (July scoped 0x99421/0x99460). Its operand is the private SDK FIFO record, also passed uncast to __GXSaveCPUFifoAux. Retail DisplayListFifo is a local .bss object of size 0x24 (GP6E01 symbols line 7983).",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/gx/GXTexture.c",
+   "category": "typed-cast",
+   "text": "tlr = (__GXTlutRegionInt *)gx->tlutRegionCallback(t->tlutName);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/gx/GXPriv.h",
+     "text": "GXTlutRegion* (*tlutRegionCallback)(u32);"
+    },
+    {
+     "path": "include/dolphin/gx/GXTexture.h",
+     "text": "typedef GXTlutRegion* (*GXTlutRegionCallback)(u32 idx);"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "__GXTlutRegionInt *tlr;"
+    }
+   ],
+   "basis": "The SDK TLUT callback returns public GXTlutRegion * (July scoped member 0xaf42e). The distinct private receiver tlr is the SDK implementation view (July scoped 0xafc26).",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/gx/GXTexture.c",
+   "category": "typed-cast",
+   "text": "r = (__GXTlutRegionInt *)gx->tlutRegionCallback(tlut_name);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/gx/GXPriv.h",
+     "text": "GXTlutRegion* (*tlutRegionCallback)(u32);"
+    },
+    {
+     "path": "include/dolphin/gx/GXTexture.h",
+     "text": "typedef GXTlutRegion* (*GXTlutRegionCallback)(u32 idx);"
+    },
+    {
+     "path": "src/dolphin/gx/GXTexture.c",
+     "text": "__GXTlutRegionInt *r;"
+    }
+   ],
+   "basis": "The SDK TLUT callback returns public GXTlutRegion * (July scoped member 0xaf42e). The distinct private receiver r is the SDK implementation view (July scoped 0xb02cd).",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OS.c",
+   "category": "deref-cast",
+   "text": "bi2StartAddr = *(void**)OSPhysicalToCached(0xF4);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os.h",
+     "text": "#define OSPhysicalToCached(paddr) ((void*)((u32)(paddr) + OS_BASE_CACHED))"
+    }
+   ],
+   "basis": "The SDK OSPhysicalToCached result is void * (July scoped 0x3af84). The cast is required to access the pointer-valued BI2 boot slot.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/os/OS.c",
+   "category": "typed-cast",
+   "text": "BI2DebugFlag = &((BI2Debug*)bi2StartAddr)->debugFlag;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "int trackLocation; // 0x10"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "int trackSize;     // 0x14"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "s32 debugMonSize;  // 0x0"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "s32 simMemSize;    // 0x4"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "typedef struct BI2Debug {"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "u32 argOffset;     // 0x8"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "u32 countryCode;   // 0x18"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "u32 debugFlag;     // 0xC"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "u32 padSpec;       // 0x24"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "u8 unk[8];         // 0x1C"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "} BI2Debug;"
+    },
+    {
+     "path": "src/dolphin/os/OS.c",
+     "text": "void* bi2StartAddr;"
+    }
+   ],
+   "basis": "July scoped DIE 0x3a6e4 (OSInit.bi2StartAddr : void *). The SDK BI2Debug layout declares the debugFlag word at 0xC.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/os/OS.c",
+   "category": "typed-cast",
+   "text": "__PADSpec = ((BI2Debug*)bi2StartAddr)->padSpec;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "int trackLocation; // 0x10"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "int trackSize;     // 0x14"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "s32 debugMonSize;  // 0x0"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "s32 simMemSize;    // 0x4"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "typedef struct BI2Debug {"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "u32 argOffset;     // 0x8"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "u32 countryCode;   // 0x18"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "u32 debugFlag;     // 0xC"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "u32 padSpec;       // 0x24"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "u8 unk[8];         // 0x1C"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "} BI2Debug;"
+    },
+    {
+     "path": "src/dolphin/os/OS.c",
+     "text": "void* bi2StartAddr;"
+    }
+   ],
+   "basis": "July scoped DIE 0x3a6e4 (OSInit.bi2StartAddr : void *). The SDK BI2Debug layout declares the padSpec word at 0x24.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OS.c",
+   "category": "deref-cast",
+   "text": "*(u8*)OSPhysicalToCached(0x30E8) = *BI2DebugFlag;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os.h",
+     "text": "#define OSPhysicalToCached(paddr) ((void*)((u32)(paddr) + OS_BASE_CACHED))"
+    }
+   ],
+   "basis": "The SDK OSPhysicalToCached result is void * (July scoped 0x3af84). The cast is required to access a u8 debug flag.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OS.c",
+   "category": "deref-cast",
+   "text": "*(u8*)OSPhysicalToCached(0x30E9) = __PADSpec;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os.h",
+     "text": "#define OSPhysicalToCached(paddr) ((void*)((u32)(paddr) + OS_BASE_CACHED))"
+    }
+   ],
+   "basis": "The SDK OSPhysicalToCached result is void * (July scoped 0x3af84). The cast is required to access a u8 PAD selector.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OS.c",
+   "category": "deref-cast",
+   "text": "BI2DebugFlagHolder = *(u8*)OSPhysicalToCached(0x30E8);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os.h",
+     "text": "#define OSPhysicalToCached(paddr) ((void*)((u32)(paddr) + OS_BASE_CACHED))"
+    }
+   ],
+   "basis": "The SDK OSPhysicalToCached result is void * (July scoped 0x3af84). The cast is required to access a u8 debug flag.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OS.c",
+   "category": "deref-cast",
+   "text": "__PADSpec = *(u8*)OSPhysicalToCached(0x30E9);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os.h",
+     "text": "#define OSPhysicalToCached(paddr) ((void*)((u32)(paddr) + OS_BASE_CACHED))"
+    }
+   ],
+   "basis": "The SDK OSPhysicalToCached result is void * (July scoped 0x3af84). The cast is required to access a u8 PAD selector.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OS.c",
+   "category": "primitive-cast",
+   "text": "opCodeAddr = (u32*)__OSEVSetNumber;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/os/OS.c",
+     "text": "entry __OSEVSetNumber"
+    },
+    {
+     "path": "src/dolphin/os/OS.c",
+     "text": "void __OSEVSetNumber(void);"
+    }
+   ],
+   "basis": "The SDK exception-vector interface declares __OSEVSetNumber as a code entry. Retail GP6E01 symbols place it at .text:0x80098118. The cast supplies a word for an opcode patch.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OS.c",
+   "category": "primitive-cast",
+   "text": "handlerStart = (u8*)__OSEVStart;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/os/OS.c",
+     "text": "entry __OSEVStart"
+    },
+    {
+     "path": "src/dolphin/os/OS.c",
+     "text": "void __OSEVStart(void);"
+    }
+   ],
+   "basis": "The SDK exception-vector interface declares __OSEVStart as a code entry. Retail GP6E01 symbols place it at .text:0x800980B0. The cast supplies a byte pointer to the vector to copy.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OS.c",
+   "category": "primitive-cast",
+   "text": "handlerSize = (u32)((u8*)__OSEVEnd - (u8*)__OSEVStart);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/os/OS.c",
+     "text": "entry __OSEVEnd"
+    },
+    {
+     "path": "src/dolphin/os/OS.c",
+     "text": "entry __OSEVStart"
+    },
+    {
+     "path": "src/dolphin/os/OS.c",
+     "text": "void __OSEVEnd(void);"
+    },
+    {
+     "path": "src/dolphin/os/OS.c",
+     "text": "void __OSEVStart(void);"
+    }
+   ],
+   "basis": "The SDK exception-vector interface declares __OSEVEnd as a code entry. Retail GP6E01 symbols place it at .text:0x80098148. The cast supplies the byte end of the vector. | The SDK exception-vector interface declares __OSEVStart as a code entry. Retail GP6E01 symbols place it at .text:0x800980B0. The cast supplies the byte start of the vector.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OS.c",
+   "category": "primitive-cast",
+   "text": "u32* ops = (u32*)__DBVECTOR;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/os/OS.c",
+     "text": "entry __DBVECTOR"
+    },
+    {
+     "path": "src/dolphin/os/OS.c",
+     "text": "void __DBVECTOR(void);"
+    }
+   ],
+   "basis": "The SDK exception-vector interface declares __DBVECTOR as a code entry. Retail GP6E01 symbols place it at .text:0x80098108. The cast supplies a word pointer for opcode updates.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OSAlloc.c",
+   "category": "primitive-cast",
+   "text": "return (u8 *)cell + HEADERSIZE;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os/OSAlloc.h",
+     "text": "void* OSAllocFromHeap(OSHeapHandle heap, u32 size);"
+    },
+    {
+     "path": "src/dolphin/os/OSAlloc.c",
+     "text": "#define HEADERSIZE 32u"
+    }
+   ],
+   "basis": "The SDK OSAllocFromHeap uses a typed Cell * header and exposes the payload as void *. The cast supplies the byte view before the named HEADERSIZE displacement. July scoped 0x3c826 confirms the operand declaration.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OSAlloc.c",
+   "category": "primitive-cast",
+   "text": "arenaStart = (char *)HeapArray + arraySize;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os/OSAlloc.h",
+     "text": "void* OSInitAlloc(void* arenaStart, void* arenaEnd, int maxHeaps);"
+    },
+    {
+     "path": "src/dolphin/os/OSAlloc.c",
+     "text": "arraySize = maxHeaps * sizeof(struct HeapDesc);"
+    },
+    {
+     "path": "src/dolphin/os/OSAlloc.c",
+     "text": "static struct HeapDesc *HeapArray;"
+    }
+   ],
+   "basis": "The SDK OSInitAlloc returns the next usable arena address as void *. HeapArray is the SDK heap-descriptor array base. The cast supplies a byte view for the descriptor array extent. July scoped 0x3c373 confirms the operand declaration.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OSCache.c",
+   "category": "cast-offset",
+   "text": "destAddr = (u8 *)destAddr + 4096;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os/OSCache.h",
+     "text": "u32 LCStoreData(void* destAddr, void* srcAddr, u32 nBytes);"
+    },
+    {
+     "path": "src/dolphin/os/OSCache.c",
+     "text": "u32 LCStoreData(void *destAddr, void *srcAddr, u32 nBytes)"
+    }
+   ],
+   "basis": "The SDK LCStoreData declares void *destAddr. The cast is required to step the generic address in bytes between locked-cache transactions.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OSCache.c",
+   "category": "cast-offset",
+   "text": "srcAddr = (u8 *)srcAddr + 4096;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os/OSCache.h",
+     "text": "u32 LCStoreData(void* destAddr, void* srcAddr, u32 nBytes);"
+    },
+    {
+     "path": "src/dolphin/os/OSCache.c",
+     "text": "u32 LCStoreData(void *destAddr, void *srcAddr, u32 nBytes)"
+    }
+   ],
+   "basis": "The SDK LCStoreData declares void *srcAddr. The cast is required to step the generic address in bytes between locked-cache transactions.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OSContext.c",
+   "category": "typed-cast",
+   "text": "return (OSContext *)__OSCurrentContext;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "OSContext* OSGetCurrentContext();"
+    },
+    {
+     "path": "src/dolphin/os/OSContext.c",
+     "text": "volatile OSContext *__OSCurrentContext : (OS_BASE_CACHED | 0x00D4);"
+    }
+   ],
+   "basis": "The SDK fixed-address __OSCurrentContext declaration is volatile OSContext *. SDK OSGetCurrentContext returns OSContext * (July scoped 0x3ee7f). The cast crosses this qualification boundary.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OSError.c",
+   "category": "typed-cast",
+   "text": "OSSaveFPUContext((OSContext *)__OSFPUContext);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "extern volatile OSContext* __OSFPUContext : (0x800000D8);"
+    },
+    {
+     "path": "include/dolphin/os/OSContext.h",
+     "text": "void OSSaveFPUContext(OSContext* fpucontext);"
+    }
+   ],
+   "basis": "The SDK fixed-address __OSFPUContext declaration is volatile OSContext *. SDK OSSaveFPUContext accepts OSContext * (July scoped 0x3edf6). The cast crosses this qualification boundary.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OSFont.c",
+   "category": "deref-cast",
+   "text": "switch (*(int*)OSPhysicalToCached(0xCC)) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os.h",
+     "text": "#define OSPhysicalToCached(paddr) ((void*)((u32)(paddr) + OS_BASE_CACHED))"
+    }
+   ],
+   "basis": "The SDK OSPhysicalToCached result is void * (July scoped 0x3af84). The cast is required to access the integer TV-format switch value.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OSInterrupt.c",
+   "category": "deref-cast",
+   "text": "*(OSInterruptMask *)OSPhysicalToCached(0x00C4) = 0;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os.h",
+     "text": "#define OSPhysicalToCached(paddr) ((void*)((u32)(paddr) + OS_BASE_CACHED))"
+    },
+    {
+     "path": "include/dolphin/os/OSInterrupt.h",
+     "text": "typedef u32 OSInterruptMask;"
+    }
+   ],
+   "basis": "The SDK OSPhysicalToCached result is void * (July scoped 0x3af84). The SDK typedef OSInterruptMask supplies the word type required for the load or store.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OSInterrupt.c",
+   "category": "deref-cast",
+   "text": "*(OSInterruptMask *)OSPhysicalToCached(0x00C8) = 0;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os.h",
+     "text": "#define OSPhysicalToCached(paddr) ((void*)((u32)(paddr) + OS_BASE_CACHED))"
+    },
+    {
+     "path": "include/dolphin/os/OSInterrupt.h",
+     "text": "typedef u32 OSInterruptMask;"
+    }
+   ],
+   "basis": "The SDK OSPhysicalToCached result is void * (July scoped 0x3af84). The SDK typedef OSInterruptMask supplies the word type required for the load or store.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OSInterrupt.c",
+   "category": "deref-cast",
+   "text": "prev = *(OSInterruptMask *)OSPhysicalToCached(0x00C4);",
+   "count": 2,
+   "requires": [
+    {
+     "path": "include/dolphin/os.h",
+     "text": "#define OSPhysicalToCached(paddr) ((void*)((u32)(paddr) + OS_BASE_CACHED))"
+    },
+    {
+     "path": "include/dolphin/os/OSInterrupt.h",
+     "text": "typedef u32 OSInterruptMask;"
+    }
+   ],
+   "basis": "The SDK OSPhysicalToCached result is void * (July scoped 0x3af84). The SDK typedef OSInterruptMask supplies the word type required for the load or store.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OSInterrupt.c",
+   "category": "deref-cast",
+   "text": "local = *(OSInterruptMask *)OSPhysicalToCached(0x00C8);",
+   "count": 2,
+   "requires": [
+    {
+     "path": "include/dolphin/os.h",
+     "text": "#define OSPhysicalToCached(paddr) ((void*)((u32)(paddr) + OS_BASE_CACHED))"
+    },
+    {
+     "path": "include/dolphin/os/OSInterrupt.h",
+     "text": "typedef u32 OSInterruptMask;"
+    }
+   ],
+   "basis": "The SDK OSPhysicalToCached result is void * (July scoped 0x3af84). The SDK typedef OSInterruptMask supplies the word type required for the load or store.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OSInterrupt.c",
+   "category": "deref-cast",
+   "text": "*(OSInterruptMask *)OSPhysicalToCached(0x00C4) = global;",
+   "count": 2,
+   "requires": [
+    {
+     "path": "include/dolphin/os.h",
+     "text": "#define OSPhysicalToCached(paddr) ((void*)((u32)(paddr) + OS_BASE_CACHED))"
+    },
+    {
+     "path": "include/dolphin/os/OSInterrupt.h",
+     "text": "typedef u32 OSInterruptMask;"
+    }
+   ],
+   "basis": "The SDK OSPhysicalToCached result is void * (July scoped 0x3af84). The SDK typedef OSInterruptMask supplies the word type required for the load or store.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OSInterrupt.c",
+   "category": "deref-cast",
+   "text": "unmasked = cause & ~(*(OSInterruptMask *)OSPhysicalToCached(0x00C4) | *(OSInterruptMask *)OSPhysicalToCached(0x00C8));",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os.h",
+     "text": "#define OSPhysicalToCached(paddr) ((void*)((u32)(paddr) + OS_BASE_CACHED))"
+    },
+    {
+     "path": "include/dolphin/os/OSInterrupt.h",
+     "text": "typedef u32 OSInterruptMask;"
+    }
+   ],
+   "basis": "The SDK OSPhysicalToCached result is void * (July scoped 0x3af84). The SDK typedef OSInterruptMask supplies the word type required for the load or store.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/os/OSLink.c",
+   "category": "typed-cast",
+   "text": "for (rel = (OSRel*)imp->offset; rel->type != R_DOLPHIN_END; rel++) {",
+   "count": 2,
+   "requires": [
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "struct OSImportInfo {"
+    },
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "typedef struct OSImportInfo OSImportInfo;"
+    },
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "typedef struct OSRel OSRel;"
+    },
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "u32 offset;    // offset to OSRel instructions"
+    },
+    {
+     "path": "src/dolphin/os/OSLink.c",
+     "text": "OSImportInfo* imp;"
+    }
+   ],
+   "basis": "July scoped DIE 0x4416c (OSImportInfo.offset : unsigned long). The SDK OSImportInfo field is the offset to OSRel instructions.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/os/OSLink.c",
+   "category": "primitive-cast",
+   "text": "p = (u32*)OS_SECTIONINFO_OFFSET(si->offset);",
+   "count": 2,
+   "requires": [
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "struct OSSectionInfo {"
+    },
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "typedef struct OSSectionInfo OSSectionInfo;"
+    },
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "u32 offset;"
+    },
+    {
+     "path": "src/dolphin/os/OSLink.c",
+     "text": "OSSectionInfo* si;"
+    }
+   ],
+   "basis": "July scoped DIE 0x4425e (OSSectionInfo.offset : unsigned long). The SDK OS_SECTIONINFO_OFFSET macro extracts the section address for the u32 write cursor.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OSLink.c",
+   "category": "primitive-cast",
+   "text": "DCFlushRange((void*)offset, siFlush->size);",
+   "count": 4,
+   "requires": [
+    {
+     "path": "include/dolphin/os/OSCache.h",
+     "text": "void DCFlushRange(void* addr, u32 nBytes);"
+    },
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "#define OS_SECTIONINFO_OFFSET(offset) ((offset) & ~0x1)"
+    },
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "struct OSSectionInfo {"
+    },
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "u32 offset;"
+    },
+    {
+     "path": "src/dolphin/os/OSLink.c",
+     "text": "offset = OS_SECTIONINFO_OFFSET(siFlush->offset);"
+    },
+    {
+     "path": "src/dolphin/os/OSLink.c",
+     "text": "u32 offset;"
+    }
+   ],
+   "basis": "The operand is copied from SDK OSSectionInfo.offset (unsigned long, July scoped 0x4425e and full #16266) through OS_SECTIONINFO_OFFSET, which preserves the unsigned word type. SDK DCFlushRange takes void * (July scoped 0x3dadc), requiring the integer-to-pointer conversion.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OSLink.c",
+   "category": "primitive-cast",
+   "text": "ICInvalidateRange((void*)offset, siFlush->size);",
+   "count": 4,
+   "requires": [
+    {
+     "path": "include/dolphin/os/OSCache.h",
+     "text": "void ICInvalidateRange(void* addr, u32 nBytes);"
+    },
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "#define OS_SECTIONINFO_OFFSET(offset) ((offset) & ~0x1)"
+    },
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "struct OSSectionInfo {"
+    },
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "u32 offset;"
+    },
+    {
+     "path": "src/dolphin/os/OSLink.c",
+     "text": "offset = OS_SECTIONINFO_OFFSET(siFlush->offset);"
+    },
+    {
+     "path": "src/dolphin/os/OSLink.c",
+     "text": "u32 offset;"
+    }
+   ],
+   "basis": "The operand is copied from SDK OSSectionInfo.offset (unsigned long, July scoped 0x4425e and full #16266) through OS_SECTIONINFO_OFFSET, which preserves the unsigned word type. SDK ICInvalidateRange takes void * (July scoped 0x3dd7a), requiring the integer-to-pointer conversion.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OSLink.c",
+   "category": "typed-cast",
+   "text": "moduleHeader = (OSModuleHeader*)newModule;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "BOOL OSLink(OSModuleInfo* newModule, void* bss);"
+    },
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "BOOL OSLinkFixed(OSModuleInfo* newModule, void* bss);"
+    },
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "OSModuleInfo info;"
+    },
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "struct OSModuleHeader {"
+    },
+    {
+     "path": "src/dolphin/os/OSLink.c",
+     "text": "return Link(newModule, bss, FALSE);"
+    },
+    {
+     "path": "src/dolphin/os/OSLink.c",
+     "text": "return Link(newModule, bss, TRUE);"
+    },
+    {
+     "path": "src/dolphin/os/OSLink.c",
+     "text": "static BOOL Link(OSModuleInfo* newModule, void* bss, BOOL fixed) {"
+    }
+   ],
+   "basis": "The operand comes from the unchanged SDK OSLink/OSLinkFixed OSModuleInfo * argument. SDK OSModuleHeader embeds OSModuleInfo at offset zero (July full #16176); SDK relocation code needs the enclosing header pointer.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OSLink.c",
+   "category": "typed-cast",
+   "text": "Relocate(moduleHeader, (OSModuleHeader*)moduleInfo);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "OSModuleInfo info;"
+    },
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "OSModuleInfo* head;"
+    },
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "OSModuleInfo* next;"
+    },
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "struct OSModuleHeader {"
+    },
+    {
+     "path": "src/dolphin/os/OSLink.c",
+     "text": "OSModuleQueue __OSModuleInfoList AT_ADDRESS(OS_BASE_CACHED | 0x30C8);"
+    },
+    {
+     "path": "src/dolphin/os/OSLink.c",
+     "text": "for (moduleInfo = __OSModuleInfoList.head; moduleInfo; moduleInfo = moduleInfo->link.next) {"
+    }
+   ],
+   "basis": "The operand comes from the SDK module queue head/link OSModuleInfo *. SDK OSModuleHeader embeds OSModuleInfo at offset zero (July full #16176); SDK relocation code needs the enclosing header pointer.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OSLink.c",
+   "category": "typed-cast",
+   "text": "Relocate((OSModuleHeader*)moduleInfo, moduleHeader);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "OSModuleInfo info;"
+    },
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "OSModuleInfo* head;"
+    },
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "OSModuleInfo* next;"
+    },
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "struct OSModuleHeader {"
+    },
+    {
+     "path": "src/dolphin/os/OSLink.c",
+     "text": "OSModuleQueue __OSModuleInfoList AT_ADDRESS(OS_BASE_CACHED | 0x30C8);"
+    },
+    {
+     "path": "src/dolphin/os/OSLink.c",
+     "text": "for (moduleInfo = __OSModuleInfoList.head; moduleInfo; moduleInfo = moduleInfo->link.next) {"
+    }
+   ],
+   "basis": "The operand comes from the SDK module queue head/link OSModuleInfo *. SDK OSModuleHeader embeds OSModuleInfo at offset zero (July full #16176); SDK relocation code needs the enclosing header pointer.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OSLink.c",
+   "category": "typed-cast",
+   "text": "moduleHeader = (OSModuleHeader*)oldModule;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "BOOL OSUnlink(OSModuleInfo* oldModule);"
+    },
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "OSModuleInfo info;"
+    },
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "struct OSModuleHeader {"
+    },
+    {
+     "path": "src/dolphin/os/OSLink.c",
+     "text": "BOOL OSUnlink(OSModuleInfo* oldModule) {"
+    }
+   ],
+   "basis": "The operand comes from the SDK OSUnlink OSModuleInfo * argument. SDK OSModuleHeader embeds OSModuleInfo at offset zero (July full #16176); SDK relocation code needs the enclosing header pointer.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OSLink.c",
+   "category": "typed-cast",
+   "text": "Undo(moduleHeader, (OSModuleHeader*)moduleInfo);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "OSModuleInfo info;"
+    },
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "OSModuleInfo* head;"
+    },
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "OSModuleInfo* next;"
+    },
+    {
+     "path": "include/dolphin/os/OSModule.h",
+     "text": "struct OSModuleHeader {"
+    },
+    {
+     "path": "src/dolphin/os/OSLink.c",
+     "text": "OSModuleQueue __OSModuleInfoList AT_ADDRESS(OS_BASE_CACHED | 0x30C8);"
+    },
+    {
+     "path": "src/dolphin/os/OSLink.c",
+     "text": "for (moduleInfo = __OSModuleInfoList.head; moduleInfo; moduleInfo = moduleInfo->link.next) {"
+    }
+   ],
+   "basis": "The operand comes from the SDK module queue head/link OSModuleInfo *. SDK OSModuleHeader embeds OSModuleInfo at offset zero (July full #16176); SDK relocation code needs the enclosing header pointer.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OSMemory.c",
+   "category": "typed-cast",
+   "text": "return ((OSBootInfo*)OSPhysicalToCached(0x0))->memorySize;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os.h",
+     "text": "#define OSPhysicalToCached(paddr) ((void*)((u32)(paddr) + OS_BASE_CACHED))"
+    },
+    {
+     "path": "include/dolphin/os/OSBootInfo.h",
+     "text": "u32 memorySize;"
+    }
+   ],
+   "basis": "The SDK OSPhysicalToCached result is void * (July scoped 0x3af84). The cast is required to access the OSBootInfo memorySize field.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/os/OSMemory.c",
+   "category": "deref-cast",
+   "text": "return *(u32 *)(OSPhysicalToCached(0x00F0));",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os.h",
+     "text": "#define OSPhysicalToCached(paddr) ((void*)((u32)(paddr) + OS_BASE_CACHED))"
+    }
+   ],
+   "basis": "The SDK OSPhysicalToCached result is void * (July scoped 0x3af84). The cast is required to access the u32 secondary memory size.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/thp/THPAudio.c",
+   "category": "typed-cast",
+   "text": "header = (THPAudioRecordHeader *)audioFrame;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/thp/THPAudio.h",
+     "text": "typedef struct THPAudioRecordHeader {"
+    },
+    {
+     "path": "include/dolphin/thp/THPAudio.h",
+     "text": "u32 THPAudioDecode(s16* audioBuffer, u8* audioFrame, s32 flag);"
+    }
+   ],
+   "basis": "The SDK THPAudioDecode declares audioFrame as u8 *. The same SDK header declares the THPAudioRecordHeader wire view, so the cast is required before accessing record fields.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/thp/THPDec.c",
+   "category": "primitive-cast",
+   "text": "__THPWorkArea = (u8 *)OSRoundUp32B(__THPWorkArea) + sizeof(THPFileInfo);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os.h",
+     "text": "#define OSRoundUp32B(v) (((u32)(v + 31) & ~31))"
+    },
+    {
+     "path": "include/dolphin/thp/THPVideoDecode.h",
+     "text": "s32 THPVideoDecode(void* file, void* tileY, void* tileU, void* tileV, void* work);"
+    },
+    {
+     "path": "src/dolphin/thp/THPDec.c",
+     "text": "static u8 *__THPWorkArea;"
+    }
+   ],
+   "basis": "The SDK OSRoundUp32B returns an integer u32 alignment result. The SDK THP work-buffer layout uses a u8 * cursor and advances it by the THPFileInfo byte extent.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/vi/vi.c",
+   "category": "deref-cast",
+   "text": "*(u32*)OSPhysicalToCached(0xCC) = tv;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os.h",
+     "text": "#define OSPhysicalToCached(paddr) ((void*)((u32)(paddr) + OS_BASE_CACHED))"
+    }
+   ],
+   "basis": "The SDK OSPhysicalToCached result is void * (July scoped 0x3af84). The cast is required to access a u32 TV-mode slot.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "path": "src/dolphin/vi/vi.c",
+   "category": "deref-cast",
+   "text": "tvInBootrom = *(u32*)OSPhysicalToCached(0xCC);",
+   "count": 2,
+   "requires": [
+    {
+     "path": "include/dolphin/os.h",
+     "text": "#define OSPhysicalToCached(paddr) ((void*)((u32)(paddr) + OS_BASE_CACHED))"
+    }
+   ],
+   "basis": "The SDK OSPhysicalToCached result is void * (July scoped 0x3af84). The cast is required to access a u32 TV-mode slot.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/vi/vi.c",
+   "category": "primitive-cast",
+   "text": "return (void*)NextBufAddr;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/vifuncs.h",
+     "text": "void* VIGetNextFrameBuffer(void);"
+    },
+    {
+     "path": "src/dolphin/vi/vi.c",
+     "text": "static u32 NextBufAddr;"
+    }
+   ],
+   "basis": "July scoped DIE 0x62ed7 (NextBufAddr : unsigned long). The SDK VIGetNextFrameBuffer declaration returns void *.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/dolphin/vi/vi.c",
+   "category": "primitive-cast",
+   "text": "return (void*)CurrBufAddr;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/vifuncs.h",
+     "text": "void* VIGetCurrentFrameBuffer(void);"
+    },
+    {
+     "path": "src/dolphin/vi/vi.c",
+     "text": "static u32 CurrBufAddr;"
+    }
+   ],
+   "basis": "July scoped DIE 0x62efe (CurrBufAddr : unsigned long). The SDK VIGetCurrentFrameBuffer declaration returns void *.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/dpgenuw.c",
+   "category": "primitive-cast",
+   "text": "ActiveBoolDist = (u8 *) ActiveDist + This->InQueue->Size;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/gssdk/tos.h",
+     "text": "struct _INPUTQUEUE {"
+    },
+    {
+     "path": "include/gssdk/tos.h",
+     "text": "u16 Size;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/dpgenuw.c",
+     "text": "_DPGENUW *This = (_DPGENUW *) _This;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/dpgenuw.c",
+     "text": "struct _DPGENUW {"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/dpgenuw.c",
+     "text": "struct _INPUTQUEUE *InQueue; /* Signed distances received from the distance calculator. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/dpgenuw.c",
+     "text": "typedef struct _DPGENUW _DPGENUW;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/dpgenuw.c",
+     "text": "u16 *ActiveDist;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/dpgenuw.c",
+     "text": "u8 *ActiveBoolDist;"
+    }
+   ],
+   "basis": "voice dpgenuw.c DIE 0x14a18a (unsigned short *ActiveDist) / voice dpgenuw.c DIE 0x146272 (unsigned short Size) / voice dpgenuw.c DIE 0x14679e (struct _INPUTQUEUE *InQueue) / voice dpgenuw.c DIE 0x14a165 (struct _DPGENUW *This) / voice dpgenuw.c DIE 0x14a1b3 (unsigned char *ActiveBoolDist)",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/dpgenuw.c",
+   "category": "typed-cast",
+   "text": "InitRecognitionLanguage(This, (struct _LANGUAGE *)CParam1);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/dpgenuw.c",
+     "text": "static u8 ControlDpGenUw(struct _BLOCK *_This, u8 ControlId, u32 CParam1, u32 CParam2)"
+    }
+   ],
+   "basis": "voice dpgenuw.c DIE 0x14a119 (unsigned long CParam1). Voice dpgenuw.c DIE 0x149e2f declares the _LANGUAGE * callee parameter.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/dpgenuw.c",
+   "category": "typed-cast",
+   "text": "if (InitUserWords(This, (struct _INITUSERWORDDATA *) CParam1)) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/dpgenuw.c",
+     "text": "static u8 ControlDpGenUw(struct _BLOCK *_This, u8 ControlId, u32 CParam1, u32 CParam2)"
+    }
+   ],
+   "basis": "voice dpgenuw.c DIE 0x14a119 (unsigned long CParam1). Voice dpgenuw.c DIE 0x149ff1 declares the _INITUSERWORDDATA * callee parameter.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/dpgenuw.c",
+   "category": "typed-cast",
+   "text": "This->PhenTransPenal = ((struct _DYNPROG_PARAM *) CParam1)->TSCount;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/dpgenuw.c",
+     "text": "static u8 ControlDpGenUw(struct _BLOCK *_This, u8 ControlId, u32 CParam1, u32 CParam2)"
+    }
+   ],
+   "basis": "voice dpgenuw.c DIE 0x14a119 (unsigned long CParam1). Voice _DYNPROG_PARAM uses unsigned-long TSCount/TSEnable fields (nbestdp.c DIEs 0x165793 and 0x16576e).",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/dpgenuw.c",
+   "category": "typed-cast",
+   "text": "This->WordTransPenal = ((struct _DYNPROG_PARAM *) CParam1)->TSEnable;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/dpgenuw.c",
+     "text": "static u8 ControlDpGenUw(struct _BLOCK *_This, u8 ControlId, u32 CParam1, u32 CParam2)"
+    }
+   ],
+   "basis": "voice dpgenuw.c DIE 0x14a119 (unsigned long CParam1). Voice _DYNPROG_PARAM uses unsigned-long TSCount/TSEnable fields (nbestdp.c DIEs 0x165793 and 0x16576e).",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/dpgenuw.c",
+   "category": "typed-cast",
+   "text": "((struct _DYNPROG_PARAM *) CParam1)->TSCount = This->PhenTransPenal;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/dpgenuw.c",
+     "text": "static u8 ControlDpGenUw(struct _BLOCK *_This, u8 ControlId, u32 CParam1, u32 CParam2)"
+    }
+   ],
+   "basis": "voice dpgenuw.c DIE 0x14a119 (unsigned long CParam1). Voice _DYNPROG_PARAM uses unsigned-long TSCount/TSEnable fields (nbestdp.c DIEs 0x165793 and 0x16576e).",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/dpgenuw.c",
+   "category": "typed-cast",
+   "text": "((struct _DYNPROG_PARAM *) CParam1)->TSEnable = This->WordTransPenal;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/dpgenuw.c",
+     "text": "static u8 ControlDpGenUw(struct _BLOCK *_This, u8 ControlId, u32 CParam1, u32 CParam2)"
+    }
+   ],
+   "basis": "voice dpgenuw.c DIE 0x14a119 (unsigned long CParam1). Voice _DYNPROG_PARAM uses unsigned-long TSCount/TSEnable fields (nbestdp.c DIEs 0x165793 and 0x16576e).",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/dpgenuw.c",
+   "category": "typed-cast",
+   "text": "_DPGENUW *This = (_DPGENUW *) tosBaseBlockConstruct(",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/gssdk/tos.h",
+     "text": "struct _BLOCK *tosBaseBlockConstruct("
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/dpgenuw.c",
+     "text": "_DPGENUW *This = (_DPGENUW *) tosBaseBlockConstruct("
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/dpgenuw.c",
+     "text": "typedef struct _DPGENUW _DPGENUW;"
+    }
+   ],
+   "basis": "voice dpgenuw.c DIE 0x14a293 (struct _DPGENUW *This). Voice tinyos.c DIE 0x1c0482 returns struct _BLOCK *; dpgenuw.c DIE 0x14a293 gives the concrete receiver.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/dpscruw.c",
+   "category": "primitive-cast",
+   "text": "ActiveBoolDist = (u8 *) ActiveDist + This->InQueue->Size;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/gssdk/tos.h",
+     "text": "struct _INPUTQUEUE {"
+    },
+    {
+     "path": "include/gssdk/tos.h",
+     "text": "u16 Size;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/dpscruw.c",
+     "text": "_DPSCOREUW *This = (_DPSCOREUW *) _This;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/dpscruw.c",
+     "text": "struct _DPSCOREUW {"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/dpscruw.c",
+     "text": "struct _INPUTQUEUE *InQueue; /* Signed distances received from the distance calculator. */"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/dpscruw.c",
+     "text": "typedef struct _DPSCOREUW _DPSCOREUW;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/dpscruw.c",
+     "text": "u16 *ActiveDist;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/dpscruw.c",
+     "text": "u8 *ActiveBoolDist;"
+    }
+   ],
+   "basis": "voice dpscruw.c DIE 0x14f66c (unsigned short *ActiveDist) / voice dpscruw.c DIE 0x14b75d (unsigned short Size) / voice dpscruw.c DIE 0x14bc4d (struct _INPUTQUEUE *InQueue) / voice dpscruw.c DIE 0x14f647 (struct _DPSCOREUW *This) / voice dpscruw.c DIE 0x14f695 (unsigned char *ActiveBoolDist)",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/dpscruw.c",
+   "category": "typed-cast",
+   "text": "InitRecognitionLanguage(This, (struct _LANGUAGE *)CParam1);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/dpscruw.c",
+     "text": "static u8 ControlDpScoreUw(struct _BLOCK *_This, u8 ControlId, u32 CParam1, u32 CParam2)"
+    }
+   ],
+   "basis": "voice dpscruw.c DIE 0x14f5fb (unsigned long CParam1). Voice dpscruw.c DIE 0x14f259 declares the _LANGUAGE * callee parameter.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/dpscruw.c",
+   "category": "typed-cast",
+   "text": "if (InitScoreUserWords(This, (_INITSCOREWUSERWORDDATA *) CParam1)) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/gssdk/engine.h",
+     "text": "/* Distribution identifiers in path order. */"
+    },
+    {
+     "path": "include/gssdk/engine.h",
+     "text": "/* Distribution identifiers supplied for silence. */"
+    },
+    {
+     "path": "include/gssdk/engine.h",
+     "text": "/* Number of distribution entries in the sequence. */"
+    },
+    {
+     "path": "include/gssdk/engine.h",
+     "text": "/* Number of silence distribution entries. */"
+    },
+    {
+     "path": "include/gssdk/engine.h",
+     "text": "typedef struct _INITSCOREWUSERWORDDATA {"
+    },
+    {
+     "path": "include/gssdk/engine.h",
+     "text": "unsigned long NbrPhenoms;"
+    },
+    {
+     "path": "include/gssdk/engine.h",
+     "text": "unsigned long NbrSilPhenoms;"
+    },
+    {
+     "path": "include/gssdk/engine.h",
+     "text": "unsigned short *pPhenoms;"
+    },
+    {
+     "path": "include/gssdk/engine.h",
+     "text": "unsigned short *pSilPhenoms;"
+    },
+    {
+     "path": "include/gssdk/engine.h",
+     "text": "} _INITSCOREWUSERWORDDATA;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/dpscruw.c",
+     "text": "static u8 ControlDpScoreUw(struct _BLOCK *_This, u8 ControlId, u32 CParam1, u32 CParam2)"
+    }
+   ],
+   "basis": "voice dpscruw.c DIE 0x14f5fb (unsigned long CParam1). Voice dpscruw.c DIE 0x14f4c7 declares the _INITSCOREWUSERWORDDATA * callee parameter.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/dpscruw.c",
+   "category": "deref-cast",
+   "text": "*(u8 *) CParam1 = This->optionalPaths;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/dpscruw.c",
+     "text": "static u8 ControlDpScoreUw(struct _BLOCK *_This, u8 ControlId, u32 CParam1, u32 CParam2)"
+    }
+   ],
+   "basis": "voice dpscruw.c DIE 0x14f5fb (unsigned long CParam1). Voice dpscruw.c DIE 0x14bfb2 gives the unsigned-char payload written through the control argument.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/dpscruw.c",
+   "category": "typed-cast",
+   "text": "(_DPSCOREUW *) tosBaseBlockConstruct(pTos, BlockID, 1, 1, IdleDpScoreUwProcess,",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/gssdk/tos.h",
+     "text": "struct _BLOCK *tosBaseBlockConstruct("
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/dpscruw.c",
+     "text": "_DPSCOREUW *This ="
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/dpscruw.c",
+     "text": "struct _BLOCK *ConstructDpScoreUw(struct _TOS *pTos, u8 BlockID)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/dpscruw.c",
+     "text": "typedef struct _DPSCOREUW _DPSCOREUW;"
+    }
+   ],
+   "basis": "voice dpscruw.c DIE 0x14f6fc (struct _TOS *pTos) / voice dpscruw.c DIE 0x14f727 (unsigned char BlockID). Voice tinyos.c DIE 0x1c0482 returns struct _BLOCK *; dpscruw.c DIE 0x14f777 gives the _DPSCOREUW * receiver.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/exev_dp.c",
+   "category": "primitive-cast",
+   "text": "unsigned long *pScore = (unsigned long *)CParam;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/exev_dp.c",
+     "text": "unsigned long *pScore = (unsigned long *)CParam;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/exev_dp.c",
+     "text": "unsigned long CParam)"
+    }
+   ],
+   "basis": "voice exev_dp.c DIE 0x151c67 (unsigned long CParam)",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/gender.c",
+   "category": "deref-cast",
+   "text": "activity = *(f32 *)((void **)pInputs)[0];",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/flblocks/gender.c",
+     "text": "static void ReadFrame(_GENDER *This, void *pInputs, int NbrInputs)"
+    }
+   ],
+   "basis": "voice gender.c DIE 0x17b6ad (void *pInputs). The void * callback parameter carries a pointer table; slot 0 addresses the floating activity input.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/nbestdp.c",
+   "category": "typed-cast",
+   "text": "*pTemp = (struct _FASTALLO_FREE_NODE *)pDp1;",
+   "count": 7,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/nbestdp.c",
+     "text": "_ACTIVEDPSTATE *pDp1;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/nbestdp.c",
+     "text": "struct _FASTALLO_FREE_NODE **pTemp ="
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/nbestdp.c",
+     "text": "typedef struct _ACTIVEDPSTATE _ACTIVEDPSTATE;"
+    }
+   ],
+   "basis": "voice nbestdp.c DIE 0x1613d9 (struct _ACTIVEDPSTATE *pDp1). The original pTemp locals are struct _FASTALLO_FREE_NODE **; the assignment stores the recycled node in *pTemp. | voice nbestdp.c DIE 0x1628ee (struct _ACTIVEDPSTATE *pDp1). The original pTemp locals are struct _FASTALLO_FREE_NODE **; the assignment stores the recycled node in *pTemp.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/nbestdp.c",
+   "category": "typed-cast",
+   "text": "*pTemp = (struct _FASTALLO_FREE_NODE *)pDp1Dummy1;",
+   "count": 2,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/nbestdp.c",
+     "text": "_DUMMY1NODE *pDp1Dummy1;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/nbestdp.c",
+     "text": "struct _FASTALLO_FREE_NODE **pTemp ="
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/nbestdp.c",
+     "text": "typedef struct _DUMMY1NODE _DUMMY1NODE;"
+    }
+   ],
+   "basis": "voice nbestdp.c DIE 0x1613fe (struct _DUMMY1NODE *pDp1Dummy1). The original pTemp locals are struct _FASTALLO_FREE_NODE **; the assignment stores the recycled node in *pTemp. | voice nbestdp.c DIE 0x162913 (struct _DUMMY1NODE *pDp1Dummy1). The original pTemp locals are struct _FASTALLO_FREE_NODE **; the assignment stores the recycled node in *pTemp.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/nbestdp.c",
+   "category": "typed-cast",
+   "text": "*pTemp = (struct _FASTALLO_FREE_NODE *)pDp1Dummy2;",
+   "count": 2,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/nbestdp.c",
+     "text": "_DUMMY2NODE *pDp1Dummy2;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/nbestdp.c",
+     "text": "struct _FASTALLO_FREE_NODE **pTemp ="
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/nbestdp.c",
+     "text": "typedef struct _DUMMY2NODE _DUMMY2NODE;"
+    }
+   ],
+   "basis": "voice nbestdp.c DIE 0x161429 (struct _DUMMY2NODE *pDp1Dummy2). The original pTemp locals are struct _FASTALLO_FREE_NODE **; the assignment stores the recycled node in *pTemp. | voice nbestdp.c DIE 0x16293e (struct _DUMMY2NODE *pDp1Dummy2). The original pTemp locals are struct _FASTALLO_FREE_NODE **; the assignment stores the recycled node in *pTemp.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/blocks/nbestdp.c",
+   "category": "typed-cast",
+   "text": "*pTemp = (struct _FASTALLO_FREE_NODE *)New2Ptr;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/nbestdp.c",
+     "text": "_MINBACKTRACE *New2Ptr ="
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/nbestdp.c",
+     "text": "struct _FASTALLO_FREE_NODE **pTemp ="
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/nbestdp.c",
+     "text": "typedef struct _MINBACKTRACE _MINBACKTRACE;"
+    }
+   ],
+   "basis": "voice nbestdp.c DIE 0x164bb7 (struct _MINBACKTRACE *New2Ptr). The original pTemp locals are struct _FASTALLO_FREE_NODE **; the assignment stores the recycled node in *pTemp.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+   "category": "primitive-cast",
+   "text": "return (u16 *)(pCandidate + _cdbGetCodeBookSize(pLang, pCandidate));",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+     "text": "char *pCandidate = pPhenUserWordTraining;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/ctxdata/langdata.c",
+     "text": "static u16 *_langGetpDimensionsOfToneConversionMatrix(struct _LANGUAGE *pLang)"
+    }
+   ],
+   "basis": "voice langdata.c DIE 0x1b587a (char *pCandidate) / voice langdata.c DIE 0x1b5823 (struct _LANGUAGE *pLang). Voice langdata.c DIE 0x1b57d8 returns unsigned short *.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/common/tos/mqueue.c",
+   "category": "typed-cast",
+   "text": "Empty = Q->pReadPtrs[InQueue->ReadPos] == (struct _QUEUEELEM *)Q;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/tos/mqueue.c",
+     "text": "struct _QUEUE *Q;"
+    }
+   ],
+   "basis": "voice mqueue.c DIE 0x1bb74b (struct _QUEUE *Q). The comparison tests the queue pointer against a struct _QUEUEELEM * sentinel.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/rec1600/crsptrch.c",
+   "category": "primitive-cast",
+   "text": "const unsigned short *source = (const unsigned short *)pSpeechUnitLex",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/crsptrch.c",
+     "text": "struct _DICTSTATE **ppState, const unsigned long *pSpeechUnitLex)"
+    }
+   ],
+   "basis": "voice crsptrch.c DIE 0x113af1 (const unsigned long *pSpeechUnitLex). The const unsigned long * input is a packed lexicon; the dereferenced payload uses halfword units.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/rec1600/crsptrch.c",
+   "category": "primitive-cast",
+   "text": "const unsigned short *end = (const unsigned short *)pSpeechUnitLex",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/crsptrch.c",
+     "text": "struct _DICTSTATE **ppState, const unsigned long *pSpeechUnitLex)"
+    }
+   ],
+   "basis": "voice crsptrch.c DIE 0x113af1 (const unsigned long *pSpeechUnitLex). The const unsigned long * input is a packed lexicon; the end address uses halfword units.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+   "category": "typed-cast",
+   "text": "casrGetParamNoClearErrorLog((struct HCASR__ *)pEngine, 1, &TSEnable) != 0 ||",
+   "count": 2,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "static s32 casrGetParamNoClearErrorLog("
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "struct HCASR__ *hcAsr, u32 ParamID, unsigned long *pParamValue)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "u8 casrDoIsoWordSecondPass(struct _ENGINE *pEngine)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "u8 casrDoNormalSecondPass(struct _ENGINE *pEngine)"
+    }
+   ],
+   "basis": "voice spi1600.c DIE 0x12fe47 (struct _ENGINE *pEngine). Voice spi1600.c DIE 0x12df83 gives struct HCASR__ *hcAsr at the callee. | voice spi1600.c DIE 0x12fed9 (struct _ENGINE *pEngine). Voice spi1600.c DIE 0x12df83 gives struct HCASR__ *hcAsr at the callee.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+   "category": "typed-cast",
+   "text": "casrSetParamNoClearErrorLog((struct HCASR__ *)pEngine, 1, 0) != 0 ||",
+   "count": 2,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "static s32 casrSetParamNoClearErrorLog("
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "struct HCASR__ *hcAsr, unsigned long ParamID, unsigned long ParamValue)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "u8 casrDoIsoWordSecondPass(struct _ENGINE *pEngine)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "u8 casrDoNormalSecondPass(struct _ENGINE *pEngine)"
+    }
+   ],
+   "basis": "voice spi1600.c DIE 0x12fe47 (struct _ENGINE *pEngine). Voice spi1600.c DIE 0x12e1c5 gives struct HCASR__ *hcAsr at the callee. | voice spi1600.c DIE 0x12fed9 (struct _ENGINE *pEngine). Voice spi1600.c DIE 0x12e1c5 gives struct HCASR__ *hcAsr at the callee.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+   "category": "typed-cast",
+   "text": "casrSetParamNoClearErrorLog((struct HCASR__ *)pEngine, 1, TSEnable) != 0 ||",
+   "count": 2,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "static s32 casrSetParamNoClearErrorLog("
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "struct HCASR__ *hcAsr, unsigned long ParamID, unsigned long ParamValue)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "u8 casrDoIsoWordSecondPass(struct _ENGINE *pEngine)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "u8 casrDoNormalSecondPass(struct _ENGINE *pEngine)"
+    }
+   ],
+   "basis": "voice spi1600.c DIE 0x12fe47 (struct _ENGINE *pEngine). Voice spi1600.c DIE 0x12e1c5 gives struct HCASR__ *hcAsr at the callee. | voice spi1600.c DIE 0x12fed9 (struct _ENGINE *pEngine). Voice spi1600.c DIE 0x12e1c5 gives struct HCASR__ *hcAsr at the callee.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+   "category": "typed-cast",
+   "text": "if (casrGetParamNoClearErrorLog((struct HCASR__ *)pEngine, 1, &TSEnable) != 0) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "static s32 casrGetParamNoClearErrorLog("
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "struct HCASR__ *hcAsr, u32 ParamID, unsigned long *pParamValue)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "u8 casrDoSpelling(struct _ENGINE *pEngine)"
+    }
+   ],
+   "basis": "voice spi1600.c DIE 0x12ff6e (struct _ENGINE *pEngine). Voice spi1600.c DIE 0x12df83 gives struct HCASR__ *hcAsr at the callee.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+   "category": "typed-cast",
+   "text": "if (casrSetParamNoClearErrorLog((struct HCASR__ *)pEngine, 1, 0) != 0) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "static s32 casrSetParamNoClearErrorLog("
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "struct HCASR__ *hcAsr, unsigned long ParamID, unsigned long ParamValue)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "u8 casrDoSpelling(struct _ENGINE *pEngine)"
+    }
+   ],
+   "basis": "voice spi1600.c DIE 0x12ff6e (struct _ENGINE *pEngine). Voice spi1600.c DIE 0x12e1c5 gives struct HCASR__ *hcAsr at the callee.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+   "category": "typed-cast",
+   "text": "if (casrGetParamNoClearErrorLog((struct HCASR__ *)pEngine, 0xD, &MaxNBest) != 0) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "static s32 casrGetParamNoClearErrorLog("
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "struct HCASR__ *hcAsr, u32 ParamID, unsigned long *pParamValue)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "u8 casrDoSpelling(struct _ENGINE *pEngine)"
+    }
+   ],
+   "basis": "voice spi1600.c DIE 0x12ff6e (struct _ENGINE *pEngine). Voice spi1600.c DIE 0x12df83 gives struct HCASR__ *hcAsr at the callee.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+   "category": "typed-cast",
+   "text": "if (casrSetParamNoClearErrorLog((struct HCASR__ *)pEngine, 0xD, 0x2710) != 0) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "static s32 casrSetParamNoClearErrorLog("
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "struct HCASR__ *hcAsr, unsigned long ParamID, unsigned long ParamValue)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "u8 casrDoSpelling(struct _ENGINE *pEngine)"
+    }
+   ],
+   "basis": "voice spi1600.c DIE 0x12ff6e (struct _ENGINE *pEngine). Voice spi1600.c DIE 0x12e1c5 gives struct HCASR__ *hcAsr at the callee.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+   "category": "typed-cast",
+   "text": "if (casrSetParamNoClearErrorLog((struct HCASR__ *)pEngine, 1, TSEnable) != 0) return 1;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "static s32 casrSetParamNoClearErrorLog("
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "struct HCASR__ *hcAsr, unsigned long ParamID, unsigned long ParamValue)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "u8 casrDoSpelling(struct _ENGINE *pEngine)"
+    }
+   ],
+   "basis": "voice spi1600.c DIE 0x12ff6e (struct _ENGINE *pEngine). Voice spi1600.c DIE 0x12e1c5 gives struct HCASR__ *hcAsr at the callee.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+   "category": "typed-cast",
+   "text": "if (casrSetParamNoClearErrorLog((struct HCASR__ *)pEngine, 0xD, MaxNBest) != 0) return 1;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "static s32 casrSetParamNoClearErrorLog("
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "struct HCASR__ *hcAsr, unsigned long ParamID, unsigned long ParamValue)"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/rec1600/spi1600.c",
+     "text": "u8 casrDoSpelling(struct _ENGINE *pEngine)"
+    }
+   ],
+   "basis": "voice spi1600.c DIE 0x12ff6e (struct _ENGINE *pEngine). Voice spi1600.c DIE 0x12e1c5 gives struct HCASR__ *hcAsr at the callee.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/gsapi/callbacks.c",
+   "category": "primitive-cast",
+   "text": "pWordIdList = (unsigned long *)((u8 *)pEngine->pResult +",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/gssdk/gsapi_internal.h",
+     "text": "struct _GSAPI_ENGINE {"
+    },
+    {
+     "path": "include/gssdk/gsapi_internal.h",
+     "text": "struct _GSAPI_RESULT *pResult; /* Temporary result list delivered to the client. */"
+    },
+    {
+     "path": "src/gssdk_lib/gsapi/callbacks.c",
+     "text": "struct _GSAPI_ENGINE *pEngine = (struct _GSAPI_ENGINE *)u32UserData;"
+    },
+    {
+     "path": "src/gssdk_lib/gsapi/callbacks.c",
+     "text": "unsigned long *pWordIdList;"
+    }
+   ],
+   "basis": "voice callbacks.c DIE 0xd3d50 (struct _GSAPI_RESULT *pResult) / voice callbacks.c DIE 0xd4c29 (struct _GSAPI_ENGINE *pEngine) / voice callbacks.c DIE 0xd4d6d (unsigned long *pWordIdList). The aligned result-table extent precedes the word ID table; voice AlignToDword is DIE 0xd474e.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "A",
+   "path": "src/gssdk_lib/gsapi/callbacks.c",
+   "category": "typed-cast",
+   "text": "pDetailedWords = (struct _GSAPI_DETAILEDWORD *)((u8 *)pDetailedResults +",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/gsapi/callbacks.c",
+     "text": "struct _GSAPI_DETAILEDRESULT *pDetailedResults = NULL;"
+    },
+    {
+     "path": "src/gssdk_lib/gsapi/callbacks.c",
+     "text": "struct _GSAPI_DETAILEDWORD *pDetailedWords;"
+    }
+   ],
+   "basis": "voice callbacks.c DIE 0xd4cae (struct _GSAPI_DETAILEDRESULT *pDetailedResults) / voice callbacks.c DIE 0xd4cdf (struct _GSAPI_DETAILEDWORD *pDetailedWords). The aligned detailed-result table extent precedes the detailed-word table; voice AlignToDword is DIE 0xd474e.",
+   "decision": "dossier-ruling"
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/float.h",
+   "category": "deref-cast",
+   "text": "#define NAN (*(float*)__float_nan)",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/float.h",
+     "text": "extern unsigned long __float_nan[];"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/float.c",
+     "text": "unsigned long __float_nan[] = { 0x7FFFFFFF };"
+    }
+   ],
+   "basis": "NAN. MSL declares the backing array as integer words. Retail .sdata at 0x802BFB78 contains 0x7FFFFFFF. The floating value requires a binary32 view, as in the ruling's INFINITY example."
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/float.h",
+   "category": "deref-cast",
+   "text": "#define HUGE_VAL (*(double*)__double_huge)",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/float.h",
+     "text": "extern int __double_huge[];"
+    }
+   ],
+   "basis": "HUGE_VAL. MSL declares __double_huge as int[]. HUGE_VAL requires a binary64 view of those words. The operand evidence is the declaration."
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "include/PowerPC_EABI_Support/Msl/MSL_C/PPC_EABI/Include/math_ppc.h",
+   "category": "deref-cast",
+   "text": "switch (*(int *)&input & 0x7F800000) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/PPC_EABI/Include/math_ppc.h",
+     "text": "inline int __fpclassifyf(float input)"
+    },
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/float.h",
+     "text": "int __fpclassifyf(float);"
+    }
+   ],
+   "basis": "__fpclassifyf. Floating input is declared as float. The binary32 exponent mask operates on the integer word."
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "include/PowerPC_EABI_Support/Msl/MSL_C/PPC_EABI/Include/math_ppc.h",
+   "category": "deref-cast",
+   "text": "if (*(int *)&input & 0x007FFFFF) return FP_QNAN;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/PPC_EABI/Include/math_ppc.h",
+     "text": "inline int __fpclassifyf(float input)"
+    },
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/float.h",
+     "text": "int __fpclassifyf(float);"
+    }
+   ],
+   "basis": "__fpclassifyf. The binary32 fraction word is needed to distinguish NaN from infinity."
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "include/PowerPC_EABI_Support/Msl/MSL_C/PPC_EABI/Include/math_ppc.h",
+   "category": "deref-cast",
+   "text": "if (*(int *)&input & 0x007FFFFF) return FP_SUBNORMAL;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/PPC_EABI/Include/math_ppc.h",
+     "text": "inline int __fpclassifyf(float input)"
+    },
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/float.h",
+     "text": "int __fpclassifyf(float);"
+    }
+   ],
+   "basis": "__fpclassifyf. The binary32 fraction word is needed to distinguish a subnormal from zero."
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "include/PowerPC_EABI_Support/Msl/MSL_C/PPC_EABI/Include/math_ppc.h",
+   "category": "deref-cast",
+   "text": "switch (*(int *)&input & 0x7FF00000) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/PPC_EABI/Include/math_ppc.h",
+     "text": "inline int __fpclassifyd(double input)"
+    },
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/float.h",
+     "text": "int __fpclassifyd(double);"
+    }
+   ],
+   "basis": "__fpclassifyd. The declared double's first binary64 word holds the exponent."
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "include/PowerPC_EABI_Support/Msl/MSL_C/PPC_EABI/Include/math_ppc.h",
+   "category": "cast-offset",
+   "text": "if ((*(int *)&input & 0x000FFFFF) || *((int *)&input + 1)) return FP_QNAN;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/PPC_EABI/Include/math_ppc.h",
+     "text": "inline int __fpclassifyd(double input)"
+    },
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/float.h",
+     "text": "int __fpclassifyd(double);"
+    }
+   ],
+   "basis": "__fpclassifyd. The binary64 low word supplies the remaining fraction bits for the NaN test."
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "include/PowerPC_EABI_Support/Msl/MSL_C/PPC_EABI/Include/math_ppc.h",
+   "category": "deref-cast",
+   "text": "if ((*(int *)&input & 0x000FFFFF) || *((int *)&input + 1)) return FP_QNAN;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/PPC_EABI/Include/math_ppc.h",
+     "text": "inline int __fpclassifyd(double input)"
+    },
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/float.h",
+     "text": "int __fpclassifyd(double);"
+    }
+   ],
+   "basis": "__fpclassifyd. The binary64 high word supplies the upper fraction bits for the NaN test."
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "include/PowerPC_EABI_Support/Msl/MSL_C/PPC_EABI/Include/math_ppc.h",
+   "category": "cast-offset",
+   "text": "if ((*(int *)&input & 0x000FFFFF) || *((int *)&input + 1)) return FP_SUBNORMAL;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/PPC_EABI/Include/math_ppc.h",
+     "text": "inline int __fpclassifyd(double input)"
+    },
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/float.h",
+     "text": "int __fpclassifyd(double);"
+    }
+   ],
+   "basis": "__fpclassifyd. The binary64 low word supplies the remaining fraction bits for the subnormal test."
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "include/PowerPC_EABI_Support/Msl/MSL_C/PPC_EABI/Include/math_ppc.h",
+   "category": "deref-cast",
+   "text": "if ((*(int *)&input & 0x000FFFFF) || *((int *)&input + 1)) return FP_SUBNORMAL;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/PPC_EABI/Include/math_ppc.h",
+     "text": "inline int __fpclassifyd(double input)"
+    },
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/float.h",
+     "text": "int __fpclassifyd(double);"
+    }
+   ],
+   "basis": "__fpclassifyd. The binary64 high word supplies the upper fraction bits for the subnormal test."
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "include/PowerPC_EABI_Support/Msl/MSL_C/PPC_EABI/Include/math_ppc.h",
+   "category": "deref-cast",
+   "text": "#define __signbitf(input) ((int)(*(unsigned long *)&(input) & 0x80000000))",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/PPC_EABI/Include/math_ppc.h",
+     "text": "inline int (__signbitf)(float input) { return __signbitf(input); }"
+    },
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/float.h",
+     "text": "#define signbit(value) (sizeof(value) == sizeof(float) ? __signbitf(value) : __signbitd(value))"
+    },
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/float.h",
+     "text": "int __signbitf(float);"
+    }
+   ],
+   "basis": "__signbitf. The typed float interface supplies the binary32 operand for an integer sign-mask read."
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "include/PowerPC_EABI_Support/Msl/MSL_C/PPC_EABI/Include/math_ppc.h",
+   "category": "deref-cast",
+   "text": "#define __signbitd(input) ((int)(*(unsigned long *)&(input) & 0x80000000))",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/PPC_EABI/Include/math_ppc.h",
+     "text": "inline int (__signbitd)(double input) { return __signbitd(input); }"
+    },
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/float.h",
+     "text": "#define signbit(value) (sizeof(value) == sizeof(float) ? __signbitf(value) : __signbitd(value))"
+    },
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/float.h",
+     "text": "int __signbitd(double);"
+    }
+   ],
+   "basis": "__signbitd. The typed double interface supplies the binary64 operand. Its leading word holds the sign bit on the target."
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "src/MSL_C.PPCEABI.bare.H/direct_io.c",
+   "category": "primitive-cast",
+   "text": "write_ptr = (unsigned char*)ptr;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/direct_io.h",
+     "text": "size_t __fwrite(const void* buffer, size_t size, size_t count, FILE* stream);"
+    },
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/mem_funcs.h",
+     "text": "unsigned char* __memrchr(unsigned char* s, int c, size_t n);"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/direct_io.c",
+     "text": "size_t __fwrite(const void* ptr, size_t memb_size, size_t num_memb, FILE* file) {"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/direct_io.c",
+     "text": "unsigned char* write_ptr;"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/direct_io.c",
+     "text": "if ((newline = __memrchr(write_ptr, '\\n', num_bytes)) != NULL)"
+    }
+   ],
+   "basis": "__fwrite to __memrchr. MSL declares the source as const void * and the newline-search argument as unsigned char *. The byte cursor and the removal of const meet the declared callee type."
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "src/MSL_C.PPCEABI.bare.H/mem.c",
+   "category": "cast-offset",
+   "text": "csrc = ((unsigned char*)src) - 1;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/string.h",
+     "text": "void *memmove(void *, const void *, size_t);"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/mem.c",
+     "text": "void* memmove(void* dst, const void* src, size_t n)"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/mem.c",
+     "text": "unsigned char* csrc;"
+    }
+   ],
+   "basis": "memmove source byte addressing. The declared const void * needs a byte view for offset arithmetic. The current cursor drops const, whose original spelling is unproven."
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "src/MSL_C.PPCEABI.bare.H/mem.c",
+   "category": "cast-offset",
+   "text": "cdst = ((unsigned char*)dst) - 1;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/string.h",
+     "text": "void *memmove(void *, const void *, size_t);"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/mem.c",
+     "text": "void* memmove(void* dst, const void* src, size_t n)"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/mem.c",
+     "text": "unsigned char* cdst;"
+    }
+   ],
+   "basis": "memmove destination byte addressing. The declared void * needs a byte view for offset arithmetic."
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "src/MSL_C.PPCEABI.bare.H/mem.c",
+   "category": "primitive-cast",
+   "text": "csrc = (unsigned char*)src + n;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/string.h",
+     "text": "void *memmove(void *, const void *, size_t);"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/mem.c",
+     "text": "void* memmove(void* dst, const void* src, size_t n)"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/mem.c",
+     "text": "unsigned char* csrc;"
+    }
+   ],
+   "basis": "memmove source byte addressing. The declared const void * needs a byte view for offset arithmetic. The current cursor drops const, whose original spelling is unproven."
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "src/MSL_C.PPCEABI.bare.H/mem.c",
+   "category": "primitive-cast",
+   "text": "cdst = (unsigned char*)dst + n;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/string.h",
+     "text": "void *memmove(void *, const void *, size_t);"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/mem.c",
+     "text": "void* memmove(void* dst, const void* src, size_t n)"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/mem.c",
+     "text": "unsigned char* cdst;"
+    }
+   ],
+   "basis": "memmove destination byte addressing. The declared void * needs a byte view for offset arithmetic."
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "src/MSL_C.PPCEABI.bare.H/mem.c",
+   "category": "cast-offset",
+   "text": "for (p = (unsigned char*)ptr - 1, count++; --count;)",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/string.h",
+     "text": "void *memchr(const void *, int, size_t);"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/mem.c",
+     "text": "void* memchr(const void* ptr, int ch, size_t count)"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/mem.c",
+     "text": "const unsigned char* p;"
+    }
+   ],
+   "basis": "memchr scan. The declared const void * needs a byte view for offset arithmetic and unsigned-byte matching. The cast's qualifier is unproven."
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "src/MSL_C.PPCEABI.bare.H/mem.c",
+   "category": "primitive-cast",
+   "text": "return (void*)p;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/string.h",
+     "text": "void *memchr(const void *, int, size_t);"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/mem.c",
+     "text": "void* memchr(const void* ptr, int ch, size_t count)"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/mem.c",
+     "text": "const unsigned char* p;"
+    }
+   ],
+   "basis": "memchr result. The cursor retains const from the API input. The API returns void *, which requires an explicit qualifier conversion on this return path."
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "src/MSL_C.PPCEABI.bare.H/mem.c",
+   "category": "cast-offset",
+   "text": "for (p1 = (const unsigned char*)lhs - 1, p2 = (const unsigned char*)rhs - 1,",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/string.h",
+     "text": "int memcmp(const void *, const void *, size_t);"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/mem.c",
+     "text": "int memcmp(const void* lhs, const void* rhs, size_t count)"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/mem.c",
+     "text": "const unsigned char* p1;"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/mem.c",
+     "text": "const unsigned char* p2;"
+    }
+   ],
+   "basis": "memcmp operand byte addressing. Both declared const void * inputs need const unsigned byte views for byte arithmetic and unsigned ordering."
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+   "category": "primitive-cast",
+   "text": "register unsigned char* left  = (unsigned char*)str1;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/string.h",
+     "text": "int strcmp(const char *, const char *);"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+     "text": "int strcmp(const char* str1, const char* str2)"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+     "text": "l1 = *left;"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+     "text": "r1 = *right;"
+    }
+   ],
+   "basis": "strcmp unsigned byte order. strcmp orders the first differing bytes as unsigned. Its public inputs are const char *. The original qualifier of the unsigned cursor is unproven."
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+   "category": "primitive-cast",
+   "text": "register unsigned char* right = (unsigned char*)str2;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/string.h",
+     "text": "int strcmp(const char *, const char *);"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+     "text": "int strcmp(const char* str1, const char* str2)"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+     "text": "l1 = *left;"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+     "text": "r1 = *right;"
+    }
+   ],
+   "basis": "strcmp unsigned byte order. strcmp orders the first differing bytes as unsigned. Its public inputs are const char *. The original qualifier of the unsigned cursor is unproven."
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+   "category": "cast-offset",
+   "text": "const unsigned char* p1 = (unsigned char*)str1 - 1;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/string.h",
+     "text": "int strncmp(const char *, const char *, size_t);"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+     "text": "int strncmp(const char* str1, const char* str2, size_t n)"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+     "text": "if ((c1 = *++p1) != (c2 = *++p2))"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+     "text": "return (c1 - c2);"
+    }
+   ],
+   "basis": "strncmp unsigned byte order. strncmp orders the first differing bytes as unsigned within the bound. Its public inputs are const char *. The cast's qualifier is unproven."
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+   "category": "cast-offset",
+   "text": "const unsigned char* p2 = (unsigned char*)str2 - 1;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/string.h",
+     "text": "int strncmp(const char *, const char *, size_t);"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+     "text": "int strncmp(const char* str1, const char* str2, size_t n)"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+     "text": "if ((c1 = *++p1) != (c2 = *++p2))"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+     "text": "return (c1 - c2);"
+    }
+   ],
+   "basis": "strncmp unsigned byte order. strncmp orders the first differing bytes as unsigned within the bound. Its public inputs are const char *. The cast's qualifier is unproven."
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+   "category": "primitive-cast",
+   "text": "return (char*)p;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/string.h",
+     "text": "char *strchr(const char *, int);"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+     "text": "char* strchr(const char* str, int c)"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+     "text": "const unsigned char* p = (unsigned char*)str - 1;"
+    }
+   ],
+   "basis": "strchr result. The cursor addresses the declared const char input buffer. Returning the matching address or its terminator as char * requires the explicit return conversion."
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+   "category": "primitive-cast",
+   "text": "return chr ? NULL : (char*)p;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/string.h",
+     "text": "char *strchr(const char *, int);"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+     "text": "char* strchr(const char* str, int c)"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+     "text": "const unsigned char* p = (unsigned char*)str - 1;"
+    }
+   ],
+   "basis": "strchr result. The cursor addresses the declared const char input buffer. Returning the matching address or its terminator as char * requires the explicit return conversion."
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "src/Runtime.PPCEABI.H/Gecko_ExceptionPPC.cpp",
+   "category": "primitive-cast",
+   "text": "info->actionPointer = (char*)largeTable + range->action;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Runtime/Gecko_ExceptionPPC.h",
+     "text": "u16 action;"
+    },
+    {
+     "path": "include/PowerPC_EABI_Support/Runtime/Gecko_ExceptionPPC.h",
+     "text": "typedef struct ExceptionTableLarge {"
+    },
+    {
+     "path": "src/Runtime.PPCEABI.H/Gecko_ExceptionPPC.cpp",
+     "text": "ExceptionTableLarge* largeTable = (ExceptionTableLarge*)info->exceptionRecord;"
+    }
+   ],
+   "basis": "ExceptionRangeLarge.action. The operand is the declared large table type. The action field is a byte displacement from the table, so table-record pointer arithmetic would use the wrong units."
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "src/Runtime.PPCEABI.H/Gecko_ExceptionPPC.cpp",
+   "category": "primitive-cast",
+   "text": "info->actionPointer = (char*)smallTable + range->action;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Runtime/Gecko_ExceptionPPC.h",
+     "text": "u16 action;"
+    },
+    {
+     "path": "include/PowerPC_EABI_Support/Runtime/Gecko_ExceptionPPC.h",
+     "text": "typedef struct ExceptionTableSmall {"
+    },
+    {
+     "path": "src/Runtime.PPCEABI.H/Gecko_ExceptionPPC.cpp",
+     "text": "ExceptionTableSmall* exceptionRecord; // Exception table for the current function."
+    },
+    {
+     "path": "src/Runtime.PPCEABI.H/Gecko_ExceptionPPC.cpp",
+     "text": "ExceptionTableSmall* smallTable = info->exceptionRecord;"
+    }
+   ],
+   "basis": "ExceptionRangeSmall.action. The operand is the declared small table type. The SDK field is a byte displacement, requiring byte arithmetic on the table base. This proof is from the header, since the GP6E01 index contains large tables."
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "src/Runtime.PPCEABI.H/NMWException.cpp",
+   "category": "primitive-cast",
+   "text": "for (pad.i = 0, p = (char*)ptr; pad.i < n; pad.i++, p += size) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Runtime/MWCPlusLib.h",
+     "text": "(((void (*)(void*, CTORARG_TYPE))ctor)(objptr, CTORARG_COMPLETE))"
+    },
+    {
+     "path": "include/PowerPC_EABI_Support/Runtime/MWCPlusLib.h",
+     "text": "extern void __construct_array(void* ptr, ConstructorDestructor ctor,"
+    },
+    {
+     "path": "src/Runtime.PPCEABI.H/NMWException.cpp",
+     "text": "extern void __construct_array(void* ptr, ConstructorDestructor ctor, ConstructorDestructor dtor, size_t size, size_t n)"
+    },
+    {
+     "path": "src/Runtime.PPCEABI.H/NMWException.cpp",
+     "text": "char* p;"
+    }
+   ],
+   "basis": "__construct_array and CTORCALL_COMPLETE. The SDK declares void * storage and a byte-sized stride. C++ requires a conversion to a byte cursor before stepping through elements."
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "src/Runtime.PPCEABI.H/NMWException.cpp",
+   "category": "primitive-cast",
+   "text": "for (p = (char*)block + size * n; n > 0; n--) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Runtime/MWCPlusLib.h",
+     "text": "(((void (*)(void*, DTORARG_TYPE))dtor)(objptr, -1))"
+    },
+    {
+     "path": "include/PowerPC_EABI_Support/Runtime/MWCPlusLib.h",
+     "text": "extern void __destroy_arr(void* block, ConstructorDestructor* dtor, size_t size,"
+    },
+    {
+     "path": "src/Runtime.PPCEABI.H/NMWException.cpp",
+     "text": "extern void __destroy_arr(void* block, ConstructorDestructor* dtor, size_t size, size_t n)"
+    },
+    {
+     "path": "src/Runtime.PPCEABI.H/NMWException.cpp",
+     "text": "char* p;"
+    }
+   ],
+   "basis": "__destroy_arr and DTORCALL_COMPLETE. The SDK declares void * block storage and a byte-sized stride. C++ requires the byte view before applying the stride."
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "src/Runtime.PPCEABI.H/__va_arg.c",
+   "category": "cast-offset",
+   "text": "addr = (char*)(((u32)(addr) + ((size)-1)) & ~((size)-1));",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/stdarg.h",
+     "text": "void *__va_arg(void *, int);"
+    },
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/va_list.h",
+     "text": "char *stack_arguments;"
+    },
+    {
+     "path": "include/Runtime.PPCEABI.H/__va_arg.h",
+     "text": "char* input_arg_area;"
+    },
+    {
+     "path": "src/Runtime.PPCEABI.H/__va_arg.c",
+     "text": "addr = list->input_arg_area;"
+    },
+    {
+     "path": "src/Runtime.PPCEABI.H/__va_arg.c",
+     "text": "list->input_arg_area = addr + size;"
+    }
+   ],
+   "basis": "__va_arg stack-argument alignment. The MSL va_list cursor is a character pointer. July 2004 DWARF confirms input_arg_area as char *. The EABI stack-slot alignment calculation returns an address that must be converted back to that pointer type."
+  },
+  {
+   "class": "C",
+   "decision": "dossier-ruling",
+   "path": "src/Runtime.PPCEABI.H/__va_arg.c",
+   "category": "primitive-cast",
+   "text": "addr = *((char**)addr);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/stdarg.h",
+     "text": "void *__va_arg(void *, int);"
+    },
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/stdarg.h",
+     "text": "#define va_arg(list, type) (*(type *)__va_arg(list, __builtin_vargtype(type)))"
+    },
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/va_list.h",
+     "text": "char *stack_arguments;"
+    },
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/va_list.h",
+     "text": "char *saved_registers;"
+    },
+    {
+     "path": "include/Runtime.PPCEABI.H/__va_arg.h",
+     "text": "char* input_arg_area;"
+    },
+    {
+     "path": "include/Runtime.PPCEABI.H/__va_arg.h",
+     "text": "char* reg_save_area;"
+    },
+    {
+     "path": "src/Runtime.PPCEABI.H/__va_arg.c",
+     "text": "addr = list->reg_save_area + fpr_offset + (g_reg * regsize);"
+    },
+    {
+     "path": "src/Runtime.PPCEABI.H/__va_arg.c",
+     "text": "addr = list->input_arg_area;"
+    },
+    {
+     "path": "src/Runtime.PPCEABI.H/__va_arg.c",
+     "text": "if (type == 0) {"
+    }
+   ],
+   "basis": "__va_arg indirect argument. The MSL cursor members are character pointers, as confirmed for input_arg_area and reg_save_area by July 2004 DWARF. The EABI indirect argument slot contains an address, so a pointer view is needed to fetch it."
   }
  ]
 }
