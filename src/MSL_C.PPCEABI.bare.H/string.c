@@ -19,6 +19,7 @@ size_t strlen(const char* str)
 char* strcpy(char* dst, const char* src)
 {
 	register unsigned char *destb, *fromb;
+	int *destw, *fromw;
 	register unsigned long w, t, align;
 
 	fromb = (unsigned char*)src;
@@ -42,7 +43,8 @@ char* strcpy(char* dst, const char* src)
 		++fromb;
 	}
 
-	w = *((int*)(fromb));
+	fromw = (int*)fromb;
+	w = *fromw;
 
 	t = w + K2;
 
@@ -50,11 +52,11 @@ char* strcpy(char* dst, const char* src)
 	if (t) {
 		goto bytecopy;
 	}
-	--((int*)(destb));
+	destw = (int*)destb - 1;
 
 	do {
-		*(++((int*)(destb))) = w;
-		w                    = *(++((int*)(fromb)));
+		*++destw = w;
+		w = *++fromw;
 
 		t = w + K2;
 		t &= K1;
@@ -64,7 +66,8 @@ char* strcpy(char* dst, const char* src)
 	} while (1);
 
 adjust:
-	++((int*)(destb));
+	destb = (unsigned char*)(destw + 1);
+	fromb = (unsigned char*)fromw;
 
 bytecopy:
 	if ((*destb = *fromb) == 0) {
@@ -117,6 +120,7 @@ int strcmp(const char* str1, const char* str2)
 {
 	register unsigned char* left  = (unsigned char*)str1;
 	register unsigned char* right = (unsigned char*)str2;
+	int *leftw, *rightw;
 	unsigned long align, l1, r1, x;
 
 	l1 = *left;
@@ -147,16 +151,18 @@ int strcmp(const char* str1, const char* str2)
 		right++;
 	}
 
-	l1 = *(int*)left;
-	r1 = *(int*)right;
+	leftw = (int*)left;
+	rightw = (int*)right;
+	l1 = *leftw;
+	r1 = *rightw;
 	x  = l1 + K2;
 	if (x & K1) {
 		goto adjust;
 	}
 
 	while (l1 == r1) {
-		l1 = *(++((int*)(left)));
-		r1 = *(++((int*)(right)));
+		l1 = *++leftw;
+		r1 = *++rightw;
 		x  = l1 + K2;
 		if (x & K1) {
 			goto adjust;
@@ -169,6 +175,8 @@ int strcmp(const char* str1, const char* str2)
 	return -1;
 
 adjust:
+	left = (unsigned char*)leftw;
+	right = (unsigned char*)rightw;
 	l1 = *left;
 	r1 = *right;
 	if (l1 - r1) {

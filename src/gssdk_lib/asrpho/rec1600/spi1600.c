@@ -1050,8 +1050,8 @@ u8 casrGetSessionData(struct _ENGINE *pEngine, void *ppBuf, unsigned long *pSize
         return 1;
     pSessionInfo->Size = Size;
     pSessionInfo->DataType = 4;
-    pExtraSessionInfo = (void *)(pSessionInfo + 1);
-    pData = (void *)(pExtraSessionInfo + 1);
+    pExtraSessionInfo = (CASRSessionFormat *)(pSessionInfo + 1);
+    pData = (unsigned char *)(pExtraSessionInfo + 1);
     for (i = 0; i < 0x3; i++)
         pExtraSessionInfo->GenderActive[i] = pEngine->GenderActive[i];
     pExtraSessionInfo->CSampleFormat = pEngine->CSampleFormat;
@@ -1915,7 +1915,7 @@ int casrActivateData(struct HCASR__ *hcAsr, struct HCDATA__ *hcData)
             struct _WARPINFO *pWarpFactors;
             unsigned long j;
 
-            pExtraInfo = (void *)(pSessionInfo + 1);
+            pExtraInfo = (CASRSessionFormat *)(pSessionInfo + 1);
             SessionGenderMask = 0;
             pLang = pEngine->pLang;
             pWarpFactors = pLang->langGetpWarpFactors(pLang);
