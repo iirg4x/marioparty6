@@ -490,7 +490,7 @@ BOOL fn_80008270(s32 statId)
 static void GetFileInfo(HUDATASTAT *readStat, s32 fileNum)
 {
     u32 *entryOffset;
-    entryOffset = (u32 *)PTR_OFFSET(readStat->dirP, (fileNum * 4))+1;
+    entryOffset = readStat->dirP + fileNum + 1;
     readStat->fileDataP = PTR_OFFSET(readStat->dirP, *entryOffset);
     entryOffset = readStat->fileDataP;
     readStat->rawLen = *entryOffset++;

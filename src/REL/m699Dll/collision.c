@@ -10,7 +10,7 @@
 
 #include "REL/m699Dll/m699_natural_views.h"
 #include "humath.h"
-
+#include "REL/m699Dll.h"
 extern void fn_1_1B770(OMOBJ *obj);
 
 /* Create the collision manager and clear its registration slots. */
@@ -397,8 +397,6 @@ s32 fn_1_1CA4C(M699CollisionRecord *work, M699CollisionRecord *bounds) {
     }
     return collided;
 }
-
-extern void fn_1_539C(Point3d *start, Point3d *end, f32 t, Point3d *out);
 
 /* Tests box contact at the interpolated position on the other two axes. */
 s32 fn_1_1CB70(s32 axis, M699CollisionRecord *work,

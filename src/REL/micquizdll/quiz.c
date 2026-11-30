@@ -204,7 +204,7 @@ f32 micQuizPauseBgScroll;
 ANIMDATA *micQuizPauseBgAnim;
 HUPROCESS *micQuizMicPulseProc;
 HUPROCESS *micQuizIndicatorSwingProc;
-MicquizResponse *micQuizResponse;
+MCResponse_s *micQuizResponse;
 s32 micQuizTimeoutHandled;
 HUPROCESS *micQuizRingProc;
 
@@ -3255,9 +3255,9 @@ s32 fn_1_BE70(void) {
     micQuizModeWork->pauseAllowed = 1;
     HuPrcKill(process);
     MicQuizMicHudStateSet(0);
-    micQuizResponse = (MicquizResponse *)HuMCCurResponseGet();
+    micQuizResponse = HuMCCurResponseGet();
     HuMCSelWinContextKill();
-    lbl_1_bss_8C = micQuizResponse->recognizedWord;
+    lbl_1_bss_8C = micQuizResponse->word;
     lbl_1_bss_1C = 0;
 
     firstParent = lbl_1_bss_288;
@@ -3265,14 +3265,14 @@ s32 fn_1_BE70(void) {
         fn_8000DAC0(MicQuizTempMesClose, 100, 6144, 0, firstParent);
     }
 
-    if (micQuizResponse->result == -1 || micQuizResponse->result == -2) {
+    if (micQuizResponse->status == -1 || micQuizResponse->status == -2) {
         MicQuizMicHudStateSet(0);
         fn_1_18C68();
         HuPrcSleep(120);
         MicQuizMicHudStateSet(1);
         return -1;
     }
-    if (micQuizResponse->result == -4) {
+    if (micQuizResponse->status == -4) {
         MicQuizMicHudStateSet(0);
         fn_1_18D80();
         HuPrcSleep(120);
@@ -3396,26 +3396,26 @@ s32 fn_1_C458(void) {
             micQuizModeWork->pauseAllowed = 1;
             HuPrcKill(process);
             MicQuizMicHudStateSet(0);
-            micQuizResponse = (MicquizResponse *)HuMCCurResponseGet();
+            micQuizResponse = HuMCCurResponseGet();
             HuMCSelWinContextKill();
-            choice = micQuizResponse->recognizedWord;
+            choice = micQuizResponse->word;
             lbl_1_bss_1C = 0;
 
             firstParent = lbl_1_bss_288;
             if (micQuizTempMesWin != -1) {
                 fn_8000DAC0(MicQuizTempMesClose, 100, 6144, 0, firstParent);
             }
-            if (micQuizResponse->result == -1) {
+            if (micQuizResponse->status == -1) {
                 MicQuizMicHudStateSet(1);
                 fn_1_11FA8();
                 continue;
             }
-            if (micQuizResponse->result == -2) {
+            if (micQuizResponse->status == -2) {
                 MicQuizMicHudStateSet(1);
                 fn_1_11FA8();
                 continue;
             }
-            if (micQuizResponse->result == -4) {
+            if (micQuizResponse->status == -4) {
                 MicQuizMicHudStateSet(1);
                 fn_1_121A4();
                 continue;

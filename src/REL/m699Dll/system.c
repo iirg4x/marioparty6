@@ -1037,7 +1037,8 @@ float fn_1_5230(Vec *first, Vec *second)
     return sqrtf(x * x + z * z);
 }
 
-void fn_1_539C(Vec *start, Vec *end, Vec *out, f32 t)
+/* Stores the point the fraction t of the way from start to end in out. */
+void fn_1_539C(Vec *start, Vec *end, f32 t, Vec *out)
 {
     out->x = start->x + (t * (end->x - start->x));
     out->y = start->y + (t * (end->y - start->y));

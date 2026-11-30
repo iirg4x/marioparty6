@@ -58,7 +58,7 @@
 
 
 #include <string.h>
-
+#include "REL/m699Dll.h"
 typedef struct M699InitialMotionRecord {
     f32 boundary;
     f32 height;
@@ -250,8 +250,6 @@ typedef struct M699PropWork_s {
 } M699PropWork;
 
 extern void fn_1_1013C(OMOBJ *object);
-
-extern s32 fn_1_4DB8(s32 model, s32 resource);
 
 /* Creates the props in this group and initializes their models and motions. */
 void fn_1_FED4(HUPROCESS *process, M699PropParam *param)
@@ -506,8 +504,6 @@ typedef struct M699PropMotionWork {
 
 extern void fn_1_10648(OMOBJ *object);
 
-extern s32 fn_1_39D8(Vec *position);
-
 /* Initializes the prop animation state and installs its update. */
 void fn_1_105CC(OMOBJ *object)
 {
@@ -630,13 +626,9 @@ typedef struct M699SpawnWork_s {
     Vec position;
 } M699SpawnWork;
 
-extern void fn_1_18300(u32 character);
-
 extern void fn_1_10B88(OMOBJ *object);
 
 extern void fn_1_10E10(OMOBJ *object);
-
-extern void fn_1_10E0(s32 state);
 
 
 extern s32 fn_1_14EF0(void);
@@ -647,13 +639,9 @@ extern s32 fn_1_14FC8(void);
 
 Vec *fn_1_14778(s32 index);
 
-extern void fn_1_18038(Vec *position);
-
 extern void fn_1_14EB0(s32 score);
 
 void *fn_1_14ACC(Vec *position, Vec *rotation);
-
-extern void fn_1_75C(f32 x, f32 y, f32 z, f32 w);
 
 typedef struct M699ParentTimerWork_s {
     u8 unk_0[4]; /* No code names this field. */
@@ -1012,16 +1000,6 @@ typedef struct M699MotionCandidateWork {
     s32 state;
 } M699MotionCandidateWork;
 
-extern f32 fn_1_5098(Vec *first, Vec *second);
-
-extern f32 fn_1_5230(Vec *first, Vec *second);
-
-extern f32 fn_1_4FE4(f32 first, f32 second);
-
-extern void fn_1_17EB0(Vec *position, Vec *velocity);
-
-extern s32 fn_1_435C(s32 sound, Vec *position);
-
 /* Finds a target for the motion object, turns toward it and advances the effects. */
 void fn_1_11604(OMOBJ *object)
 {
@@ -1230,8 +1208,6 @@ typedef struct M699SoundWork {
 } M699SoundWork;
 
 
-extern s32 fn_1_435C(s32 soundId, Vec *position);
-
 /* Plays positional sound effects when the model receives an event. */
 s32 fn_1_120C4(M699EventSource *source, M699SoundEvent *event)
 {
@@ -1346,10 +1322,6 @@ f32 lbl_1_data_DB0[3] = { 0.0f, 0.0f, -750.0f };
 extern void *fn_1_14B68(Vec *position, f32 blend, Vec *rotation, void *targetObject);
 
 void fn_1_14D50(void *camera, s32 value);
-
-extern f32 fn_1_4EC8(f32 start, f32 end, f32 factor);
-
-extern s32 fn_1_10C0(void);
 
 extern void fn_1_126A8(OMOBJ *object);
 

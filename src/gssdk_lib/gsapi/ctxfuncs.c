@@ -193,6 +193,7 @@ long ContextGetAction(struct _GSAPI_CONTEXT *pContext, struct _ASRBASE_RESULT *p
     u32 count;
     struct _GSAPI_ACTIONSTRUCT *table;
     u32 key;
+    unsigned long *pActions;
 
     *pAction = 0;
     if (pContext == NULL) {
@@ -206,7 +207,8 @@ long ContextGetAction(struct _GSAPI_CONTEXT *pContext, struct _ASRBASE_RESULT *p
     switch (table->u32Type) {
     case 2:
         if (key < table->Actions.Array.u32NbrItems) {
-            *pAction = ((u32 *)((u8 *)table + (u32)table->Actions.Array.Action))[key];
+            pActions = (unsigned long *)((u8 *)table + (u32)table->Actions.Array.Action);
+            *pAction = pActions[key];
         }
         break;
     case 3: {

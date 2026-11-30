@@ -4,13 +4,10 @@
 #include "game/gamework.h"
 #include "game/object.h"
 #include "REL/m699Dll.h"
-
+#include "REL/m699Dll/m699_natural_views.h"
 extern s32 lbl_1_bss_444[25];
 extern OMOBJ *lbl_1_bss_4A8[4];
 extern OMOBJ *lbl_1_bss_4B8;
-extern void fn_1_59CC(OMOBJ *object);
-extern void fn_1_597C(OMOBJ *object);
-extern void fn_1_62CC(OMOBJ *object);
 
 void fn_1_5760(HUPROCESS *process)
 {

@@ -48,11 +48,8 @@ extern void fn_1_10E0(s32);
 extern void fn_1_3F8(s16, s16);
 extern void fn_1_1380(OMOBJMAN *, void *, void *, void *);
 extern void fn_1_1A68(OMOBJMAN *, s32, f32, f32, f32, f32, void *);
-extern void fn_1_26B4(void (*)(OMOBJ *, u32, s32));
 extern void fn_1_8EC(OMOBJ *, u32, s32);
 extern void fn_1_3624(OMOBJMAN *, void *);
-extern void fn_1_5760(OMOBJMAN *);
-extern void fn_1_FD3C(OMOBJMAN *);
 
 /* Initialize the object manager, scene services, players and effects. */
 void ObjectSetup(void) {
@@ -209,8 +206,6 @@ void fn_1_6B8(short mode, short state)
     }
 }
 
-void fn_1_FE6C(void);
-
 /* Advances the scene in the final game phase. */
 void fn_1_6F0(s16 mode, s16 frameNo)
 {
@@ -297,10 +292,6 @@ typedef struct M699CameraDirectionData_s {
 } M699CameraDirectionData;
 
 extern M699CameraDirectionData lbl_1_data_D8;
-extern s32 fn_1_14F80(void);
-extern Vec *fn_1_14778(s32 player);
-extern f64 fn_1_30DC(CameraFitParams *params, MinigameCameraFitSphere *spheres, s32 count,
-                     Vec *result);
 
 /* Updates the selected camera from its motion entry and fits the view to the scene. */
 void fn_1_8EC(OMOBJ *object, u32 cameraMask, s32 index)
@@ -493,7 +484,7 @@ s16 fn_1_113C(s32 resultPlayerIndex) {
 }
 
 /* Looks up the team's result for the player's end-of-game animation. */
-u32 fn_1_1154(u32 id)
+s32 fn_1_1154(u32 id)
 {
     s32 index;
     s32 result;
