@@ -112,6 +112,16 @@ DECISIONS: Sequence[Mapping[str, str]] = (
                    "of storage read at two widths, and strided float reads. Casts a typed parameter would remove "
                    "stay open.",
     },
+    {
+        "id": "local-prototypes",
+        "label": "Local prototypes retail shows the original kept",
+        "date": "2026-11-30",
+        "record": "decisions/20261130-local-prototypes-d2-receipts-addendum.json",
+        "summary": "Site by site, under the 25 Nov ruling: a file's local declarations for a header stay when "
+                   "including the header and giving the header the file's form both change retail (two recorded "
+                   "trials), and printf/sprintf stay unprototyped where the library's prototype adds a "
+                   "condition-register setup retail does not have.",
+    },
 )
 DECISION_BY_ID = {decision["id"]: decision for decision in DECISIONS}
 

@@ -30122,6 +30122,1909 @@
    "decision": "retained-casts",
    "basis": "The packed source arrives in DECODE.src as a byte buffer. HuDecodeZlib reads a word at offset 4 for avail_in and passes the bytes starting at offset 8 as next_in. Retail inflate loads next_in and reads the byte at that address.",
    "class": "mixed-width-storage"
+  },
+  {
+   "path": "src/REL/framework/sound.c",
+   "category": "local-prototype",
+   "text": "int HuAudFXPlay(int seId);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXPanning(int seNo, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "s32 HuAudFXPitchSet(int seNo, s16 pitch);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlay(int seId);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXPlayDelayPan(int seId, u8 pan, u16 delay);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayPan(int seId, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayVolPan(int seId, s16 vol, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXStop(int seNo);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "s32 HuAudFXVolSet(int seNo, s16 vol);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/framework/sound.c + game/audio.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/framework/sound.c",
+   "category": "local-prototype",
+   "text": "int HuAudFXPlayDelayPan(int effectId, s16 pan, u16 delay);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXPanning(int seNo, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "s32 HuAudFXPitchSet(int seNo, s16 pitch);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlay(int seId);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXPlayDelayPan(int seId, u8 pan, u16 delay);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayPan(int seId, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayVolPan(int seId, s16 vol, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXStop(int seNo);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "s32 HuAudFXVolSet(int seNo, s16 vol);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/framework/sound.c + game/audio.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/framework/sound.c",
+   "category": "local-prototype",
+   "text": "int HuAudFXPlayPan(int effectId, s16 pan);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXPanning(int seNo, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "s32 HuAudFXPitchSet(int seNo, s16 pitch);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlay(int seId);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXPlayDelayPan(int seId, u8 pan, u16 delay);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayPan(int seId, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayVolPan(int seId, s16 vol, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXStop(int seNo);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "s32 HuAudFXVolSet(int seNo, s16 vol);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/framework/sound.c + game/audio.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/framework/sound.c",
+   "category": "local-prototype",
+   "text": "int HuAudFXPlayVolPan(int soundId, s16 volume, s32 pan);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXPanning(int seNo, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "s32 HuAudFXPitchSet(int seNo, s16 pitch);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlay(int seId);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXPlayDelayPan(int seId, u8 pan, u16 delay);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayPan(int seId, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayVolPan(int seId, s16 vol, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXStop(int seNo);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "s32 HuAudFXVolSet(int seNo, s16 vol);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/framework/sound.c + game/audio.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/framework/sound.c",
+   "category": "local-prototype",
+   "text": "s32 HuAudFXPitchSet(int seNo, s16 pitch);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXPanning(int seNo, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "s32 HuAudFXPitchSet(int seNo, s16 pitch);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlay(int seId);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXPlayDelayPan(int seId, u8 pan, u16 delay);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayPan(int seId, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayVolPan(int seId, s16 vol, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXStop(int seNo);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "s32 HuAudFXVolSet(int seNo, s16 vol);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/framework/sound.c + game/audio.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/framework/sound.c",
+   "category": "local-prototype",
+   "text": "void HuAudFXPanning(int seNo, s16 pan);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXPanning(int seNo, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "s32 HuAudFXPitchSet(int seNo, s16 pitch);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlay(int seId);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXPlayDelayPan(int seId, u8 pan, u16 delay);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayPan(int seId, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayVolPan(int seId, s16 vol, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXStop(int seNo);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "s32 HuAudFXVolSet(int seNo, s16 vol);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/framework/sound.c + game/audio.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/framework/sound.c",
+   "category": "local-prototype",
+   "text": "void HuAudFXStop(int seNo);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXPanning(int seNo, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "s32 HuAudFXPitchSet(int seNo, s16 pitch);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlay(int seId);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXPlayDelayPan(int seId, u8 pan, u16 delay);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayPan(int seId, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayVolPan(int seId, s16 vol, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXStop(int seNo);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "s32 HuAudFXVolSet(int seNo, s16 vol);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/framework/sound.c + game/audio.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/m609dll/startup.c",
+   "category": "local-prototype",
+   "text": "HU3D_MOTIONID fn_8005B0B8(s16 charNo, unsigned int dataNum);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/charman.h",
+     "text": "HU3D_MOTIONID fn_8005B0B8(s16 charNo, unsigned int dataNum);"
+    },
+    {
+     "path": "include/game/charman.h",
+     "text": "void fn_80060F14(s16 charNo, s16 pan);"
+    },
+    {
+     "path": "include/game/charman.h",
+     "text": "void fn_80060F40(s16 charNo, s16 vol);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/m609dll/startup.c + game/charman.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/m617dll/sequence.c",
+   "category": "local-prototype",
+   "text": "extern int printf();",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/stdio.h",
+     "text": "int printf(const char *, ...);"
+    }
+   ],
+   "basis": "2026-11-25 D1, 3 calls acquire crset/crclr 4*cr1+eq with MSL stdio.h",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/m626Dll/effects.c",
+   "category": "local-prototype",
+   "text": "extern s32 frand(void);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/frand.h",
+     "text": "u32 frand(void);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/m626Dll/effects.c + game/frand.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/m626Dll/player.c",
+   "category": "local-prototype",
+   "text": "extern s32 frand(void);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/frand.h",
+     "text": "u32 frand(void);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/m626Dll/player.c + game/frand.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/m661dll/main.c",
+   "category": "local-prototype",
+   "text": "extern int printf();",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/stdio.h",
+     "text": "int printf(const char *, ...);"
+    }
+   ],
+   "basis": "2026-11-25 D1, 3 calls acquire crset/crclr 4*cr1+eq with MSL stdio.h",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/m663dll/game.c",
+   "category": "local-prototype",
+   "text": "extern int printf();",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/stdio.h",
+     "text": "int printf(const char *, ...);"
+    }
+   ],
+   "basis": "2026-11-25 D1, 1 calls acquire crset/crclr 4*cr1+eq with MSL stdio.h",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/mdmicdll/mic_mode.c",
+   "category": "local-prototype",
+   "text": "extern int HuAudFXPlay(int seId);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/audio.h",
+     "text": "s32 CharFXPlay(s16 charNo, s16 seId);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlay(int seId);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayPan(int seId, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXStop(int seNo);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudSStreamFadeOut(int streamNo, s32 speed);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudSStreamPlay(s16 streamId);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/mdmicdll/mic_mode.c + game/audio.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/mdmicdll/mic_mode.c",
+   "category": "local-prototype",
+   "text": "extern int HuAudSStreamPlay(s16 streamId);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/audio.h",
+     "text": "s32 CharFXPlay(s16 charNo, s16 seId);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlay(int seId);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayPan(int seId, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXStop(int seNo);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudSStreamFadeOut(int streamNo, s32 speed);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudSStreamPlay(s16 streamId);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/mdmicdll/mic_mode.c + game/audio.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/mdmicdll/mic_mode.c",
+   "category": "local-prototype",
+   "text": "int HuAudFXPlayPan(int seId, s16 pan);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/audio.h",
+     "text": "s32 CharFXPlay(s16 charNo, s16 seId);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlay(int seId);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayPan(int seId, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXStop(int seNo);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudSStreamFadeOut(int streamNo, s32 speed);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudSStreamPlay(s16 streamId);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/mdmicdll/mic_mode.c + game/audio.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/mdmicdll/mic_mode.c",
+   "category": "local-prototype",
+   "text": "s32 CharFXPlay(s16 charNo, s16 seId);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/audio.h",
+     "text": "s32 CharFXPlay(s16 charNo, s16 seId);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlay(int seId);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayPan(int seId, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXStop(int seNo);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudSStreamFadeOut(int streamNo, s32 speed);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudSStreamPlay(s16 streamId);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/mdmicdll/mic_mode.c + game/audio.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/mdmicdll/mic_mode.c",
+   "category": "local-prototype",
+   "text": "void HuAudFXStop(int seNo);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/audio.h",
+     "text": "s32 CharFXPlay(s16 charNo, s16 seId);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlay(int seId);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayPan(int seId, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXStop(int seNo);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudSStreamFadeOut(int streamNo, s32 speed);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudSStreamPlay(s16 streamId);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/mdmicdll/mic_mode.c + game/audio.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/mdseldll/mdsel.c",
+   "category": "local-prototype",
+   "text": "extern int HuAudFXPlay(int seId);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXPanning(int seNo, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlay(int seId);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayPan(int seId, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayVolPan(int seId, s16 vol, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXStop(int seNo);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "s32 HuAudFXVolSet(int seNo, s16 vol);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFadeOut(s32 speed);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudSStreamFadeOut(int streamNo, s32 speed);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudSStreamPlay(s16 streamId);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/mdseldll/mdsel.c + game/audio.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/mdseldll/mdsel.c",
+   "category": "local-prototype",
+   "text": "extern int HuAudFXPlayPan(int seId, int pan);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXPanning(int seNo, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlay(int seId);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayPan(int seId, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayVolPan(int seId, s16 vol, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXStop(int seNo);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "s32 HuAudFXVolSet(int seNo, s16 vol);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFadeOut(s32 speed);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudSStreamFadeOut(int streamNo, s32 speed);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudSStreamPlay(s16 streamId);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/mdseldll/mdsel.c + game/audio.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/mdseldll/mdsel.c",
+   "category": "local-prototype",
+   "text": "extern int HuAudFXPlayVolPan(int seId, int volume, int pan);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXPanning(int seNo, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlay(int seId);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayPan(int seId, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayVolPan(int seId, s16 vol, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXStop(int seNo);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "s32 HuAudFXVolSet(int seNo, s16 vol);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFadeOut(s32 speed);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudSStreamFadeOut(int streamNo, s32 speed);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudSStreamPlay(s16 streamId);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/mdseldll/mdsel.c + game/audio.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/mdseldll/mdsel.c",
+   "category": "local-prototype",
+   "text": "extern int HuAudSStreamPlay(s16 streamId);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXPanning(int seNo, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlay(int seId);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayPan(int seId, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayVolPan(int seId, s16 vol, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXStop(int seNo);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "s32 HuAudFXVolSet(int seNo, s16 vol);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFadeOut(s32 speed);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudSStreamFadeOut(int streamNo, s32 speed);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudSStreamPlay(s16 streamId);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/mdseldll/mdsel.c + game/audio.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/mdseldll/mdsel.c",
+   "category": "local-prototype",
+   "text": "extern void HuAudFXStop(int seNo);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXPanning(int seNo, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlay(int seId);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayPan(int seId, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayVolPan(int seId, s16 vol, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXStop(int seNo);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "s32 HuAudFXVolSet(int seNo, s16 vol);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFadeOut(s32 speed);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudSStreamFadeOut(int streamNo, s32 speed);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudSStreamPlay(s16 streamId);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/mdseldll/mdsel.c + game/audio.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/mdseldll/mdsel.c",
+   "category": "local-prototype",
+   "text": "extern void HuAudFadeOut(s32 speed);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXPanning(int seNo, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlay(int seId);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayPan(int seId, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayVolPan(int seId, s16 vol, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXStop(int seNo);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "s32 HuAudFXVolSet(int seNo, s16 vol);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFadeOut(s32 speed);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudSStreamFadeOut(int streamNo, s32 speed);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudSStreamPlay(s16 streamId);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/mdseldll/mdsel.c + game/audio.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/mdseldll/mdsel.c",
+   "category": "local-prototype",
+   "text": "extern void HuAudSStreamFadeOut(int streamNo, s32 speed);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXPanning(int seNo, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlay(int seId);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayPan(int seId, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudFXPlayVolPan(int seId, s16 vol, s16 pan);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFXStop(int seNo);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "s32 HuAudFXVolSet(int seNo, s16 vol);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudFadeOut(s32 speed);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "void HuAudSStreamFadeOut(int streamNo, s32 speed);"
+    },
+    {
+     "path": "include/game/audio.h",
+     "text": "int HuAudSStreamPlay(s16 streamId);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/mdseldll/mdsel.c + game/audio.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/optionDll/records.c",
+   "category": "local-prototype",
+   "text": "int sprintf();",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/stdio.h",
+     "text": "int sprintf(char *, const char *, ...);"
+    }
+   ],
+   "basis": "2026-11-25 D1, 10 calls acquire crset/crclr 4*cr1+eq with MSL stdio.h",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/w02Dll/board.c",
+   "category": "local-prototype",
+   "text": "int sprintf();",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/Include/stdio.h",
+     "text": "int sprintf(char *, const char *, ...);"
+    }
+   ],
+   "basis": "2026-11-25 D1, 15 calls acquire crset/crclr 4*cr1+eq with MSL stdio.h",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/w06Dll/board_main.c",
+   "category": "local-prototype",
+   "text": "BOOL mbGuideMotionCheck(OMOBJ *obj);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreate(int guideNo, HuVecF *pos, HuVecF *rot, s8 *motTbl, float scale, u32 attr);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreateFlag(HuVecF *pos, s8 *motTbl, BOOL screenF, BOOL altMtxF, BOOL layerF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideEnd(OMOBJ *obj, BOOL endF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideFadeIn(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideKill(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideModelGet(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "BOOL mbGuideMotionCheck(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionNextSet(OMOBJ *obj, s16 motNo);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionShiftSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideNoGet(void);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/w06Dll/board_main.c + game/board/guide.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/w06Dll/board_main.c",
+   "category": "local-prototype",
+   "text": "OMOBJ *mbGuideCreateFlag(HuVecF *pos, s8 *motTbl, BOOL screenF, BOOL altMtxF, BOOL layerF);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreate(int guideNo, HuVecF *pos, HuVecF *rot, s8 *motTbl, float scale, u32 attr);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreateFlag(HuVecF *pos, s8 *motTbl, BOOL screenF, BOOL altMtxF, BOOL layerF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideEnd(OMOBJ *obj, BOOL endF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideFadeIn(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideKill(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideModelGet(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "BOOL mbGuideMotionCheck(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionNextSet(OMOBJ *obj, s16 motNo);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionShiftSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideNoGet(void);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/w06Dll/board_main.c + game/board/guide.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/w06Dll/board_main.c",
+   "category": "local-prototype",
+   "text": "extern OMOBJ *mbGuideCreate(int guideNo, HuVecF *pos, HuVecF *rot, s8 *motTbl,",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreate(int guideNo, HuVecF *pos, HuVecF *rot, s8 *motTbl, float scale, u32 attr);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreateFlag(HuVecF *pos, s8 *motTbl, BOOL screenF, BOOL altMtxF, BOOL layerF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideEnd(OMOBJ *obj, BOOL endF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideFadeIn(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideKill(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideModelGet(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "BOOL mbGuideMotionCheck(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionNextSet(OMOBJ *obj, s16 motNo);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionShiftSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideNoGet(void);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/w06Dll/board_main.c + game/board/guide.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/w06Dll/board_main.c",
+   "category": "local-prototype",
+   "text": "extern s16 mbGuideModelGet(OMOBJ *obj);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreate(int guideNo, HuVecF *pos, HuVecF *rot, s8 *motTbl, float scale, u32 attr);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreateFlag(HuVecF *pos, s8 *motTbl, BOOL screenF, BOOL altMtxF, BOOL layerF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideEnd(OMOBJ *obj, BOOL endF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideFadeIn(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideKill(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideModelGet(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "BOOL mbGuideMotionCheck(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionNextSet(OMOBJ *obj, s16 motNo);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionShiftSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideNoGet(void);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/w06Dll/board_main.c + game/board/guide.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/w06Dll/board_main.c",
+   "category": "local-prototype",
+   "text": "extern void mbGuideEnd(OMOBJ *obj, BOOL endF);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreate(int guideNo, HuVecF *pos, HuVecF *rot, s8 *motTbl, float scale, u32 attr);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreateFlag(HuVecF *pos, s8 *motTbl, BOOL screenF, BOOL altMtxF, BOOL layerF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideEnd(OMOBJ *obj, BOOL endF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideFadeIn(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideKill(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideModelGet(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "BOOL mbGuideMotionCheck(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionNextSet(OMOBJ *obj, s16 motNo);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionShiftSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideNoGet(void);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/w06Dll/board_main.c + game/board/guide.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/w06Dll/board_main.c",
+   "category": "local-prototype",
+   "text": "extern void mbGuideMotionNextSet(OMOBJ *obj, s16 motNo);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreate(int guideNo, HuVecF *pos, HuVecF *rot, s8 *motTbl, float scale, u32 attr);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreateFlag(HuVecF *pos, s8 *motTbl, BOOL screenF, BOOL altMtxF, BOOL layerF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideEnd(OMOBJ *obj, BOOL endF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideFadeIn(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideKill(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideModelGet(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "BOOL mbGuideMotionCheck(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionNextSet(OMOBJ *obj, s16 motNo);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionShiftSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideNoGet(void);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/w06Dll/board_main.c + game/board/guide.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/w06Dll/board_main.c",
+   "category": "local-prototype",
+   "text": "extern void mbGuideMotionShiftSet(OMOBJ *obj, s16 motNo, BOOL shiftF);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreate(int guideNo, HuVecF *pos, HuVecF *rot, s8 *motTbl, float scale, u32 attr);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreateFlag(HuVecF *pos, s8 *motTbl, BOOL screenF, BOOL altMtxF, BOOL layerF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideEnd(OMOBJ *obj, BOOL endF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideFadeIn(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideKill(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideModelGet(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "BOOL mbGuideMotionCheck(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionNextSet(OMOBJ *obj, s16 motNo);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionShiftSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideNoGet(void);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/w06Dll/board_main.c + game/board/guide.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/w06Dll/board_main.c",
+   "category": "local-prototype",
+   "text": "int mbGuideNoGet(void);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreate(int guideNo, HuVecF *pos, HuVecF *rot, s8 *motTbl, float scale, u32 attr);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreateFlag(HuVecF *pos, s8 *motTbl, BOOL screenF, BOOL altMtxF, BOOL layerF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideEnd(OMOBJ *obj, BOOL endF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideFadeIn(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideKill(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideModelGet(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "BOOL mbGuideMotionCheck(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionNextSet(OMOBJ *obj, s16 motNo);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionShiftSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideNoGet(void);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/w06Dll/board_main.c + game/board/guide.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/w06Dll/board_main.c",
+   "category": "local-prototype",
+   "text": "void mbGuideFadeIn(OMOBJ *obj);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreate(int guideNo, HuVecF *pos, HuVecF *rot, s8 *motTbl, float scale, u32 attr);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreateFlag(HuVecF *pos, s8 *motTbl, BOOL screenF, BOOL altMtxF, BOOL layerF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideEnd(OMOBJ *obj, BOOL endF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideFadeIn(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideKill(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideModelGet(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "BOOL mbGuideMotionCheck(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionNextSet(OMOBJ *obj, s16 motNo);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionShiftSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideNoGet(void);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/w06Dll/board_main.c + game/board/guide.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/w06Dll/board_main.c",
+   "category": "local-prototype",
+   "text": "void mbGuideKill(OMOBJ *obj);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreate(int guideNo, HuVecF *pos, HuVecF *rot, s8 *motTbl, float scale, u32 attr);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreateFlag(HuVecF *pos, s8 *motTbl, BOOL screenF, BOOL altMtxF, BOOL layerF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideEnd(OMOBJ *obj, BOOL endF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideFadeIn(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideKill(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideModelGet(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "BOOL mbGuideMotionCheck(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionNextSet(OMOBJ *obj, s16 motNo);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionShiftSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideNoGet(void);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/w06Dll/board_main.c + game/board/guide.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/REL/w06Dll/board_main.c",
+   "category": "local-prototype",
+   "text": "void mbGuideMotionSet(OMOBJ *obj, s16 motionNo, BOOL shiftF);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreate(int guideNo, HuVecF *pos, HuVecF *rot, s8 *motTbl, float scale, u32 attr);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreateFlag(HuVecF *pos, s8 *motTbl, BOOL screenF, BOOL altMtxF, BOOL layerF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideEnd(OMOBJ *obj, BOOL endF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideFadeIn(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideKill(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideModelGet(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "BOOL mbGuideMotionCheck(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionNextSet(OMOBJ *obj, s16 motNo);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionShiftSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideNoGet(void);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/REL/w06Dll/board_main.c + game/board/guide.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/board/opening.c",
+   "category": "local-prototype",
+   "text": "extern MBMODELID mbGuideModelGet(OMOBJ *obj);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreateFlag(HuVecF *pos, s8 *motTbl, BOOL screenF, BOOL altMtxF, BOOL layerF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideKill(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideModelGet(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionNextSet(OMOBJ *obj, s16 motNo);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/board/opening.c + game/board/guide.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/board/opening.c",
+   "category": "local-prototype",
+   "text": "extern OMOBJ *mbGuideCreateFlag(HuVecF *pos, s8 *motTbl, BOOL screenF,",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreateFlag(HuVecF *pos, s8 *motTbl, BOOL screenF, BOOL altMtxF, BOOL layerF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideKill(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideModelGet(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionNextSet(OMOBJ *obj, s16 motNo);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/board/opening.c + game/board/guide.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/board/opening.c",
+   "category": "local-prototype",
+   "text": "extern void mbGuideKill(OMOBJ *obj);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreateFlag(HuVecF *pos, s8 *motTbl, BOOL screenF, BOOL altMtxF, BOOL layerF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideKill(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideModelGet(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionNextSet(OMOBJ *obj, s16 motNo);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/board/opening.c + game/board/guide.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/board/opening.c",
+   "category": "local-prototype",
+   "text": "extern void mbGuideMotionNextSet(OMOBJ *obj, s16 motNo);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreateFlag(HuVecF *pos, s8 *motTbl, BOOL screenF, BOOL altMtxF, BOOL layerF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideKill(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideModelGet(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionNextSet(OMOBJ *obj, s16 motNo);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/board/opening.c + game/board/guide.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/board/opening.c",
+   "category": "local-prototype",
+   "text": "extern void mbGuideMotionSet(OMOBJ *obj, s16 motNo, BOOL shiftF);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreateFlag(HuVecF *pos, s8 *motTbl, BOOL screenF, BOOL altMtxF, BOOL layerF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideKill(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideModelGet(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionNextSet(OMOBJ *obj, s16 motNo);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/board/opening.c + game/board/guide.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/board/star.c",
+   "category": "local-prototype",
+   "text": "MBMODELID mbGuideModelGet(OMOBJ *obj);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreateFlag(HuVecF *pos, s8 *motTbl, BOOL screenF, BOOL altMtxF, BOOL layerF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideKill(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideModelGet(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionNextSet(OMOBJ *obj, s16 motNo);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionShiftSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideNoGet(void);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/board/star.c + game/board/guide.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/board/star.c",
+   "category": "local-prototype",
+   "text": "OMOBJ *mbGuideCreateFlag(HuVecF *pos, s8 *motTbl, BOOL screenF,",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreateFlag(HuVecF *pos, s8 *motTbl, BOOL screenF, BOOL altMtxF, BOOL layerF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideKill(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideModelGet(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionNextSet(OMOBJ *obj, s16 motNo);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionShiftSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideNoGet(void);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/board/star.c + game/board/guide.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/board/star.c",
+   "category": "local-prototype",
+   "text": "int mbGuideNoGet(void);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreateFlag(HuVecF *pos, s8 *motTbl, BOOL screenF, BOOL altMtxF, BOOL layerF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideKill(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideModelGet(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionNextSet(OMOBJ *obj, s16 motNo);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionShiftSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideNoGet(void);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/board/star.c + game/board/guide.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/board/star.c",
+   "category": "local-prototype",
+   "text": "void mbGuideKill(OMOBJ *obj);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreateFlag(HuVecF *pos, s8 *motTbl, BOOL screenF, BOOL altMtxF, BOOL layerF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideKill(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideModelGet(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionNextSet(OMOBJ *obj, s16 motNo);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionShiftSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideNoGet(void);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/board/star.c + game/board/guide.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/board/star.c",
+   "category": "local-prototype",
+   "text": "void mbGuideMotionNextSet(OMOBJ *obj, s16 motNo);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreateFlag(HuVecF *pos, s8 *motTbl, BOOL screenF, BOOL altMtxF, BOOL layerF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideKill(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideModelGet(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionNextSet(OMOBJ *obj, s16 motNo);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionShiftSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideNoGet(void);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/board/star.c + game/board/guide.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
+  },
+  {
+   "path": "src/board/star.c",
+   "category": "local-prototype",
+   "text": "void mbGuideMotionShiftSet(OMOBJ *obj, s16 motNo, BOOL shiftF);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/board/guide.h",
+     "text": "OMOBJ *mbGuideCreateFlag(HuVecF *pos, s8 *motTbl, BOOL screenF, BOOL altMtxF, BOOL layerF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideKill(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideModelGet(OMOBJ *obj);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionNextSet(OMOBJ *obj, s16 motNo);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "void mbGuideMotionShiftSet(OMOBJ *obj, s16 motNo, BOOL shiftF);"
+    },
+    {
+     "path": "include/game/board/guide.h",
+     "text": "int mbGuideNoGet(void);"
+    }
+   ],
+   "basis": "2026-11-25 D2 two-sided receipt for src/board/star.c + game/board/guide.h in receipts.json",
+   "decision": "local-prototypes",
+   "class": "A"
   }
  ]
 }
