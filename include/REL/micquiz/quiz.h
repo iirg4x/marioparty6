@@ -8,6 +8,7 @@
 #include "game/sprput.h"
 #include "game/window.h"
 #include "game/hu3d.h"
+#include "game/mic.h"
 
 /* Debug hook: release code ignores the value after evaluating it. */
 static inline void DebugValue(s32 value) {
@@ -28,16 +29,6 @@ struct MicquizScreenPosition {
               f32 positionX;
               f32 positionY;
 };
-
-/* Response fields read after the microphone choice session completes. */
-typedef struct MicquizResponse {
-    s16 result; /* Response returned by the microphone session. */
-    u16 score; /* Recognition score of the first candidate. */
-    s16 wordCount; /* Number of words in the first candidate. */
-    s16 *words; /* Indices of the first candidate words. */
-    s32 recognizedWord; /* First speech word or one-based controller choice; minus one if
-                         * unavailable. */
-} MicquizResponse;
 
 /* Quiz state shared by the scene controller and microphone response processes. */
 typedef struct MicquizModeWork_s {
@@ -76,7 +67,7 @@ extern f32 micQuizPauseBgScroll;
 extern ANIMDATA *micQuizPauseBgAnim;
 extern HUPROCESS *micQuizMicPulseProc;
 extern HUPROCESS *micQuizIndicatorSwingProc;
-extern MicquizResponse *micQuizResponse;
+extern MCResponse_s *micQuizResponse;
 extern s32 micQuizTimeoutHandled;
 extern HUPROCESS *micQuizRingProc;
 

@@ -85,8 +85,7 @@ void fn_1_2B14(s16 playerIndex);
 void fn_1_3258(void);
 
 typedef void (*VoidFunc)(void);
-typedef MicquizPlayerWork MicquizPlayerModels;
-extern s16 lbl_1_bss_20[0x14];
+extern s16 lbl_1_bss_20[20];
 extern const VoidFunc _ctors[];
 extern const VoidFunc _dtors[];
 extern HUPROCESS *lbl_1_bss_2B8[11];
@@ -275,7 +274,7 @@ void fn_1_148(OMOBJ *object) {
             HuSprAnimKill(lbl_1_bss_54.spriteAnimations[animationIndex]);
             animationIndex += 1;
         }
-        HuAudSStreamFadeOut(lbl_1_bss_1C, 0x64);
+        HuAudSStreamFadeOut(lbl_1_bss_1C, 100);
         fn_1_1EB4();
         HuMCListenerKill();
         HuMCClose();
@@ -302,8 +301,8 @@ void fn_1_220(OMOBJ *process) {
              animationIndex++) {
             HuSprAnimKill(lbl_1_bss_54.spriteAnimations[animationIndex]);
         }
-        HuAudSStreamFadeOut(lbl_1_bss_1C, 0x64);
-        WipeCreate(2, 0, 0x14);
+        HuAudSStreamFadeOut(lbl_1_bss_1C, 100);
+        WipeCreate(2, 0, 20);
         process->objFunc = fn_1_148;
     }
 
@@ -328,7 +327,7 @@ void fn_1_220(OMOBJ *process) {
 
     switch (lbl_1_bss_10A.phase) {
     case 0:
-        WipeCreate(1, 0, 0x14);
+        WipeCreate(1, 0, 20);
         lbl_1_bss_10A.phase++;
         break;
     case 1:
@@ -343,7 +342,7 @@ void fn_1_220(OMOBJ *process) {
     case 2:
         if (lbl_1_bss_10A.timer++ == 0x2D) {
             micQuizGameMes = GameMesCreate(2, 0);
-        } else if (lbl_1_bss_10A.timer > 0x2D &&
+        } else if (lbl_1_bss_10A.timer > 45 &&
                    GameMesStatGet(micQuizGameMes) == 0) {
             fn_8005C2C8(lbl_1_bss_F4.charNo, lbl_1_bss_F4.motionIds[1],
                                0.0f, 0.0f,
@@ -487,7 +486,7 @@ void fn_1_938(void) {
     micQuizPauseProc = fn_8000DAC0(MicQuizPauseWatch, 0xFDE8, 0x2000, 0, fn_8000DD9C());
     HuPrcSetStat(micQuizPauseProc, 0xC);
     micQuizModeWork->pauseAllowed = 0;
-    for (cameraIndex = 0; cameraIndex < 0x10; cameraIndex++) {
+    for (cameraIndex = 0; cameraIndex < 16; cameraIndex++) {
         fn_80027D8C(1 << cameraIndex, &fov, &near, &far);
         if (fov != -1.0f) cameraMask = 1 << cameraIndex;
     }
@@ -1361,7 +1360,7 @@ void fn_1_3258(void) {
 // house and stopping its process; returns 0 while any of them is still on screen.
 s32 fn_1_45B0(s16 playerIndex) {
     Point3d position;
-    MicquizPlayerModels *player;
+    MicquizPlayerWork *player;
     s32 modelIndex;
 
     player = &lbl_1_bss_128[playerIndex];
@@ -1399,7 +1398,7 @@ s32 fn_1_45B0(s16 playerIndex) {
 // of them and stopping the house's process; returns 0 while any is still on screen.
 s32 fn_1_4728(s16 playerIndex) {
     Point3d position;
-    MicquizPlayerModels *player;
+    MicquizPlayerWork *player;
     s32 modelIndex;
 
     player = &lbl_1_bss_128[playerIndex];
@@ -1439,7 +1438,7 @@ s32 fn_1_4728(s16 playerIndex) {
 // the host off to the left and lays out every item of the asked type in rings, or every npc in
 // rows.
 void fn_1_48C8(void) {
-    MicquizPlayerModels *player;
+    MicquizPlayerWork *player;
     Point3d position;
     s32 playerIndex;
     s32 modelIndex;
@@ -1677,7 +1676,7 @@ void fn_1_5288(void) {
 for (animationIndex = 0; animationIndex < lbl_1_data_3FC[lbl_1_bss_10A.mode]; animationIndex++) {
                         HuSprAnimKill(lbl_1_bss_54.spriteAnimations[animationIndex]);
 }
-                    HuAudSStreamFadeOut(lbl_1_bss_1C, 0x64);
+                    HuAudSStreamFadeOut(lbl_1_bss_1C, 100);
                     fn_1_1EB4();
                     HuMCListenerKill();
                     HuMCClose();
@@ -1727,7 +1726,7 @@ for (secondAnimationIndex = 0; secondAnimationIndex
      < lbl_1_data_3FC[lbl_1_bss_10A.mode]; secondAnimationIndex++) {
                         HuSprAnimKill(lbl_1_bss_54.spriteAnimations[secondAnimationIndex]);
 }
-                    HuAudSStreamFadeOut(lbl_1_bss_1C, 0x64);
+                    HuAudSStreamFadeOut(lbl_1_bss_1C, 100);
                     fn_1_1EB4();
                     HuMCListenerKill();
                     HuMCClose();
@@ -1782,7 +1781,7 @@ for (thirdAnimationIndex = 0; thirdAnimationIndex
      < lbl_1_data_3FC[lbl_1_bss_10A.mode]; thirdAnimationIndex++) {
                         HuSprAnimKill(lbl_1_bss_54.spriteAnimations[thirdAnimationIndex]);
 }
-                    HuAudSStreamFadeOut(lbl_1_bss_1C, 0x64);
+                    HuAudSStreamFadeOut(lbl_1_bss_1C, 100);
                     fn_1_1EB4();
                     HuMCListenerKill();
                     HuMCClose();
@@ -1828,7 +1827,7 @@ for (fourthAnimationIndex = 0; fourthAnimationIndex
      < lbl_1_data_3FC[lbl_1_bss_10A.mode]; fourthAnimationIndex++) {
                         HuSprAnimKill(lbl_1_bss_54.spriteAnimations[fourthAnimationIndex]);
 }
-                    HuAudSStreamFadeOut(lbl_1_bss_1C, 0x64);
+                    HuAudSStreamFadeOut(lbl_1_bss_1C, 100);
                     fn_1_1EB4();
                     HuMCListenerKill();
                     HuMCClose();
@@ -1904,7 +1903,7 @@ for (fifthAnimationIndex = 0; fifthAnimationIndex
      < lbl_1_data_3FC[lbl_1_bss_10A.mode]; fifthAnimationIndex++) {
                         HuSprAnimKill(lbl_1_bss_54.spriteAnimations[fifthAnimationIndex]);
 }
-                    HuAudSStreamFadeOut(lbl_1_bss_1C, 0x64);
+                    HuAudSStreamFadeOut(lbl_1_bss_1C, 100);
                     fn_1_1EB4();
                     HuMCListenerKill();
                     HuMCClose();
@@ -1998,7 +1997,7 @@ for (sixthAnimationIndex = 0; sixthAnimationIndex
      < lbl_1_data_3FC[lbl_1_bss_10A.mode]; sixthAnimationIndex++) {
                         HuSprAnimKill(lbl_1_bss_54.spriteAnimations[sixthAnimationIndex]);
 }
-                    HuAudSStreamFadeOut(lbl_1_bss_1C, 0x64);
+                    HuAudSStreamFadeOut(lbl_1_bss_1C, 100);
                     fn_1_1EB4();
                     HuMCListenerKill();
                     HuMCClose();
@@ -2088,7 +2087,7 @@ for (seventhAnimationIndex = 0; seventhAnimationIndex
      < lbl_1_data_3FC[lbl_1_bss_10A.mode]; seventhAnimationIndex++) {
                         HuSprAnimKill(lbl_1_bss_54.spriteAnimations[seventhAnimationIndex]);
 }
-                    HuAudSStreamFadeOut(lbl_1_bss_1C, 0x64);
+                    HuAudSStreamFadeOut(lbl_1_bss_1C, 100);
                     fn_1_1EB4();
                     HuMCListenerKill();
                     HuMCClose();
@@ -2250,7 +2249,7 @@ void fn_1_7754(void) {
                         lbl_1_bss_54.spriteAnimations[animationIndex]);
                     animationIndex++;
                 }
-                HuAudSStreamFadeOut(lbl_1_bss_1C, 0x64);
+                HuAudSStreamFadeOut(lbl_1_bss_1C, 100);
                 if (micQuizActiveWin != -1) {
                     HuWinExClose(micQuizActiveWin);
                     micQuizActiveWin = -1;
@@ -2313,7 +2312,7 @@ void fn_1_7754(void) {
                         lbl_1_bss_54.spriteAnimations[exitAnimationIndex]);
                     exitAnimationIndex++;
                 }
-                HuAudSStreamFadeOut(lbl_1_bss_1C, 0x64);
+                HuAudSStreamFadeOut(lbl_1_bss_1C, 100);
                 if (micQuizActiveWin != -1) {
                     HuWinExClose(micQuizActiveWin);
                     micQuizActiveWin = -1;
@@ -2379,7 +2378,7 @@ void fn_1_7754(void) {
                         lbl_1_bss_54.spriteAnimations[shutdownAnimationIndex]);
                     shutdownAnimationIndex++;
                 }
-                HuAudSStreamFadeOut(lbl_1_bss_1C, 0x64);
+                HuAudSStreamFadeOut(lbl_1_bss_1C, 100);
                 if (micQuizActiveWin != -1) {
                     HuWinExClose(micQuizActiveWin);
                     micQuizActiveWin = -1;
@@ -2462,10 +2461,11 @@ void fn_1_829C(s16 layerNo) {
     fn_8002BF48();
 }
 
+/* Waits one second, fades out the music stream and starts the closing wipe. */
 void fn_1_834C(void) {
-    HuPrcSleep(0x3C);
-    HuAudSStreamFadeOut(lbl_1_bss_1C, 0x64);
-    WipeCreate(2, 0, 0x1E);
+    HuPrcSleep(60);
+    HuAudSStreamFadeOut(lbl_1_bss_1C, 100);
+    WipeCreate(2, 0, 30);
 }
 HUPROCESS *lbl_1_bss_2B8[11];
 HUPROCESS *lbl_1_bss_2A4[5];
@@ -2476,12 +2476,12 @@ MicquizSequence lbl_1_bss_D4;
 MicquizAccessoryPoolEntry lbl_1_bss_98[6];
 MicquizAnimationState lbl_1_bss_54;
 s16 lbl_1_bss_48[6];
-s16 lbl_1_bss_20[0x14];
+s16 lbl_1_bss_20[20];
 s32 lbl_1_bss_1C;
 f32 micQuizPauseBgScroll;
 ANIMDATA *micQuizPauseBgAnim;
 HUPROCESS *micQuizMicPulseProc;
 HUPROCESS *micQuizIndicatorSwingProc;
-MicquizResponse *micQuizResponse;
+MCResponse_s *micQuizResponse;
 s32 micQuizTimeoutHandled;
 HUPROCESS *micQuizRingProc;

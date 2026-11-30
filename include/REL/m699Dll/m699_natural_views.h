@@ -54,8 +54,8 @@ s32 fn_1_1B690(void);
 void fn_1_1B6E4(HUPROCESS *objectManager);
 void fn_1_1B76C(void);
 void fn_1_5958(void);
-void fn_1_597C(void);
-void fn_1_59CC(int argument);
+void fn_1_597C(OMOBJ *object);
+void fn_1_59CC(OMOBJ *argument);
 Vec *fn_1_19080(const f32 *value);
 void fn_1_190C8(f32 firstValue, f32 secondValue);
 

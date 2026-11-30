@@ -50,7 +50,7 @@ extern char lbl_1_bss_A08[216];
 /* Each visible row uses a 30-byte segment of the shared formatting buffer. */
 #define OPTION_RECORD_TEXT(row) (((char (*)[30])lbl_1_bss_A08)[row])
 
-int sprintf(char *buffer, const char *format, int value);
+int sprintf();
 
 /* Called by the Option Mode menu to show board and character record totals. */
 void fn_1_4738(void)

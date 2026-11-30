@@ -45,10 +45,7 @@
 #include "REL/m661dll/system_state.h"
 #include "REL/m661dll/player_state.h"
 #include "REL/m661dll/score_display.h"
-
-int fn_1_3064(MGTIMER *);
-
-void fn_1_308C(MGTIMER *);
+#include "REL/m661dll/timer.h"
 
 /* Returns 1 and marks the round finished when the timer runs out, or when the two
  * players' scores total 64 or more (the timer is then removed). */
@@ -59,7 +56,7 @@ s16 fn_1_5954(void) {
     if (fn_1_3064(lbl_1_bss_196C.action) != 0) {
         finished = 1;
     }
-    if (lbl_1_bss_1C04[0].score + lbl_1_bss_1C04[1].score >= 0x40) {
+    if (lbl_1_bss_1C04[0].score + lbl_1_bss_1C04[1].score >= 64) {
         fn_1_308C(lbl_1_bss_196C.action);
         finished = 1;
     }

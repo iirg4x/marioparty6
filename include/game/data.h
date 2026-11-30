@@ -10,7 +10,7 @@
 
 typedef struct HuDataStat_s {
     s32 dirId;
-    void *dirP;
+    u32 *dirP;
     void *fileDataP;
     u32 rawLen;
     u32 readLen;

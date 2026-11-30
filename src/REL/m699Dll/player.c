@@ -18,9 +18,9 @@
 #include "game/hu3d.h"
 #include "game/mg/seqman.h"
 #include "humath.h"
-
+#include "REL/m699Dll.h"
 extern int frand(void);
-extern s32 fn_1_39D8(Vec *position);
+
 typedef struct M699MotionRecord {
     u16 motionListIndex;
     u16 unk02; /* The game's code never reads this field. */
@@ -64,22 +64,15 @@ s32 lbl_1_data_5CC[] = { 23, 24 };
 
 extern s32 lbl_1_bss_428;
 extern M699CharacterWorkPrefix *lbl_1_bss_42C[6];
-extern void fn_1_5A90(int argument);
+extern void fn_1_5A90(OMOBJ *argument);
 extern void fn_1_5C24(M699CharacterWorkPrefix *work);
 void fn_1_5D78(M699CharacterWorkPrefix *work);
 
 extern void fn_1_5DD0(M699CharacterWorkPrefix *work);
-extern s32 fn_1_10C0(void);
 extern void fn_1_6020(void);
 typedef struct M699RelatedWorkTable {
     M699CharacterWorkPrefix *members[3];
 } M699RelatedWorkTable;
-
-extern s32 fn_1_10D0(void);
-extern void *fn_1_14ACC(Vec *position, Vec *rotation);
-extern s32 fn_1_14F80(void);
-extern f32 fn_1_5230(Vec *first, Vec *second);
-extern void fn_1_10E0(s32 mode);
 
 extern s32 lbl_1_bss_444[25];
 extern void fn_1_76E8(OMOBJ *object, s32 mode);
@@ -113,28 +106,11 @@ extern s8 lbl_802BFFF8[];
 extern Vec lbl_80266A58[];
 void fn_1_7628(M699CharacterWorkPrefix *work, s32 motion, f32 speed);
 
-extern void *fn_1_14B68(Vec *position, f32 blend, Vec *rotation, void *targetObject);
 extern void fn_1_7D04(M699CharacterWorkPrefix *work);
 extern void fn_1_8170(M699CharacterWorkPrefix *work);
 extern void fn_1_A160(M699CharacterWorkPrefix *work);
-extern s32 fn_1_1248(s32 objectId);
-extern s32 fn_1_1268(void);
 extern s32 fn_1_7864(OMOBJ *self);
-extern s32 fn_1_1154(u32 camera);
 extern void fn_1_F740(M699CharacterWorkPrefix *work, s32 model);
-extern s32 fn_1_147A8(Vec *position, f32 heading, f32 angleLimit, f32 distanceLimit);
-extern f32 fn_1_5098(Vec *first, Vec *second);
-extern f32 fn_1_4EC8(f32 start, f32 end, f32 factor);
-extern void fn_1_14D50(void *camera, s32 value);
-extern void fn_1_539C(Vec *start, Vec *end, f32 fraction, Vec *out);
-extern void fn_1_435C(s32 motion, Vec *position);
-extern Vec *fn_1_14778(s32 index);
-extern void fn_1_14EB0(s32 score);
-extern void fn_1_14E58(void *work, void *target);
-extern s32 fn_1_53F4(Vec *from, Vec *to, f32 gravity, f32 initialVerticalSpeed, Vec *velocity);
-extern void fn_1_14DA8(void *camera, s32 value);
-extern void fn_1_14E00(void *camera, s32 value);
-extern f32 fn_1_4FE4(f32 current, f32 destination);
 typedef struct M699MotionEventView {
     u8 unk_0[8]; /* No code names this field. */
     u32 type;
@@ -180,7 +156,6 @@ void fn_1_B944(M699CharacterWorkPrefix *work);
 extern void fn_1_C588(M699CharacterWorkPrefix *work);
 extern void fn_1_CA68(M699CharacterWorkPrefix *work);
 extern void fn_1_D254(M699CharacterWorkPrefix *work);
-extern f32 fn_1_5134(Vec *first, Vec *second);
 extern s32 fn_1_F2D0(Vec *position, f32 *heading, f32 *distance, s32 reflect);
 void *fn_1_F968(u32 searchKey, void *excludedWork, Vec *targetPosition, f32 heading, f32 angleLimit, f32 distanceLimit, s32 returnNearest);
 
@@ -210,11 +185,8 @@ static inline void M699DebugDiscardedQueryResult(void *value)
 }
 
 extern OMOBJ *lbl_1_bss_4A8[4];
-extern void fn_1_75C(f32 x, f32 y, f32 z, f32 w);
 
 void fn_1_5958(void);
-void fn_1_597C(void);
-void fn_1_59CC(int argument);
 
 void fn_1_6154(M699CharacterWorkPrefix *work);
 void fn_1_62CC(OMOBJ *object);
@@ -247,7 +219,7 @@ void fn_1_5958(void)
 }
 
 /* Reset the shared player counters. */
-void fn_1_597C(void) {
+void fn_1_597C(OMOBJ *object) {
     s32 index;
 
     for (index = 0; index < 6; index += 1) {
@@ -257,7 +229,7 @@ void fn_1_597C(void) {
 }
 
 /* Links the character objects on the first update and advances state and timers each frame. */
-void fn_1_59CC(int argument)
+void fn_1_59CC(OMOBJ *argument)
 {
     int index;
     M699CharacterWorkPrefix *work;
@@ -281,7 +253,7 @@ void fn_1_59CC(int argument)
 }
 
 /* Links each character to the other members of its group before character updates begin. */
-void fn_1_5A90(int unusedArgument)
+void fn_1_5A90(OMOBJ *unusedArgument)
 {
     M699RelatedWorkTable table[2];
     M699CharacterWorkPrefix *work;

@@ -135,7 +135,7 @@ static s16 masuSinglePatTbl[] = {
 } while (0)
 
 #define DATA_READCOUNT(data, ptr, dst) do { \
-    (dst) = *(s32 *)(data); \
+    (dst) = *(data); \
     (ptr) = (u8 *)(data) + sizeof(s32); \
 } while (0)
 
@@ -194,7 +194,7 @@ BOOL mbMasuDataRead(int dataNum)
     int i;
     int j;
     int starNum;
-    int *data;
+    s32 *data;
 
     starNum = 0;
     data = fn_80008DD0(dataNum, 0x10000000, 2);

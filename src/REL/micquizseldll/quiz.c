@@ -90,7 +90,7 @@ f32 micQuizPauseBgScroll;
 ANIMDATA * micQuizPauseBgAnim;
 HUPROCESS * micQuizMicPulseProc;
 HUPROCESS * micQuizIndicatorSwingProc;
-MicquizResponse * micQuizResponse;
+MCResponse_s *micQuizResponse;
 s32 micQuizTimeoutHandled;
 HUPROCESS * micQuizRingProc;
 

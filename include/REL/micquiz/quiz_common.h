@@ -3097,14 +3097,14 @@ s32 MicQuizResponseRead(s32 playerIndex, s32 responseMode) {
         return -1;
     }
 
-    micQuizResponse = (MicquizResponse *) HuMCCurResponseGet();
-    if (micQuizResponse->result == 0) {
-        micQuizRecognizedAnswer = micQuizResponse->recognizedWord;
-    } else if (micQuizResponse->result == -1) {
+    micQuizResponse = HuMCCurResponseGet();
+    if (micQuizResponse->status == 0) {
+        micQuizRecognizedAnswer = micQuizResponse->word;
+    } else if (micQuizResponse->status == -1) {
         return -2;
-    } else if (micQuizResponse->result == -2) {
+    } else if (micQuizResponse->status == -2) {
         return -2;
-    } else if (micQuizResponse->result == -4) {
+    } else if (micQuizResponse->status == -4) {
         return -3;
     } else {
         return -2;
