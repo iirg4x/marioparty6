@@ -37,7 +37,7 @@ void __fstLoad() {
 	OSBootInfo* bootInfo;
 	DVDDiskID* id;
 	u8 idTmpBuf[sizeof(DVDDiskID) + 31];
-	static DVDCommandBlock state;
+	static DVDCommandBlock block;
 	void* arenaHi;
 
 	arenaHi = OSGetArenaHi();
@@ -47,7 +47,7 @@ void __fstLoad() {
 	bb2 = OSRoundUpPtr(bb2Buf, 32);
 
 	DVDReset();
-	DVDReadDiskID(&state, idTmp, cb);
+	DVDReadDiskID(&block, idTmp, cb);
 	while (DVDGetDriveStatus() != 0);
 
 	bootInfo->FSTLocation = bb2->FSTAddress;

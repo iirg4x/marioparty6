@@ -1529,7 +1529,7 @@ typedef struct M699StageWork {
     u8 unk_94[0x1C]; /* No code names this field. */
     s32 motionState;
     s32 motionTime;
-    u8 unk_B8[220]; /* No code names this field. */
+    u8 unk_B8[0xDC]; /* No code names this field. */
     s32 animating;
     u8 unk_198[0x34]; /* No code names this field. */
     s32 itemModelId;

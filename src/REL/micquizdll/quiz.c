@@ -877,8 +877,7 @@ void ObjectSetup(void) {
     fn_80026B8C(lbl_1_bss_1EC[0], 3);
     fn_80026B8C(lbl_1_bss_1EC[1], 3);
 
-    lbl_1_bss_1E8 =
-        HuSprAnimDataRead(DATANUM(0x210000, 1));
+    lbl_1_bss_1E8 = HuSprAnimDataRead(DATANUM(0x210000, 1));
     fn_800097F4(0x210000);
     lbl_1_bss_314[0] = HuSprAnimDataRead(DATANUM(0xa20000, 50));
     lbl_1_bss_310 = HuSprGrpCreate(1);
@@ -976,12 +975,9 @@ void ObjectSetup(void) {
     fn_800269E8(lbl_1_bss_24A, (1 << 0));
     fn_800269E8(lbl_1_bss_24A, ((1 << 30) | (1 << 0)));
     fn_80026B8C(lbl_1_bss_24A, 1);
-    lbl_1_bss_6C =
-        HuSprAnimDataRead(DATANUM(0xa20000, 20));
-    lbl_1_bss_68 =
-        HuSprAnimDataRead(DATANUM(0xa20000, 41));
-    lbl_1_bss_64 =
-        HuSprAnimDataRead(DATANUM(0xa20000, 22));
+    lbl_1_bss_6C = HuSprAnimDataRead(DATANUM(0xa20000, 20));
+    lbl_1_bss_68 = HuSprAnimDataRead(DATANUM(0xa20000, 41));
+    lbl_1_bss_64 = HuSprAnimDataRead(DATANUM(0xa20000, 22));
     for (index = 0; index < 5; index++) {
         for (column = 0; column < 5; column++) {
             if (column == 0 && index == 0) {
