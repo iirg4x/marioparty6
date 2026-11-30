@@ -2365,13 +2365,10 @@ static struct _DYNPROG_RESULT_NODE *BacktraceWordsParBT(_NBESTDYNPROG *This,
 /* Orders active states by increasing score. */
 static int ScoreCompare(void *A, void *B)
 {
-    s16 firstScore = (*(_ACTIVEDPSTATE *const *)A)->Score;
-    s16 secondScore = (*(_ACTIVEDPSTATE *const *)B)->Score;
-
-    if (firstScore > secondScore) {
+    if ((*(_ACTIVEDPSTATE **)A)->Score > (*(_ACTIVEDPSTATE **)B)->Score) {
         return 1;
     }
-    if (firstScore < secondScore) {
+    if ((*(_ACTIVEDPSTATE **)A)->Score < (*(_ACTIVEDPSTATE **)B)->Score) {
         return -1;
     }
     return 0;

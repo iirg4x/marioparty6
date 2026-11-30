@@ -367,8 +367,7 @@ static unsigned char ControlTriggerLR(struct _BLOCK *_This, unsigned char Contro
                                       unsigned long CParam, unsigned long DParam)
 {
     TriggerLR *This = (TriggerLR *) _This;
-    struct _TRIGGERLRSESSION *sessionBuffer;
-    u32 RetVal;
+    unsigned int RetVal;
     f32 OriPeakSensitivity;
     f32 OriVoicingThreshold;
     f32 Factor;
@@ -440,11 +439,10 @@ static unsigned char ControlTriggerLR(struct _BLOCK *_This, unsigned char Contro
         break;
 
     case 0x69:
-        sessionBuffer = (struct _TRIGGERLRSESSION *) CParam;
-        if (sessionBuffer != NULL) {
-            sessionBuffer = (struct _TRIGGERLRSESSION *) ((u8 *) sessionBuffer + *(u32 *)DParam);
+        if (CParam != 0) {
+            CParam += *(u32 *)DParam;
             TriggerLR_SessionReset(This);
-            TriggerPutSession(This, sessionBuffer);
+            TriggerPutSession(This, (struct _TRIGGERLRSESSION *) CParam);
             *(u32 *)DParam += TriggerLR_sizeof_SessionData(This);
         } else {
             TriggerLR_SessionReset(This);
@@ -452,10 +450,8 @@ static unsigned char ControlTriggerLR(struct _BLOCK *_This, unsigned char Contro
         break;
 
     case 0x6A:
-        sessionBuffer = (struct _TRIGGERLRSESSION *) CParam;
-        if (sessionBuffer != NULL) {
-            sessionBuffer = (struct _TRIGGERLRSESSION *) ((u8 *) sessionBuffer + *(u32 *)DParam);
-            TriggerGetSession(This, sessionBuffer);
+        if (CParam != 0) {
+            TriggerGetSession(This, (struct _TRIGGERLRSESSION *) (CParam + *(u32 *)DParam));
         }
         *(u32 *)DParam += TriggerLR_sizeof_SessionData(This);
         break;

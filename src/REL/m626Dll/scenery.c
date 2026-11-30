@@ -9,6 +9,7 @@
 #include "game/memory.h"
 #include "game/data.h"
 #include "game/audio.h"
+#include "game/frand.h"
 #include "humath.h"
 #include <string.h>
 
@@ -19,7 +20,6 @@
 #define M626_SNOWBALL_IMPACT_SOUND_ID 1802
 #define M626_CHARACTER_LAND_SOUND_ID 187
 
-extern s32 frand(void);
 typedef struct M626CollisionParameters { Vec start, end; } M626CollisionParameters;
 
 

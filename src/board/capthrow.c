@@ -66,8 +66,6 @@ extern void mbev_CapEffCoinGlowSet(OMOBJ *obj, OMOBJ *glowObj);
 extern void mbev_CapEffGlowCoinAdd(OMOBJ *obj, HuVecF *pos, HuVecF *rot);
 extern void mbev_CapEffRingHitAdd(OMOBJ *obj, HuVecF pos, HuVecF rot,
     HuVecF scale);
-extern int mbev_CapEffExplodeAdd(OMOBJ *obj, HuVecF pos, HuVecF vel,
-    float active, float angleStep, float fadeStep, GXColor color);
 extern int mbev_CapEffSnowAdd(OMOBJ *obj, HuVecF *pos, int time);
 extern void mbev_CapEffDustHeavyAdd(OMOBJ *obj, HuVecF pos);
 extern void mbev_CapEffCapLoseAdd(OMOBJ *obj, int playerNo, int count,

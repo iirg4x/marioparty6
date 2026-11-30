@@ -189,7 +189,6 @@ extern OMOBJ *lbl_1_bss_4A8[4];
 void fn_1_5958(void);
 
 void fn_1_6154(M699CharacterWorkPrefix *work);
-void fn_1_62CC(OMOBJ *object);
 
 void fn_1_753C(OMOBJ *object, s32 effect);
 

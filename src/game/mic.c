@@ -51,8 +51,6 @@
 
 extern s32 currentHeapHandle;
 
-s32 WipeCheckIn(void);
-
 static void InitMCSelWin(void);
 static void MCExtHandler(s32 chan, s32 result);
 static void MCSelWinFunc(void);

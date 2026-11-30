@@ -117,8 +117,6 @@ extern const VoidFunc _dtors[];
 
 extern void HuAudFadeOut(s32 speed);
 extern int HuAudFXPlay(int seId);
-extern int HuAudFXPlayPan(int seId, int pan);
-extern int HuAudFXPlayVolPan(int seId, int volume, int pan);
 extern void HuAudFXStop(int seNo);
 extern int HuAudSStreamPlay(s16 streamId);
 extern void HuAudSStreamFadeOut(int streamNo, s32 speed);

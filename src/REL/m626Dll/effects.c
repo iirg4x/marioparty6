@@ -22,7 +22,6 @@
 #define M626_SPARK_CENTER_COLOR_BIT_PATTERN 0xFFFFFFFFU
 #define M626_SPARK_VERTEX_COLOR_BIT_PATTERN 0xFFFFFF00U
 
-extern s32 frand(void);
 void fn_1_BADC(void);
 void fn_1_BAE0(OMOBJ *object);
 void fn_1_BB3C(OMOBJ *object);
