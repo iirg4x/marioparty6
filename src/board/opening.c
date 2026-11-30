@@ -8,6 +8,7 @@
 #include "game/board/dice.h"
 #include "game/board/effect.h"
 #include "game/board/main.h"
+#include "game/board/masu.h"
 #include "game/board/object.h"
 #include "game/board/player.h"
 #include "game/board/status.h"
@@ -33,9 +34,6 @@
 #include "game/board/math.h"
 #include "humath.h"
 
-extern void mbMasuPosGet(s16 id, HuVecF *pos);
-extern s16 mbMasuFind_AttrIdGet(s16 id, u16 attr);
-extern s16 mbMasuFind_TypeListGet2(s16 id, s16 type, BOOL hookF, BOOL dispF, s16 *list);
 extern OMOBJ *mbGuideCreateFlag(HuVecF *pos, s8 *motTbl, BOOL screenF,
     BOOL altMtxF, BOOL layerF);
 extern void mbGuideKill(OMOBJ *obj);

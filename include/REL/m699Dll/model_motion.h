@@ -39,7 +39,6 @@ typedef struct M699MotionControllerWork {
     u8 unk_128[0x160]; /* No code names this field. */
     M699MotionSequence *sequence;
     s32 dataIndex;
-    s32 unk290; /* No code names this field. */
 } M699MotionControllerWork;
 
 #endif
