@@ -174,37 +174,37 @@ static _GENUWBACKTRACE *InitBacktrace(_DPGENUW *This)
 /* Resets the Viterbi states and scores for a new utterance. */
 static void InitViterbi(_DPGENUW *This)
 {
-    u32 stateIndex;
-    _GENUWBACKTRACE *backtrace;
-    _GENUWACTIVEDPSTATE *state;
+    unsigned int St;
+    _GENUWBACKTRACE *NewBacktrace;
+    _GENUWACTIVEDPSTATE *pDp1;
 
     This->uCountSilence = 0;
     This->OldWord = 0;
     This->FrameCounter = -1;
     This->sMin = 0;
 
-    backtrace = InitBacktrace(This);
-    backtrace->pPreviousBt = NULL;
-    backtrace->State = 0;
-    backtrace->ExitTime = 0;
+    NewBacktrace = InitBacktrace(This);
+    NewBacktrace->pPreviousBt = NULL;
+    NewBacktrace->State = 0;
+    NewBacktrace->ExitTime = 0;
 
-    state = This->pDynProg;
-    for (stateIndex = 0; stateIndex < 20; stateIndex++, state++) {
-        state->Score = 31622;
-        state->State = This->UWpPhenoms[stateIndex];
-        state->pBacktrace = backtrace;
+    pDp1 = This->pDynProg;
+    for (St = 0; St < 20; St++, pDp1++) {
+        pDp1->Score = 31622;
+        pDp1->State = This->UWpPhenoms[St];
+        pDp1->pBacktrace = NewBacktrace;
     }
 
-    state->Score = 0;
-    state->State = This->UWSilPhenom;
-    state->pBacktrace = backtrace;
-    state++;
+    pDp1->Score = 0;
+    pDp1->State = This->UWSilPhenom;
+    pDp1->pBacktrace = NewBacktrace;
+    pDp1++;
 
-    state->Score = 31622;
-    state->State = This->UWSilPhenom;
-    state->pBacktrace = backtrace;
+    pDp1->Score = 31622;
+    pDp1->State = This->UWSilPhenom;
+    pDp1->pBacktrace = NewBacktrace;
 
-    backtrace->Count = 22;
+    NewBacktrace->Count = 22;
     This->AccumulatedScore = 0;
     This->NbrBacktraceNodes = 0;
 }
