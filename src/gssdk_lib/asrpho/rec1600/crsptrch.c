@@ -14,28 +14,28 @@ static void putWordInDict_ForChinese_TreeCtx(unsigned long ItemNodeID_Minus1, u1
                                                unsigned long Item, unsigned long *pDictIndex,
     struct _DICTSTATE **ppState, const unsigned long *pSpeechUnitLex)
 {
-    struct _DICTSTATE *output = *ppState;
-    u16 wordsWritten = 0;
+    struct _DICTSTATE *pState = *ppState;
+    u16 Size = 0;
 
     if (ItemType == 0) {
-        output++->StateIndex = (Item * 4) & 0xFFFC;
-        wordsWritten = 1;
+        pState++->StateIndex = (Item * 4) & 0xFFFC;
+        Size = 1;
     } else {
-        const unsigned short *source = (const unsigned short *)pSpeechUnitLex
+        const unsigned short *pPhenom = (const unsigned short *)pSpeechUnitLex
             + pSpeechUnitLex[Item] + 2;
-        const unsigned short *end = (const unsigned short *)pSpeechUnitLex
+        const unsigned short *pPhenomEnd = (const unsigned short *)pSpeechUnitLex
             + pSpeechUnitLex[Item + 1];
-        for (; source < end; source++) {
-            output++->StateIndex = (*source * 4) & 0xFFFC;
-            wordsWritten++;
+        for (; pPhenom < pPhenomEnd; pPhenom++) {
+            pState++->StateIndex = (*pPhenom * 4) & 0xFFFC;
+            Size++;
         }
     }
 
-    output[-1].StateIndex |= 1;
-    output[0].StateIndex = ItemNodeID_Minus1;
-    output[1].StateIndex = ItemNodeID_Minus1 >> 16;
-    *pDictIndex += wordsWritten + 2;
-    *ppState = output + 2;
+    pState[-1].StateIndex |= 1;
+    pState[0].StateIndex = ItemNodeID_Minus1;
+    pState[1].StateIndex = ItemNodeID_Minus1 >> 16;
+    *pDictIndex += Size + 2;
+    *ppState = pState + 2;
 }
 
 /* Builds the pronunciation tree from the first-pass word results. */

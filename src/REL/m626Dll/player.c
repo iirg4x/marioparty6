@@ -19,8 +19,6 @@
 #include "humath.h"
 #include <string.h>
 
-extern s32 frand(void);
-
 #define M626_COLLISION_MASK_TEAM_0 55
 #define M626_COLLISION_MASK_TEAM_1 59
 #define M626_COLLISION_MASK_UPPER_BITS 0xE0U

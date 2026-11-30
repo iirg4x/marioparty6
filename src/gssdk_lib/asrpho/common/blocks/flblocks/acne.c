@@ -456,9 +456,7 @@ static u8 ControlAcne(
 
     case 4:
         if (CParam != 0) {
-            u8 *session = (u8 *)CParam;
-
-            AcnePutSession(This, session + *(u32 *)DParam);
+            AcnePutSession(This, (u8 *)(CParam + *(u32 *)DParam));
             /* The session payload includes a 12-byte header, three band arrays, and seven saved
              * scalar values. */
             *(u32 *)DParam +=
@@ -470,9 +468,7 @@ static u8 ControlAcne(
 
     case 3:
         if (CParam != 0) {
-            u8 *session = (u8 *)CParam;
-
-            AcneGetSession(This, session + *(u32 *)DParam);
+            AcneGetSession(This, (u8 *)(CParam + *(u32 *)DParam));
         }
         /* Advance over the header, three band arrays, and seven scalars even without a session
          * buffer. */

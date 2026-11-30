@@ -43,14 +43,12 @@ typedef struct M699CameraWork {
 
 void fn_1_137C(OMOBJ *object);
 void fn_1_1488(OMOBJ *object);
-void fn_1_2A48(HuVecF *direction);
 void fn_1_4BD4(void);
 void fn_1_189C(OMOBJ *object);
 void fn_1_18F4(s16 layer);
 void fn_1_1DD4(OMOBJ *object);
 void fn_1_1FE8(OMOBJ *object, u32 camera, s32 index);
 void fn_1_20E0(OMOBJ *object, u32 camera, s32 index);
-void fn_1_24C4(s32 camera, Vec *direction, Vec *target, float fov, float radius);
 void fn_1_2918(u32 cameras, float x, float y, float width, float height);
 void fn_1_2998(u32 cameras, float x, float y, float width, float height);
 void fn_1_36C0(OMOBJ *object);

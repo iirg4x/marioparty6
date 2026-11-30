@@ -190,63 +190,58 @@ long ContextDeActivate(struct _GSAPI_ENGINE *pEngine)
 long ContextGetAction(struct _GSAPI_CONTEXT *pContext, struct _ASRBASE_RESULT *pResult,
                       unsigned long *pAction)
 {
-    u32 count;
-    struct _GSAPI_ACTIONSTRUCT *table;
-    u32 key;
+    unsigned long i;
+    unsigned long Nbr;
+    unsigned long WordId;
     unsigned long *pActions;
+    unsigned long *pWordIds;
+    GSActionWordWithPos *pWordWithPos;
 
     *pAction = 0;
     if (pContext == NULL) {
         return 0;
     }
-    table = pContext->pEvents;
-    if (table == NULL) {
+    if (pContext->pEvents == NULL) {
         return GS_CONTEXT_ERROR_9;
     }
-    key = pResult->pSentences->pWords[1].pAlternatives->idWord;
-    switch (table->u32Type) {
+    WordId = pResult->pSentences->pWords[1].pAlternatives->idWord;
+    switch (pContext->pEvents->u32Type) {
     case 2:
-        if (key < table->Actions.Array.u32NbrItems) {
-            pActions = (unsigned long *)((u8 *)table + (u32)table->Actions.Array.Action);
-            *pAction = pActions[key];
+        if (WordId < pContext->pEvents->Actions.Array.u32NbrItems) {
+            pActions = (unsigned long *)((unsigned char *)pContext->pEvents +
+                                         (unsigned long)pContext->pEvents->Actions.Array.Action);
+            *pAction = pActions[WordId];
         }
         break;
-    case 3: {
-        u32 index;
-        u32 *actions;
-        u32 *keys;
-        u32 limit;
+    case 3:
+        Nbr = pContext->pEvents->Actions.List.u32NbrItems;
+        i = 0;
+        pActions = (unsigned long *)((unsigned char *)pContext->pEvents +
+                                     (unsigned long)pContext->pEvents->Actions.List.Action);
+        pWordIds = (unsigned long *)((unsigned char *)pContext->pEvents +
+                                     (unsigned long)pContext->pEvents->Actions.List.WordId);
 
-        limit = table->Actions.List.u32NbrItems;
-        index = 0;
-        actions = (u32 *)((u8 *)table + (u32)table->Actions.List.Action);
-        keys = (u32 *)((u8 *)table + (u32)table->Actions.List.WordId);
-
-        for (; index < limit; index++) {
-            if (key == keys[index]) {
-                *pAction = actions[index];
+        for (; i < Nbr; i++) {
+            if (WordId == pWordIds[i]) {
+                *pAction = pActions[i];
                 break;
             }
         }
         break;
-    }
-    case 4: {
-        u32 *actions;
-        GSActionWordWithPos *entries;
-        u32 index;
+    case 4:
+        Nbr = pContext->pEvents->Actions.PosList.u32NbrItems;
+        pWordWithPos = (GSActionWordWithPos *)((unsigned char *)pContext->pEvents +
+                         (unsigned long)pContext->pEvents->Actions.PosList.WordWithPos);
+        pActions = (unsigned long *)((unsigned char *)pContext->pEvents +
+                                     (unsigned long)pContext->pEvents->Actions.PosList.Action);
 
-        count = table->Actions.PosList.u32NbrItems;
-        entries = (GSActionWordWithPos *)((u8 *)table + (u32)table->Actions.PosList.WordWithPos);
-        actions = (u32 *)((u8 *)table + (u32)table->Actions.PosList.Action);
-
-        for (index = 0; index < count; index++) {
-            if (pResult->pSentences->iNbrWords > (long)entries[index].u32Pos &&
-                key == entries[index].WordId) {
-                *pAction = actions[index];
+        for (i = 0; i < Nbr; i++) {
+            if (pResult->pSentences->iNbrWords > (long)pWordWithPos[i].u32Pos &&
+                WordId == pWordWithPos[i].WordId) {
+                *pAction = pActions[i];
             }
         }
         break;
-    }
     }
     return 0;
 }

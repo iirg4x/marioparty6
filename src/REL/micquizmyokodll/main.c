@@ -251,7 +251,7 @@ void _epilog(void) {
 void ObjectSetup(void) {
     OMOBJ *object;
 
-    lbl_1_bss_2B8[0] = fn_8003A8BC(0xC8, 0x2000);
+    lbl_1_bss_2B8[0] = fn_8003A8BC(200, 0x2000);
     fn_80069F1C(lbl_1_bss_2B8[0]);
     object = fn_8003AB38(lbl_1_bss_2B8[0], 0x2000, 0U, 0U, -1, fn_1_110);
 }
@@ -331,7 +331,7 @@ void fn_1_220(OMOBJ *process) {
         lbl_1_bss_10A.phase++;
         break;
     case 1:
-        if (lbl_1_bss_10A.timer++ >= 0x1E) {
+        if (lbl_1_bss_10A.timer++ >= 30) {
             lbl_1_bss_1C = HuAudBGMPlay(MSM_STREAM_QUESTION_MUSIC_THIRD);
             fn_1_1A4C();
             fn_1_1BAC(0);
@@ -340,7 +340,7 @@ void fn_1_220(OMOBJ *process) {
         }
         break;
     case 2:
-        if (lbl_1_bss_10A.timer++ == 0x2D) {
+        if (lbl_1_bss_10A.timer++ == 45) {
             micQuizGameMes = GameMesCreate(2, 0);
         } else if (lbl_1_bss_10A.timer > 45 &&
                    GameMesStatGet(micQuizGameMes) == 0) {
@@ -438,7 +438,7 @@ void fn_1_220(OMOBJ *process) {
             fn_1_8200();
             if (micQuizMicHudMotion[0] != 2) {
                 micQuizMicHudMotion[0] = 2;
-                fn_8000DAC0(MicQuizMicGlowFadeIn, 0x64, 0x1800, 0, micQuizParentProc);
+                fn_8000DAC0(MicQuizMicGlowFadeIn, 100, 0x1800, 0, micQuizParentProc);
             }
             micQuizListenReady = 1;
             micQuizResponseState = 1;
@@ -483,7 +483,7 @@ void fn_1_938(void) {
     Hu3DCameraPosSet(1, 0.0f, 543.0f, 1615.03f, 0.0f, 1.0f, 0.0f, 0.0f, 202.32f, -31.21f);
     MicQuizHudCreate();
     parentProcess = lbl_1_bss_2B8[0];
-    micQuizPauseProc = fn_8000DAC0(MicQuizPauseWatch, 0xFDE8, 0x2000, 0, fn_8000DD9C());
+    micQuizPauseProc = fn_8000DAC0(MicQuizPauseWatch, 65000, 0x2000, 0, fn_8000DD9C());
     HuPrcSetStat(micQuizPauseProc, 0xC);
     micQuizModeWork->pauseAllowed = 0;
     for (cameraIndex = 0; cameraIndex < 16; cameraIndex++) {
@@ -539,7 +539,7 @@ void fn_1_938(void) {
     for (index = 0; index < 5; index++) lbl_1_bss_48[index] = -1;
     fn_1_1F04();
     MicQuizMicContextSet(lbl_1_bss_D4.responseMode);
-    fn_8000DAC0(fn_1_1F4, 0xA, 0x1800, 0, lbl_1_bss_2B8[0]);
+    fn_8000DAC0(fn_1_1F4, 10, 0x1800, 0, lbl_1_bss_2B8[0]);
 }
 
 // Slides stage models 2 and 3 apart (mirrored, 20 units per frame) until model 3 reaches
@@ -704,10 +704,10 @@ void fn_1_1F04(void) {
 
     for (playerIndex = 0; playerIndex < 5; playerIndex++) {
         positionUsed[playerIndex] = 0;
-        firstModelRemaining[playerIndex] = 0xF;
-        secondModelRemaining[playerIndex] = 0xF;
+        firstModelRemaining[playerIndex] = 15;
+        secondModelRemaining[playerIndex] = 15;
     }
-    firstModelRemaining[5] = 0xF;
+    firstModelRemaining[5] = 15;
 
     selectionValue = frandmod(6);
     firstModelRemaining[selectionValue] = firstModelRemaining[(selectionValue + 2) % 6] =
@@ -735,9 +735,9 @@ void fn_1_1F04(void) {
         lbl_1_bss_128[playerIndex].positionIndex = selectionValue;
 
         for (;;) {
-            if ((u32)frandmod(0xA) < playerTypeCounts[lbl_1_bss_10A.mode] &&
+            if ((u32)frandmod(10) < playerTypeCounts[lbl_1_bss_10A.mode] &&
                 lbl_1_bss_10A.characterModelsCreated < 3) {
-                selectionValue = frandmod(0xB);
+                selectionValue = frandmod(11);
                 if (motionUsed[selectionValue] != 0) {
                     continue;
                 }
@@ -915,7 +915,7 @@ void fn_1_2B14(s16 playerIndex) {
 
     modelCount = player->accessoryCount;
     setIndex = player->accessorySetIndex;
-    startX = frandmod(0x64) + 0x3E8;
+    startX = frandmod(100) + 0x3E8;
     for (modelIndex = 0; modelIndex < modelCount; modelIndex++) {
         s32 jointMotionIndex;
 
@@ -950,7 +950,7 @@ void fn_1_2B14(s16 playerIndex) {
         fn_80026760(
             modelId, (f32)startX +
                 (80.0f * (f32)modelIndex) +
-                    (f32)(u32)frandmod(0x32),
+                    (f32)(u32)frandmod(50),
             15.0f,
             -200.0f - (f32)((modelIndex & 1) * 0xC8));
         fn_80026808(modelId, 0.0f,
@@ -961,16 +961,16 @@ void fn_1_2B14(s16 playerIndex) {
     modelCount = player->secondaryCount;
     setIndex = player->secondarySetIndex;
     if (player->positionIndex == 0) {
-        startX = 900.0f + (u32)frandmod(0xC8);
+        startX = 900.0f + (u32)frandmod(200);
     } else {
-        startX = 850.0f + (u32)frandmod(0xFA);
+        startX = 850.0f + (u32)frandmod(250);
     }
     for (modelIndex = 0; modelIndex < modelCount; modelIndex++) {
         s16 verticalPosition;
         s16 zPosition;
 
         if (setIndex < 2) {
-            verticalPosition = 60.0f + (u32)frandmod(0x64);
+            verticalPosition = 60.0f + (u32)frandmod(100);
         } else {
             verticalPosition = 0xF;
         }
@@ -989,7 +989,7 @@ void fn_1_2B14(s16 playerIndex) {
         zPosition = (frandmod(5) * 0x14) - 0x258;
         fn_80026760(
             modelId, (f32)(startX + modelIndex * 0x64 +
-                          (u32)frandmod(0xA)),
+                          (u32)frandmod(10)),
             (f32)verticalPosition, (f32)zPosition);
         fn_80026E44(modelId);
     }
@@ -999,7 +999,7 @@ void fn_1_2B14(s16 playerIndex) {
 void fn_1_31CC(s16 playerIndex) {
     if (lbl_1_bss_2A4[playerIndex] == 0) {
         fn_1_2B14(playerIndex);
-        lbl_1_bss_2A4[playerIndex] = fn_8000DAC0(fn_1_3258, 0x64U, 0x1800U, 0, lbl_1_bss_2B8[0]);
+        lbl_1_bss_2A4[playerIndex] = fn_8000DAC0(fn_1_3258, 100U, 0x1800U, 0, lbl_1_bss_2B8[0]);
     }
 }char lbl_1_data_5F8[12] = "v75G_hint";
 
@@ -1176,7 +1176,7 @@ void fn_1_3258(void) {
                     if (player->motionValueA <= 0.0f) {
                         player->motionValueA = 0.0f;
                         player->motionValueB =
-                            (f32)(u32)(frandmod(0x3C) + 0x3C);
+                            (f32)(u32)(frandmod(60) + 60);
                         fn_8005C2C8(player->characterId, player->characterMotions[0],
                                            0.0f, 8.0f, ((1 << 30) | (1 << 0)));
                         player->motionStep++;
@@ -1578,7 +1578,7 @@ void fn_1_48C8(void) {
                     position.x += 200.0f;
                     if (position.x > angleStep) {
                         position.x = 600.0f +
-                                     (f32)(u32)frandmod(0x64);
+                                     (f32)(u32)frandmod(100);
                         if (position.z > -350.0f) {
                             position.z = -600.0f;
                         } else {
@@ -1639,7 +1639,7 @@ void fn_1_5288(void) {
         case 0:                                     /* switch 2 */
             switch (lbl_1_bss_D4.motionStep) {        /* switch 3; irregular */
             case 0:                                 /* switch 3 */
-                if (lbl_1_bss_D4.timer++ > 0x1E) {
+                if (lbl_1_bss_D4.timer++ > 30) {
                     fn_8002D86C(player->modelId, 1.0f);
                     HuAudFXPlay(0x524);
                     lbl_1_bss_D4.timer = 0;
@@ -1648,7 +1648,7 @@ void fn_1_5288(void) {
                 }
                 break;
             case 1:                                 /* switch 3 */
-                if (lbl_1_bss_D4.timer++ > 0x1E) {
+                if (lbl_1_bss_D4.timer++ > 30) {
                     micQuizModeWork->presentationBusy = 0;
                     if (lbl_1_bss_10A.completionFlag == 0) {
                         fn_8005C2C8(player->characterId, player->characterMotions[2], 0.0f, 8.0f,
@@ -1663,7 +1663,7 @@ void fn_1_5288(void) {
                 }
                 break;
             case 2:                                 /* switch 3 */
-                if (lbl_1_bss_D4.timer++ > 0x1E) {
+                if (lbl_1_bss_D4.timer++ > 30) {
                     if (fn_8005C1FC(player->characterId) <= fn_8005C1B8(player->characterId)) {
                         fn_1_834C();
                         lbl_1_bss_D4.motionStep += 1;
@@ -1689,7 +1689,7 @@ for (animationIndex = 0; animationIndex < lbl_1_data_3FC[lbl_1_bss_10A.mode]; an
         case 1:                                     /* switch 2 */
             switch (lbl_1_bss_D4.motionStep) {        /* switch 4; irregular */
             case 0:                                 /* switch 4 */
-                if (lbl_1_bss_D4.timer++ > 0x1E) {
+                if (lbl_1_bss_D4.timer++ > 30) {
                     fn_8005C2C8(player->characterId, player->characterMotions[5], 0.0f, 8.0f, 0U);
                     lbl_1_bss_D4.motionStep += 1;
                     lbl_1_bss_D4.timer = 0;
@@ -1715,7 +1715,7 @@ for (animationIndex = 0; animationIndex < lbl_1_data_3FC[lbl_1_bss_10A.mode]; an
                 }
                 break;
             case 3:                                 /* switch 4 */
-                if (lbl_1_bss_D4.timer++ > 0x3C) {
+                if (lbl_1_bss_D4.timer++ > 60) {
                     fn_1_834C();
                     lbl_1_bss_D4.motionStep += 1;
                 }
@@ -1741,7 +1741,7 @@ for (secondAnimationIndex = 0; secondAnimationIndex
         case 2:                                     /* switch 2 */
             switch (lbl_1_bss_D4.motionStep) {        /* switch 5; irregular */
             case 0:                                 /* switch 5 */
-                if (lbl_1_bss_D4.timer++ > 0x1E) {
+                if (lbl_1_bss_D4.timer++ > 30) {
                     fn_8005C2C8(player->characterId, player->characterMotions[7], 0.0f, 8.0f, 0U);
                     lbl_1_bss_D4.timer = 0;
                     lbl_1_bss_D4.motionStep += 1;
@@ -1770,7 +1770,7 @@ for (secondAnimationIndex = 0; secondAnimationIndex
                 }
                 break;
             case 4:                                 /* switch 5 */
-                if (lbl_1_bss_D4.timer++ > 0x3C) {
+                if (lbl_1_bss_D4.timer++ > 60) {
                     fn_1_834C();
                     lbl_1_bss_D4.motionStep += 1;
                 }
@@ -1886,7 +1886,7 @@ for (fourthAnimationIndex = 0; fourthAnimationIndex
                         + ((f64) lbl_1_bss_D4.verticalMotion
                            * sin((M_PI * (f64) lbl_1_bss_D4.oscillationPhase) / 180.0)));
                 lbl_1_bss_D4.verticalMotion -= 0.04f;
-                if (lbl_1_bss_D4.timer++ > 0x1E) {
+                if (lbl_1_bss_D4.timer++ > 30) {
                     fn_1_834C();
                     lbl_1_bss_D4.motionStep += 1;
                 }
@@ -1973,7 +1973,7 @@ for (fifthAnimationIndex = 0; fifthAnimationIndex
                 }
                 break;
             case 4:                                 /* switch 8 */
-                if (lbl_1_bss_D4.timer++ > 0x1E) {
+                if (lbl_1_bss_D4.timer++ > 30) {
                     if (lbl_1_bss_10A.completionFlag == 0) {
                         fn_8005C2C8(lbl_1_bss_F4.charNo, lbl_1_bss_F4.motionIds[2], 0.0f, 8.0f, 0U);
                     } else {
@@ -2297,7 +2297,7 @@ void fn_1_7754(void) {
             lbl_1_bss_D4.motionStep++;
             break;
         case 5:
-            if (lbl_1_bss_D4.timer++ > 0x1E) {
+            if (lbl_1_bss_D4.timer++ > 30) {
                 fn_1_834C();
                 lbl_1_bss_D4.motionStep++;
             }
@@ -2354,7 +2354,7 @@ void fn_1_7754(void) {
             break;
         }
         case 3:
-            if (lbl_1_bss_D4.timer++ > 0x1E) {
+            if (lbl_1_bss_D4.timer++ > 30) {
                 fn_8005C2C8(lbl_1_bss_F4.charNo, lbl_1_bss_F4.motionIds[4],
                                    0.0f, 8.0f, 0);
                 lbl_1_bss_D4.motionStep++;
@@ -2402,7 +2402,7 @@ s32 fn_1_7FAC(void) {
     s16 frameLimit;
     s32 index;
 
-    frameLimit = (s16)(0xB4 / lbl_1_data_3FC[lbl_1_bss_10A.mode]);
+    frameLimit = (s16)(180 / lbl_1_data_3FC[lbl_1_bss_10A.mode]);
     if (lbl_1_bss_54.frame++ == 0) {
         lbl_1_bss_54.states[lbl_1_bss_54.currentModel] = 1;
         fn_80026A44(lbl_1_bss_54.modelIds[lbl_1_bss_54.currentModel], 1);

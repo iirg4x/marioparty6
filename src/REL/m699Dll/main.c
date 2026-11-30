@@ -44,7 +44,6 @@ extern u8 lbl_1_data_34[];
 extern u8 lbl_1_data_0[];
 extern u8 lbl_1_data_68[];
 
-extern void fn_1_10E0(s32);
 extern void fn_1_3F8(s16, s16);
 extern void fn_1_1380(OMOBJMAN *, void *, void *, void *);
 extern void fn_1_1A68(OMOBJMAN *, s32, f32, f32, f32, f32, void *);
@@ -86,7 +85,6 @@ s32 fn_1_71C(short,short);
 void fn_1_288(short mode,short state) {
     if(!fn_1_71C(mode,state)) fn_80071A9C();
 }
-extern s32 fn_1_10C0(void);
 
 void fn_1_2C4(s16 sequence, s16 mode)
 {
@@ -139,7 +137,6 @@ void fn_1_430(short mode, short state)
 }
 
 
-extern void fn_1_10E0(s32 value);
 extern s32 lbl_1_bss_178;
 
 /* Fade out the music and schedule the transition when the sequence completes. */

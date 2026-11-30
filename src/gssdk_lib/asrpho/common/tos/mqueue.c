@@ -521,14 +521,12 @@ u8 qCheckInputQueues(const struct _INPUTQUEUE *InputQueues, u32 NbrQueues)
 {
     const struct _INPUTQUEUE *InQueue;
     const struct _INPUTQUEUE *InQueueEnd;
-    struct _QUEUE *Q;
-    struct _QUEUEELEM *reader;
     u8 Empty = 1;
 
     InQueue = InputQueues;
     InQueueEnd = InputQueues + NbrQueues;
     while (InQueue < InQueueEnd) {
-        Q = InQueue->pQ;
+        struct _QUEUE *Q = InQueue->pQ;
         if (Q != NULL) {
             if (Q->pReadPtrs[InQueue->ReadPos] != NULL &&
                 Q->pReadPtrs[InQueue->ReadPos] != (struct _QUEUEELEM *)&Q->pElements) {
@@ -542,20 +540,16 @@ u8 qCheckInputQueues(const struct _INPUTQUEUE *InputQueues, u32 NbrQueues)
     InQueue++;
 
     for (; InQueue < InQueueEnd; InQueue++) {
-        Q = InQueue->pQ;
+        struct _QUEUE *Q = InQueue->pQ;
         if (Q == NULL) {
             continue;
         }
-        reader = Q->pReadPtrs[InQueue->ReadPos];
-        if (reader == NULL || reader == (struct _QUEUEELEM *)&Q->pElements) {
+        if (Q->pReadPtrs[InQueue->ReadPos] == NULL ||
+            Q->pReadPtrs[InQueue->ReadPos] == (struct _QUEUEELEM *)&Q->pElements) {
             continue;
         }
-        {
-            u8 readerWaiting = reader == (struct _QUEUEELEM *)Q;
-
-            if (Empty != readerWaiting) {
-                break;
-            }
+        if (Empty != (u8)(Q->pReadPtrs[InQueue->ReadPos] == (struct _QUEUEELEM *)Q)) {
+            break;
         }
     }
     if (InQueue != InQueueEnd) {

@@ -36,6 +36,7 @@ float fn_1_5134(Vec *first, Vec *second);
 float fn_1_5230(Vec *first, Vec *second);
 void fn_1_1210(s32 index, s32 value14C, s32 value144);
 
+/* Shared setup, sequence, camera, model, player and effect functions. */
 Mtx *fn_1_14790(s32 index);
 void *fn_1_14ACC(Vec *position, Vec *rotation);
 Vec *fn_1_14778(s32 index);

@@ -637,12 +637,6 @@ extern void fn_1_14F38(s32 player);
 
 extern s32 fn_1_14FC8(void);
 
-Vec *fn_1_14778(s32 index);
-
-extern void fn_1_14EB0(s32 score);
-
-void *fn_1_14ACC(Vec *position, Vec *rotation);
-
 typedef struct M699ParentTimerWork_s {
     u8 unk_0[4]; /* No code names this field. */
     s32 timer;
@@ -1318,10 +1312,6 @@ Vec lbl_1_data_D98 = { 0.0f, 0.0f, 0.0f };
 Vec lbl_1_data_DA4 = { 0.0f, 36.666667f, 3.3333333f };
 
 f32 lbl_1_data_DB0[3] = { 0.0f, 0.0f, -750.0f };
-
-extern void *fn_1_14B68(Vec *position, f32 blend, Vec *rotation, void *targetObject);
-
-void fn_1_14D50(void *camera, s32 value);
 
 extern void fn_1_126A8(OMOBJ *object);
 

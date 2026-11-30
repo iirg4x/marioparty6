@@ -31,7 +31,6 @@ s32 SLSerialNoGet(void);
 s32 SLStatSet(s32 stat);
 void SLCheckSumBoxAllSet(void);
 void SLSaveBackup(void);
-s32 SLCurBoxNoSet(s32 boxNo);
 void SLSaveDataMake(s32 initializationMode, OSTime *time);
 u16 SLCheckSumGet(u32 begin, u32 size);
 void SLCurSlotNoSet(s16 slotNo);
