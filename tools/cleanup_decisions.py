@@ -101,6 +101,17 @@ DECISIONS: Sequence[Mapping[str, str]] = (
                    "model's generic hookData. The process property, C files' void * conversions and work views in "
                    "macro-expansion spelling stay open.",
     },
+    {
+        "id": "retained-casts",
+        "label": "Casts retail shows no typed declaration can replace",
+        "date": "2026-11-30",
+        "record": "decisions/20261130-user-delegated-claude-retained-casts.json",
+        "summary": "Site by site, as an independent audit approved: fixed and aligned integer addresses, non-null "
+                   "markers in pointer storage of the cast's type, an SDK callback carrying an address, serialized "
+                   "byte offsets resolved to typed records, adjacent records of different types, the second width "
+                   "of storage read at two widths, and strided float reads. Casts a typed parameter would remove "
+                   "stay open.",
+    },
 )
 DECISION_BY_ID = {decision["id"]: decision for decision in DECISIONS}
 

@@ -22780,6 +22780,2698 @@
     }
    ],
    "basis": "work slot conversion the language requires"
+  },
+  {
+   "path": "src/REL/framework/free.cpp",
+   "category": "typed-cast",
+   "text": "region.first = (HeapNode *)(((unsigned long)region.original + 31UL) & ~31UL);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/REL/framework/free.cpp",
+     "text": "byteCount -= (unsigned long)region.first - (unsigned long)region.original;"
+    },
+    {
+     "path": "src/REL/framework/free.cpp",
+     "text": "region.first->next = region.first;"
+    },
+    {
+     "path": "src/REL/framework/free.cpp",
+     "text": "struct HeapRegion { HeapNode *first; void *original; } region;"
+    },
+    {
+     "path": "src/REL/framework/free.cpp",
+     "text": "void MemoryManager::initializeBlocks(void *memory, unsigned long byteCount)"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 63. Retail m605DLL adds 0x1F to the incoming memory address and clears five low bits. It uses the difference from the original address to reduce the byte count and stores through the aligned result as a HeapNode.",
+   "class": "integer-address"
+  },
+  {
+   "path": "src/REL/m649Dll/effect.c",
+   "category": "deref-cast",
+   "text": "color = *(u32 *)&record->color;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/REL/m649Dll/effect_work.h",
+     "text": "GXColor color; /* Trail color and fading alpha. */"
+    },
+    {
+     "path": "include/dolphin/gx/GXVert.h",
+     "text": "static inline void GXColor1u32(const u32 v) {"
+    },
+    {
+     "path": "src/REL/m649Dll/effect.c",
+     "text": "M649EffectRecord *record = model->hookData;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 385. The effect updates individual R, G, B and A bytes at 0x34\u20130x37. Its draw routine reads the same four-byte span and submits the packed word to the GX FIFO.",
+   "class": "mixed-width-storage"
+  },
+  {
+   "path": "src/REL/m667dll/map_players_effects.c",
+   "category": "deref-cast",
+   "text": "GXColor1u32(*(u32 *)&item->points[pointIndex].color);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/gx/GXVert.h",
+     "text": "static inline void GXColor1u32(const u32 v) {"
+    },
+    {
+     "path": "src/REL/m667dll/map_players_effects.c",
+     "text": "GXColor color;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 2760. A single point array at state offset 0x40 receives the four separate RGBA byte stores at initialization. The point draw path reads the color as one indexed word and passes it to GXColor1u32.",
+   "class": "mixed-width-storage"
+  },
+  {
+   "path": "src/REL/w11Dll/world11_board.c",
+   "category": "cast-offset",
+   "text": "(*(const f32 *) (valueSamples + sampleStride * (curveWork->segmentIndex + 2)) -",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "HuVecF position; /* Camera center or guide position at this time. */"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "f32 fn_1_1454(const u8 *valueSamples, s32 sampleStride, W11CurveWork *curveWork)"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "f32 value; /* Camera distance or camera/guide angle, as described by the table. */"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "typedef struct W11PositionSample {"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "typedef struct W11ScalarSample {"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "} W11PositionSample;"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "} W11ScalarSample;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 546. The indexed float load provides the value after the end for the next slope. The two callers pass different byte extents for records containing this column.",
+   "class": "byte-strided-field"
+  },
+  {
+   "path": "src/REL/w11Dll/world11_board.c",
+   "category": "cast-offset",
+   "text": "- *(const f32 *)(valueSamples + sampleStride * (curveWork->segmentIndex - 1))));",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "HuVecF position; /* Camera center or guide position at this time. */"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "f32 fn_1_1454(const u8 *valueSamples, s32 sampleStride, W11CurveWork *curveWork)"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "f32 value; /* Camera distance or camera/guide angle, as described by the table. */"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "typedef struct W11PositionSample {"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "typedef struct W11ScalarSample {"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "} W11PositionSample;"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "} W11ScalarSample;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 538. The indexed float load provides the value before the start for the previous slope. The two callers pass different byte extents for records containing this column.",
+   "class": "byte-strided-field"
+  },
+  {
+   "path": "src/REL/w11Dll/world11_board.c",
+   "category": "cast-offset",
+   "text": "/ (*(const f32 *)(timeSamples + sampleStride * (upperSampleIndex + 1)) - startTime);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "HuVecF position; /* Camera center or guide position at this time. */"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "f32 value; /* Camera distance or camera/guide angle, as described by the table. */"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "typedef struct W11PositionSample {"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "typedef struct W11ScalarSample {"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "void fn_1_12FC(const u8 *timeSamples, s32 sampleStride, W11CurveWork *curveWork, f32 pathTime)"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "} W11PositionSample;"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "} W11ScalarSample;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 516. The indexed float load provides the time of the following sample for the slope denominator. The two callers pass different byte extents for records containing this column.",
+   "class": "byte-strided-field"
+  },
+  {
+   "path": "src/REL/w11Dll/world11_board.c",
+   "category": "cast-offset",
+   "text": "/ (endTime - *(const f32 *)(timeSamples + sampleStride * (lowerSampleIndex - 1)));",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "HuVecF position; /* Camera center or guide position at this time. */"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "f32 value; /* Camera distance or camera/guide angle, as described by the table. */"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "typedef struct W11PositionSample {"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "typedef struct W11ScalarSample {"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "void fn_1_12FC(const u8 *timeSamples, s32 sampleStride, W11CurveWork *curveWork, f32 pathTime)"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "} W11PositionSample;"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "} W11ScalarSample;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 511. The indexed float load provides the time of the preceding sample for the slope denominator. The two callers pass different byte extents for records containing this column.",
+   "class": "byte-strided-field"
+  },
+  {
+   "path": "src/REL/w11Dll/world11_board.c",
+   "category": "cast-offset",
+   "text": "endValue = *(const f32 *)(valueSamples + sampleStride * (curveWork->segmentIndex + 1));",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "HuVecF position; /* Camera center or guide position at this time. */"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "f32 fn_1_1454(const u8 *valueSamples, s32 sampleStride, W11CurveWork *curveWork)"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "f32 value; /* Camera distance or camera/guide angle, as described by the table. */"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "typedef struct W11PositionSample {"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "typedef struct W11ScalarSample {"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "} W11PositionSample;"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "} W11ScalarSample;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 530. The indexed float load provides the value at the segment end. The two callers pass different byte extents for records containing this column.",
+   "class": "byte-strided-field"
+  },
+  {
+   "path": "src/REL/w11Dll/world11_board.c",
+   "category": "cast-offset",
+   "text": "if (*(const f32 *)(timeSamples + sampleStride * (upperSampleIndex + 1)) >= 0.0f) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "HuVecF position; /* Camera center or guide position at this time. */"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "f32 value; /* Camera distance or camera/guide angle, as described by the table. */"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "typedef struct W11PositionSample {"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "typedef struct W11ScalarSample {"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "void fn_1_12FC(const u8 *timeSamples, s32 sampleStride, W11CurveWork *curveWork, f32 pathTime)"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "} W11PositionSample;"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "} W11ScalarSample;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 513. The indexed float load provides the negative marker test on the following sample. The two callers pass different byte extents for records containing this column.",
+   "class": "byte-strided-field"
+  },
+  {
+   "path": "src/REL/w11Dll/world11_board.c",
+   "category": "deref-cast",
+   "text": "endTime = *(const f32 *)(timeSamples + sampleStride * upperSampleIndex);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "HuVecF position; /* Camera center or guide position at this time. */"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "f32 value; /* Camera distance or camera/guide angle, as described by the table. */"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "typedef struct W11PositionSample {"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "typedef struct W11ScalarSample {"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "void fn_1_12FC(const u8 *timeSamples, s32 sampleStride, W11CurveWork *curveWork, f32 pathTime)"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "} W11PositionSample;"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "} W11ScalarSample;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 500. The indexed float load provides the upper endpoint time. The two callers pass different byte extents for records containing this column.",
+   "class": "byte-strided-field"
+  },
+  {
+   "path": "src/REL/w11Dll/world11_board.c",
+   "category": "deref-cast",
+   "text": "if (0.0f > *(const f32 *)(timeSamples + sampleStride * upperSampleIndex)) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "HuVecF position; /* Camera center or guide position at this time. */"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "f32 value; /* Camera distance or camera/guide angle, as described by the table. */"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "typedef struct W11PositionSample {"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "typedef struct W11ScalarSample {"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "void fn_1_12FC(const u8 *timeSamples, s32 sampleStride, W11CurveWork *curveWork, f32 pathTime)"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "} W11PositionSample;"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "} W11ScalarSample;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 491. The indexed float load provides the negative upper-time test. The two callers pass different byte extents for records containing this column.",
+   "class": "byte-strided-field"
+  },
+  {
+   "path": "src/REL/w11Dll/world11_board.c",
+   "category": "deref-cast",
+   "text": "pathTime = *(const f32 *)(timeSamples + sampleStride * upperSampleIndex);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "HuVecF position; /* Camera center or guide position at this time. */"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "f32 value; /* Camera distance or camera/guide angle, as described by the table. */"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "typedef struct W11PositionSample {"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "typedef struct W11ScalarSample {"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "void fn_1_12FC(const u8 *timeSamples, s32 sampleStride, W11CurveWork *curveWork, f32 pathTime)"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "} W11PositionSample;"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "} W11ScalarSample;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 493. The indexed float load provides the replacement time after decrementing the index. The two callers pass different byte extents for records containing this column.",
+   "class": "byte-strided-field"
+  },
+  {
+   "path": "src/REL/w11Dll/world11_board.c",
+   "category": "deref-cast",
+   "text": "startTime = *(const f32 *)(timeSamples + sampleStride * lowerSampleIndex);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "HuVecF position; /* Camera center or guide position at this time. */"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "f32 value; /* Camera distance or camera/guide angle, as described by the table. */"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "typedef struct W11PositionSample {"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "typedef struct W11ScalarSample {"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "void fn_1_12FC(const u8 *timeSamples, s32 sampleStride, W11CurveWork *curveWork, f32 pathTime)"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "} W11PositionSample;"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "} W11ScalarSample;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 499. The indexed float load provides the lower endpoint time. The two callers pass different byte extents for records containing this column.",
+   "class": "byte-strided-field"
+  },
+  {
+   "path": "src/REL/w11Dll/world11_board.c",
+   "category": "deref-cast",
+   "text": "startValue = *(const f32 *)(valueSamples + sampleStride * curveWork->segmentIndex);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "HuVecF position; /* Camera center or guide position at this time. */"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "f32 fn_1_1454(const u8 *valueSamples, s32 sampleStride, W11CurveWork *curveWork)"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "f32 value; /* Camera distance or camera/guide angle, as described by the table. */"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "typedef struct W11PositionSample {"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "typedef struct W11ScalarSample {"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "} W11PositionSample;"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "} W11ScalarSample;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 529. The indexed float load provides the value at the segment start. The two callers pass different byte extents for records containing this column.",
+   "class": "byte-strided-field"
+  },
+  {
+   "path": "src/REL/w11Dll/world11_board.c",
+   "category": "deref-cast",
+   "text": "while (pathTime > *(const f32 *)(timeSamples + sampleStride * upperSampleIndex)) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "HuVecF position; /* Camera center or guide position at this time. */"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "f32 value; /* Camera distance or camera/guide angle, as described by the table. */"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "typedef struct W11PositionSample {"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "typedef struct W11ScalarSample {"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "void fn_1_12FC(const u8 *timeSamples, s32 sampleStride, W11CurveWork *curveWork, f32 pathTime)"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "} W11PositionSample;"
+    },
+    {
+     "path": "src/REL/w11Dll/world11_board.c",
+     "text": "} W11ScalarSample;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 489. The indexed float load provides the loop comparison with the upper time. The two callers pass different byte extents for records containing this column.",
+   "class": "byte-strided-field"
+  },
+  {
+   "path": "src/board/capevent.c",
+   "category": "cast-offset",
+   "text": "ev_CapEffBoostOMObj[i] = (OMOBJ *)-1;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/board/capevent.c",
+     "text": "static OMOBJ *ev_CapEffBoostOMObj[8];"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 3856. The kill routine writes the all-ones marker to a slot of the OMOBJ pointer array ev_CapEffBoostOMObj.",
+   "class": "pointer-sentinel"
+  },
+  {
+   "path": "src/board/capevent.c",
+   "category": "cast-offset",
+   "text": "ev_CapEffCapLoseOMObj[i] = (OMOBJ *)-1;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/board/capevent.c",
+     "text": "static OMOBJ *ev_CapEffCapLoseOMObj[8];"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 6834. The kill routine writes the all-ones marker to a slot of the OMOBJ pointer array ev_CapEffCapLoseOMObj.",
+   "class": "pointer-sentinel"
+  },
+  {
+   "path": "src/board/capevent.c",
+   "category": "cast-offset",
+   "text": "ev_CapEffCoinManOMObj[i] = (OMOBJ *)-1;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/board/capevent.c",
+     "text": "static OMOBJ *ev_CapEffCoinManOMObj[8];"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 6247. The kill routine writes the all-ones marker to a slot of the OMOBJ pointer array ev_CapEffCoinManOMObj.",
+   "class": "pointer-sentinel"
+  },
+  {
+   "path": "src/board/capevent.c",
+   "category": "cast-offset",
+   "text": "ev_CapEffCoinOMObj[i] = (OMOBJ *)-1;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/board/capevent.c",
+     "text": "static OMOBJ *ev_CapEffCoinOMObj[8];"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 5907. The kill routine writes the all-ones marker to a slot of the OMOBJ pointer array ev_CapEffCoinOMObj.",
+   "class": "pointer-sentinel"
+  },
+  {
+   "path": "src/board/capevent.c",
+   "category": "cast-offset",
+   "text": "ev_CapEffElectricOMObj[i] = (OMOBJ *)-1;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/board/capevent.c",
+     "text": "static OMOBJ *ev_CapEffElectricOMObj[8];"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 5034. The kill routine writes the all-ones marker to a slot of the OMOBJ pointer array ev_CapEffElectricOMObj.",
+   "class": "pointer-sentinel"
+  },
+  {
+   "path": "src/board/capevent.c",
+   "category": "cast-offset",
+   "text": "ev_CapEffExplodeOMObj[i] = (OMOBJ *)-1;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/board/capevent.c",
+     "text": "static OMOBJ *ev_CapEffExplodeOMObj[8];"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 2998. The kill routine writes the all-ones marker to a slot of the OMOBJ pointer array ev_CapEffExplodeOMObj.",
+   "class": "pointer-sentinel"
+  },
+  {
+   "path": "src/board/capevent.c",
+   "category": "cast-offset",
+   "text": "ev_CapEffGlowOMObj[i] = (OMOBJ *)-1;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/board/capevent.c",
+     "text": "static OMOBJ *ev_CapEffGlowOMObj[8];"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 4289. The kill routine writes the all-ones marker to a slot of the OMOBJ pointer array ev_CapEffGlowOMObj.",
+   "class": "pointer-sentinel"
+  },
+  {
+   "path": "src/board/capevent.c",
+   "category": "cast-offset",
+   "text": "ev_CapEffMasuHitOMObj[workP->objIdx] = (OMOBJ *)-1;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/board/capevent.c",
+     "text": "static OMOBJ *ev_CapEffMasuHitOMObj[8];"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 5578. The kill routine writes the all-ones marker to a slot of the OMOBJ pointer array ev_CapEffMasuHitOMObj.",
+   "class": "pointer-sentinel"
+  },
+  {
+   "path": "src/board/capevent.c",
+   "category": "cast-offset",
+   "text": "ev_CapEffRayOMObj[workP->objIdx] = (OMOBJ *)-1;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/board/capevent.c",
+     "text": "static OMOBJ *ev_CapEffRayOMObj[8];"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 5308. The kill routine writes the all-ones marker to a slot of the OMOBJ pointer array ev_CapEffRayOMObj.",
+   "class": "pointer-sentinel"
+  },
+  {
+   "path": "src/board/capevent.c",
+   "category": "cast-offset",
+   "text": "ev_CapEffRingOMObj[i] = (OMOBJ *)-1;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/board/capevent.c",
+     "text": "static OMOBJ *ev_CapEffRingOMObj[8];"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 4800. The kill routine writes the all-ones marker to a slot of the OMOBJ pointer array ev_CapEffRingOMObj.",
+   "class": "pointer-sentinel"
+  },
+  {
+   "path": "src/board/capevent.c",
+   "category": "cast-offset",
+   "text": "ev_CapEffSnowOMObj[i] = (OMOBJ *)-1;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/board/capevent.c",
+     "text": "static OMOBJ *ev_CapEffSnowOMObj[8];"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 4040. The kill routine writes the all-ones marker to a slot of the OMOBJ pointer array ev_CapEffSnowOMObj.",
+   "class": "pointer-sentinel"
+  },
+  {
+   "path": "src/board/capevent.c",
+   "category": "cast-offset",
+   "text": "ev_CapEffStarManOMObj[i] = (OMOBJ *)-1;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/board/capevent.c",
+     "text": "static OMOBJ *ev_CapEffStarManOMObj[8];"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 6557. The kill routine writes the all-ones marker to a slot of the OMOBJ pointer array ev_CapEffStarManOMObj.",
+   "class": "pointer-sentinel"
+  },
+  {
+   "path": "src/board/capevent.c",
+   "category": "cast-offset",
+   "text": "if (mbExitCheck() || ev_CapEffBoostOMObj[workP->objIdx] == (OMOBJ *)-1) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/board/capevent.c",
+     "text": "static OMOBJ *ev_CapEffBoostOMObj[8];"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 3808. The execution callback loads a slot of ev_CapEffBoostOMObj and compares it with the all-ones kill marker.",
+   "class": "pointer-sentinel"
+  },
+  {
+   "path": "src/board/capevent.c",
+   "category": "cast-offset",
+   "text": "if (mbExitCheck() || ev_CapEffExplodeOMObj[workP->objIdx] == (OMOBJ *)-1) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/board/capevent.c",
+     "text": "static OMOBJ *ev_CapEffExplodeOMObj[8];"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 2947. The execution callback loads a slot of ev_CapEffExplodeOMObj and compares it with the all-ones kill marker.",
+   "class": "pointer-sentinel"
+  },
+  {
+   "path": "src/board/capevent.c",
+   "category": "cast-offset",
+   "text": "if (mbExitCheck() || ev_CapEffGlowOMObj[workP->objIdx] == (OMOBJ *)-1) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/board/capevent.c",
+     "text": "static OMOBJ *ev_CapEffGlowOMObj[8];"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 4202. The execution callback loads a slot of ev_CapEffGlowOMObj and compares it with the all-ones kill marker.",
+   "class": "pointer-sentinel"
+  },
+  {
+   "path": "src/board/capevent.c",
+   "category": "cast-offset",
+   "text": "if (mbExitCheck() || ev_CapEffSnowOMObj[workP->objIdx] == (OMOBJ *)-1) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/board/capevent.c",
+     "text": "static OMOBJ *ev_CapEffSnowOMObj[8];"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 3993. The execution callback loads a slot of ev_CapEffSnowOMObj and compares it with the all-ones kill marker.",
+   "class": "pointer-sentinel"
+  },
+  {
+   "path": "src/board/capevent.c",
+   "category": "cast-offset",
+   "text": "|| ev_CapEffCapLoseOMObj[workP->objIdx] == (OMOBJ *)-1) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/board/capevent.c",
+     "text": "static OMOBJ *ev_CapEffCapLoseOMObj[8];"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 6791. The execution callback loads a slot of ev_CapEffCapLoseOMObj and compares it with the all-ones kill marker.",
+   "class": "pointer-sentinel"
+  },
+  {
+   "path": "src/board/capevent.c",
+   "category": "cast-offset",
+   "text": "|| ev_CapEffCoinManOMObj[workP->objIdx] == (OMOBJ *)-1) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/board/capevent.c",
+     "text": "static OMOBJ *ev_CapEffCoinManOMObj[8];"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 6193. The execution callback loads a slot of ev_CapEffCoinManOMObj and compares it with the all-ones kill marker.",
+   "class": "pointer-sentinel"
+  },
+  {
+   "path": "src/board/capevent.c",
+   "category": "cast-offset",
+   "text": "|| ev_CapEffCoinOMObj[workP->objIdx] == (OMOBJ *)-1) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/board/capevent.c",
+     "text": "static OMOBJ *ev_CapEffCoinOMObj[8];"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 5709. The execution callback loads a slot of ev_CapEffCoinOMObj and compares it with the all-ones kill marker.",
+   "class": "pointer-sentinel"
+  },
+  {
+   "path": "src/board/capevent.c",
+   "category": "cast-offset",
+   "text": "|| ev_CapEffElectricOMObj[work->objIdx] == (OMOBJ *)-1) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/board/capevent.c",
+     "text": "static OMOBJ *ev_CapEffElectricOMObj[8];"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 4957. The execution callback loads a slot of ev_CapEffElectricOMObj and compares it with the all-ones kill marker.",
+   "class": "pointer-sentinel"
+  },
+  {
+   "path": "src/board/capevent.c",
+   "category": "cast-offset",
+   "text": "|| ev_CapEffMasuHitOMObj[workP->objIdx] == (OMOBJ *)-1) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/board/capevent.c",
+     "text": "static OMOBJ *ev_CapEffMasuHitOMObj[8];"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 5513. The execution callback loads a slot of ev_CapEffMasuHitOMObj and compares it with the all-ones kill marker.",
+   "class": "pointer-sentinel"
+  },
+  {
+   "path": "src/board/capevent.c",
+   "category": "cast-offset",
+   "text": "|| ev_CapEffRayOMObj[workP->objIdx] == (OMOBJ *)-1) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/board/capevent.c",
+     "text": "static OMOBJ *ev_CapEffRayOMObj[8];"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 5261. The execution callback loads a slot of ev_CapEffRayOMObj and compares it with the all-ones kill marker.",
+   "class": "pointer-sentinel"
+  },
+  {
+   "path": "src/board/capevent.c",
+   "category": "cast-offset",
+   "text": "|| ev_CapEffRingOMObj[workP->objIdx] == (OMOBJ *)-1) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/board/capevent.c",
+     "text": "static OMOBJ *ev_CapEffRingOMObj[8];"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 4730. The execution callback loads a slot of ev_CapEffRingOMObj and compares it with the all-ones kill marker.",
+   "class": "pointer-sentinel"
+  },
+  {
+   "path": "src/board/capevent.c",
+   "category": "cast-offset",
+   "text": "|| ev_CapEffStarManOMObj[workP->objIdx] == (OMOBJ *)-1) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/board/capevent.c",
+     "text": "static OMOBJ *ev_CapEffStarManOMObj[8];"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 6504. The execution callback loads a slot of ev_CapEffStarManOMObj and compares it with the all-ones kill marker.",
+   "class": "pointer-sentinel"
+  },
+  {
+   "path": "src/board/effect.c",
+   "category": "deref-cast",
+   "text": "*(u32 *)&particleDataP->color = -1;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/board/effect.h",
+     "text": "GXColor color;"
+    },
+    {
+     "path": "src/board/effect.c",
+     "text": "fn_80213818(maxCnt * sizeof(MBPARTICLEDATA), modelP->mallocNo);"
+    },
+    {
+     "path": "src/board/effect.c",
+     "text": "particleDataP->color.a ="
+    },
+    {
+     "path": "src/board/effect.c",
+     "text": "particleDataP->color.r ="
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 499. The initialization loop writes a single all-ones word at color offset 0x48. The particle animation callback updates the same field with one byte store each for red, green, blue and alpha.",
+   "class": "mixed-width-storage"
+  },
+  {
+   "path": "src/board/masu.c",
+   "category": "cast-offset",
+   "text": "(dst) = *(u16 *)(ptr) + 1; \\",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/board/masu.c",
+     "text": "(ptr) += sizeof(u16); \\"
+    },
+    {
+     "path": "src/board/masu.c",
+     "text": "DATA_READLINK(ptr, masuP->linkTbl[j]);"
+    },
+    {
+     "path": "src/board/masu.c",
+     "text": "u8 *ptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 128. Retail reads the unsigned link halfword, increments it, stores it to the link array and advances the byte cursor by two.",
+   "class": "mixed-width-storage"
+  },
+  {
+   "path": "src/board/masu.c",
+   "category": "deref-cast",
+   "text": "(dst) = *(u16 *)(ptr); \\",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/board/masu.c",
+     "text": "(ptr) += sizeof(u16); \\"
+    },
+    {
+     "path": "src/board/masu.c",
+     "text": "DATA_READ16(ptr, masuP->flag);"
+    },
+    {
+     "path": "src/board/masu.c",
+     "text": "DATA_READ16(ptr, masuP->type);"
+    },
+    {
+     "path": "src/board/masu.c",
+     "text": "u8 *ptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 123. The macro reads unsigned halfwords for flags and type from the same byte cursor that also reads attributes as words.",
+   "class": "mixed-width-storage"
+  },
+  {
+   "path": "src/board/masu.c",
+   "category": "deref-cast",
+   "text": "(dst) = *(u32 *)(ptr); \\",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/board/masu.c",
+     "text": "(ptr) += sizeof(u32); \\"
+    },
+    {
+     "path": "src/board/masu.c",
+     "text": "DATA_READ32(ptr, masuP->mAttr);"
+    },
+    {
+     "path": "src/board/masu.c",
+     "text": "u8 *ptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 133. Retail loads a 32-bit attributes word between adjacent halfword fields and advances the same byte cursor by four.",
+   "class": "mixed-width-storage"
+  },
+  {
+   "path": "src/board/masu.c",
+   "category": "primitive-cast",
+   "text": "(ptr) = (u8 *)(data) + sizeof(s32); \\",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/board/masu.c",
+     "text": "(dst) = *(s32 *)(data); \\"
+    },
+    {
+     "path": "src/board/masu.c",
+     "text": "DATA_READCOUNT(data, ptr, masuNum[masuLayer]);"
+    },
+    {
+     "path": "src/board/masu.c",
+     "text": "u8 *ptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 139. The first record byte follows the word count. The shared cursor steps through variable-width fields after the initial four-byte advance.",
+   "class": "mixed-width-storage"
+  },
+  {
+   "path": "src/board/mgcall.c",
+   "category": "primitive-cast",
+   "text": "mesPtr = (char *)nameMes;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/board/mgcall.c",
+     "text": "#define MGCALL_MESSAGE_POINTER_BASE (1u << 31)"
+    },
+    {
+     "path": "src/board/mgcall.c",
+     "text": "char *mesPtr;"
+    },
+    {
+     "path": "src/board/mgcall.c",
+     "text": "static s16 MgNameColorGet(u32 nameMes)"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 1078. Values above the cached address threshold are used directly as byte pointers. Other values enter HuWinMesPtrGet as archive IDs.",
+   "class": "integer-address"
+  },
+  {
+   "path": "src/dolphin/db/db.c",
+   "category": "absolute-address",
+   "text": "u32* contextAddr = (void*)0x00C0;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/db/db.c",
+     "text": "OSContext* context = OSPhysicalToCached(*contextAddr);"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 18. The physical slot at 0x00C0 is loaded as a word and its contents are converted to a cached context address before OSDumpContext. The slot address itself is a fixed integer.",
+   "class": "integer-address"
+  },
+  {
+   "path": "src/dolphin/os/OSExec.c",
+   "category": "absolute-address",
+   "text": "ICInvalidateRange((void*)0x81200000, OSRoundUp32B(header->size));",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os/OSCache.h",
+     "text": "void ICInvalidateRange(void* addr, u32 nBytes);"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 173. The same absolute buffer is passed to the cache API's pointer parameter.",
+   "class": "integer-address"
+  },
+  {
+   "path": "src/dolphin/os/OSExec.c",
+   "category": "absolute-address",
+   "text": "ReadDisc((void*)0x81200000, OSRoundUp32B(header->size), GetApploaderPosition() + 0x20);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/os/OSExec.c",
+     "text": "static void ReadDisc(void* addr, s32 length, s32 offset) {"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 172. The fixed app-loader buffer is passed to the disc reader's pointer parameter.",
+   "class": "integer-address"
+  },
+  {
+   "path": "src/dolphin/os/OSReboot.c",
+   "category": "absolute-address",
+   "text": "OSSetArenaHi((void*)0x812f0000);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os/OSArena.h",
+     "text": "void OSSetArenaHi(void* newHi);"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 15. The retail reboot passes a fixed address to set the upper arena bound.",
+   "class": "integer-address"
+  },
+  {
+   "path": "src/dolphin/os/OSReboot.c",
+   "category": "absolute-address",
+   "text": "OSSetArenaLo((void*)0x81280000);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os/OSArena.h",
+     "text": "void OSSetArenaLo(void* newLo);"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 14. The retail reboot passes a fixed address to set the lower arena bound.",
+   "class": "integer-address"
+  },
+  {
+   "path": "src/game/armem.c",
+   "category": "primitive-cast",
+   "text": "directoryEntry = (s32*) (transferBuffer + (fileOffset & 0x1F));",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/game/armem.c",
+     "text": "decodedData = HuMemDirectMallocNum("
+    },
+    {
+     "path": "src/game/armem.c",
+     "text": "heap, (directoryEntry[0] + 1) & ARMEM_FILE_SIZE_ALIGN_DOWN_MASK, allocationNumber);"
+    },
+    {
+     "path": "src/game/armem.c",
+     "text": "u8 *transferBuffer;"
+    },
+    {
+     "path": "src/game/armem.c",
+     "text": "s32 *directoryEntry;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 415. The buffered record starts at a byte displacement determined by the low five bits of fileOffset. Retail uses the resulting address for the size and decode-format words, and then passes the payload beyond those words to the decoder.",
+   "class": "mixed-width-storage"
+  },
+  {
+   "path": "src/game/armem.c",
+   "category": "typed-cast",
+   "text": "ARQUEREQ *request = (ARQUEREQ *) requestAddress;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/ar.h",
+     "text": "typedef void (*ARQCallback)(u32 pointerToARQRequest);"
+    },
+    {
+     "path": "src/game/armem.c",
+     "text": "ARQRequest request; /* ARAM-to-main-memory request for the resource copy. */"
+    },
+    {
+     "path": "src/game/armem.c",
+     "text": "ARQ_PRIORITY_LOW, aramAddress, (u32) destination, transferSize, ArqCallBackAM);"
+    },
+    {
+     "path": "src/game/armem.c",
+     "text": "static void ArqCallBackAM(u32 requestAddress) {"
+    },
+    {
+     "path": "src/game/armem.c",
+     "text": "typedef struct ARQueReq_s {"
+    },
+    {
+     "path": "src/game/armem.c",
+     "text": "void *destination; /* Main-memory buffer filled by the ARAM transfer. */"
+    },
+    {
+     "path": "src/game/armem.c",
+     "text": "} ARQUEREQ; // Size 0x28"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 321. ARQPostRequest receives this callback for an embedded ARQRequest. The SDK interrupt dispatch passes the pending request address in r3. The game callback uses it as the base of the extended object's destination and directory ID fields.",
+   "class": "sdk-callback-address"
+  },
+  {
+   "path": "src/game/hsfdraw.c",
+   "category": "cast-offset",
+   "text": "#define PTR_INVALID ((void *)-1)",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/game/hsfdraw.c",
+     "text": "if (BmpPtrBak[i] != PTR_INVALID && BmpPtrBak[i]->bitmap == bitMapPtr &&"
+    },
+    {
+     "path": "src/game/hsfdraw.c",
+     "text": "materialBak = PTR_INVALID;"
+    },
+    {
+     "path": "src/game/hsfdraw.c",
+     "text": "static HSF_ATTRIBUTE *BmpPtrBak[8];"
+    },
+    {
+     "path": "src/game/hsfdraw.c",
+     "text": "static HSF_MATERIAL *materialBak;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 17. FaceDraw checks the texture cache slot against all ones before dereferencing the attribute bitmap. The same macro also invalidates the material cache.",
+   "class": "pointer-sentinel"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "primitive-cast",
+   "text": "NSymIndex = (void **)((u32)fileptr+head.symbol.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "fileptr = hsfFile;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "memcpy(&head, fileptr, sizeof(HSF_HEADER));"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void **NSymIndex;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 126. FileLoad loads the symbol section's byte offset from the copied header, adds it to the generic file base, then stores the result in the typed section pointer.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "AttributeTop = (HSF_ATTRIBUTE *)((u32)fileptr+head.attribute.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_ATTRIBUTE *AttributeTop;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "fileptr = hsfFile;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "memcpy(&head, fileptr, sizeof(HSF_HEADER));"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 129. FileLoad loads the attribute section's byte offset from the copied header, adds it to the generic file base, then stores the result in the typed section pointer.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "ClusterTop = (HSF_CLUSTER *)((u32)fileptr+head.cluster.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_CLUSTER *ClusterTop;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "fileptr = hsfFile;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "memcpy(&head, fileptr, sizeof(HSF_HEADER));"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 128. FileLoad loads the cluster section's byte offset from the copied header, adds it to the generic file base, then stores the result in the typed section pointer.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "HSF_MATERIAL *fileMaterials = (HSF_MATERIAL *)((u32)fileptr+head.material.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "HSF_SECTION material;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 202. The section word from head is added to the common fileptr without scaling. The resulting base supplies the first traversal's material records.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "MaterialTop = (HSF_MATERIAL *)((u32)fileptr+head.material.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_MATERIAL *MaterialTop;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "fileptr = hsfFile;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "memcpy(&head, fileptr, sizeof(HSF_HEADER));"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 130. FileLoad loads the material section's byte offset from the copied header, adds it to the generic file base, then stores the result in the typed section pointer.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "attributeTable = fileAttributes = (HSF_ATTRIBUTE *)((u32)fileptr+head.attribute.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "HSF_SECTION attribute;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 260. The section word from head is added to the common fileptr without scaling. The resulting base supplies the attribute records during name resolution.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "bitmap = (HSF_BITMAP *)((u32)fileptr+head.bitmap.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "bitmap += tableIndex;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 1602. The bitmap lookup adds the section's header offset to the byte address before indexing by the size of HSF_BITMAP.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "bitmapFile = (HSF_BITMAP *)((u32)fileptr+head.bitmap.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "HSF_SECTION bitmap;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 997. The section word from head is added to the common fileptr without scaling. The resulting base supplies bitmap descriptors of stride 0x20 during fixup.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "bitmapTemp = bitmapFile = (HSF_BITMAP *)((u32)fileptr+head.bitmap.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "HSF_SECTION bitmap;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 989. The section word from head is added to the common fileptr without scaling. The resulting base supplies bitmap descriptors of stride 0x20 before the pixel data.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "cenv = (HSF_CENV *)((u32)fileptr+head.cenv.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "cenv += tableIndex;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 1566. The envelope lookup adds the section's header offset to the byte address before indexing by the size of HSF_CENV.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "cenvFile = (HSF_CENV *)((u32)fileptr+head.cenv.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "HSF_SECTION cenv;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 779. The section word from head is added to the common fileptr without scaling. The resulting base supplies envelope headers of stride 0x24 before the influence data.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "clusterNew = clusterFile = (HSF_CLUSTER *)((u32)fileptr+head.cluster.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "HSF_SECTION cluster;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 906. The section word from head is added to the common fileptr without scaling. The resulting base supplies cluster records during name resolution.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "color = (HSF_BUFFER *)((u32)fileptr+head.color.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "color += tableIndex;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 1542. The color lookup adds the section's header offset to the byte address before indexing by the size of HSF_BUFFER.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "colorTable = fileColors = (HSF_BUFFER *)((u32)fileptr+head.color.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "HSF_SECTION color;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 303. The section word from head is added to the common fileptr without scaling. The resulting base supplies color descriptors and the end of their 0x0C-byte stride array.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "coordinateTable = fileCoordinates = (HSF_BUFFER *)((u32)fileptr+head.st.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "HSF_SECTION st;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 410. The section word from head is added to the common fileptr without scaling. The resulting base supplies texture-coordinate descriptors and their sample counts.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "face = (HSF_BUFFER *)((u32)fileptr+head.face.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "face += tableIndex;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 1554. The face lookup adds the section's header offset to the byte address before indexing by the size of HSF_BUFFER.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "faceTable = fileFaces = (HSF_BUFFER *)((u32)fileptr+head.face.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "HSF_SECTION face;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 459. The section word from head is added to the common fileptr without scaling. The resulting base supplies face descriptors and the end of their 0x0C-byte stride array.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "fileColors = (HSF_BUFFER *)((u32)fileptr+head.color.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "HSF_SECTION color;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 310. The section word from head is added to the common fileptr without scaling. The resulting base supplies the color descriptors and their data offsets.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "fileCoordinates = (HSF_BUFFER *)((u32)fileptr+head.st.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "HSF_SECTION st;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 423. The section word from head is added to the common fileptr without scaling. The resulting base supplies the data offset and count fields in each texture-coordinate descriptor.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "fileFaces = (HSF_BUFFER *)((u32)fileptr+head.face.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "HSF_SECTION face;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 464. The section word from head is added to the common fileptr without scaling. The resulting base supplies the face descriptors during data resolution.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "fileMaterials = (HSF_MATERIAL *)((u32)fileptr+head.material.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "HSF_SECTION material;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 212. The section word from head is added to the common fileptr without scaling. The resulting base supplies the material records during name resolution.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "fileNormals = (HSF_BUFFER *)((u32)fileptr+head.normal.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "HSF_SECTION normal;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 383. The section word from head is added to the common fileptr without scaling. The resulting base supplies normal descriptors in the subsequent resolution loop.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "fileScene = (HSF_SCENE *)((u32)fileptr+head.scene.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "HSF_SECTION scene;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 282. The section word from head is added to the common fileptr without scaling. The resulting base supplies the float fields in the scene record.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "fileVertices = (HSF_BUFFER *)((u32)fileptr+head.vertex.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "HSF_SECTION vertex;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 345. The section word from head is added to the common fileptr without scaling. The resulting base supplies vertex descriptors with separate data offset and count fields.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "mapAttrFile = mapAttrBase = (HSF_MAPATTR *)((u32)fileptr+head.mapAttr.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "HSF_SECTION mapAttr;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 967. The section word from head is added to the common fileptr without scaling. The resulting base supplies map attributes of stride 0x18 before the polygon halfwords.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "matrixFile = (HSF_MATRIX *)((u32)fileptr+head.matrix.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_MATRIX *matrixFile;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 1478. MatrixLoad adds the matrix section's byte offset to the blob base. The typed record pointer receives its embedded matrix pointer and is copied into the model.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "matrixFile->data = (Mtx *)((u32)fileptr+head.matrix.ofs+sizeof(HSF_MATRIX));",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_MATRIX *matrixFile;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 1479. MatrixLoad adds the same offset and the 0x0C size of the matrix section's record before writing the matrix-array pointer to the record.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "normal = (HSF_BUFFER *)((u32)fileptr+head.normal.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "normal += tableIndex;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 1518. The normal lookup adds the section's header offset to the byte address before indexing by the size of HSF_BUFFER.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "normalTable = fileNormals = (HSF_BUFFER *)((u32)fileptr+head.normal.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "HSF_SECTION normal;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 378. The section word from head is added to the common fileptr without scaling. The resulting base supplies normal descriptors and the end of their 0x0C-byte stride array.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "objtop = object = (HSF_OBJECT *)((u32)fileptr+head.object.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "HSF_SECTION object;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 739. The section word from head is added to the common fileptr without scaling. The resulting base supplies object records assigned to objtop and later named.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "paletteFile = (HSF_PALETTE *)((u32)fileptr+head.palette.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "HSF_SECTION palette;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 1039. The section word from head is added to the common fileptr without scaling. The resulting base supplies palette descriptors during halfword entry fixup.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "paletteTemp = paletteFile = (HSF_PALETTE *)((u32)fileptr+head.palette.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "HSF_SECTION palette;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 1029. The section word from head is added to the common fileptr without scaling. The resulting base supplies palette descriptors of stride 0x10 before palette entries.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "part = (HSF_PART *)((u32)fileptr+head.part.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "part += tableIndex;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 1578. The part lookup adds the section's header offset to the byte address before indexing by the size of HSF_PART.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "partNew = partFile = (HSF_PART *)((u32)fileptr+head.part.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "HSF_SECTION part;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 881. The section word from head is added to the common fileptr without scaling. The resulting base supplies part headers of stride 0x0C before the shared halfwords.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "shapeNew = shapeFile = (HSF_SHAPE *)((u32)fileptr+head.shape.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "HSF_SECTION shape;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 937. The section word from head is added to the common fileptr without scaling. The resulting base supplies shape records during name resolution.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "skeletonNew = skeletonFile = (HSF_SKELETON *)((u32)fileptr+head.skeleton.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "HSF_SECTION skeleton;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 853. The section word from head is added to the common fileptr without scaling. The resulting base supplies skeleton records during name resolution.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "st = (HSF_BUFFER *)((u32)fileptr+head.st.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "st += tableIndex;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 1530. The texture coordinate lookup adds the section's header offset to the byte address before indexing by the size of HSF_BUFFER.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "tempMotion = fileMotion = (HSF_MOTION *)((u32)fileptr+head.motion.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_MOTION *tempMotion;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "newMotion = tempMotion;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 1430. The motion-table byte offset is added to the generic blob address and the resulting address is saved in the model's pointer member.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "trackStart = (HSF_TRACK *)&fileMotion[head.motion.num];",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "HSF_SECTION motion;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "tempMotion = fileMotion = (HSF_MOTION *)((u32)fileptr+head.motion.ofs);"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "trackData = &trackStart[fileMotion->numTracks];"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 1434. Retail advances by 0x10 bytes per HSF_MOTION header and stores the resulting address as the start of the track array. The next lookup reads the track's byte discriminator and uses the independent track stride.",
+   "class": "heterogeneous-allocation"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "vertex = (HSF_BUFFER *)((u32)fileptr+head.vertex.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "vertex += tableIndex;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 1506. The vertex lookup adds the section's header offset to the byte address before indexing by the size of HSF_BUFFER.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "vtxtop = fileVertices = (HSF_BUFFER *)((u32)fileptr+head.vertex.ofs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "HSF_SECTION vertex;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_HEADER head;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 332. The section word from head is added to the common fileptr without scaling. The resulting base supplies the vertex descriptor array assigned to vtxtop.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfmotion.c",
+   "category": "cast-offset",
+   "text": "if (modelP->hsf != ((void *) -1) && modelP->hsf->cenvNum != 0 &&",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hu3d.h",
+     "text": "HSF_DATA *hsf;"
+    },
+    {
+     "path": "src/game/hsfmotion.c",
+     "text": "HU3D_MODEL *modelP = &lbl_802C01C8[modelId];"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 415. The model's HSF pointer at 0xC4 is compared against all ones before the cenvNum member at 0x6E is loaded from that object.",
+   "class": "pointer-sentinel"
+  },
+  {
+   "path": "src/game/saveload.c",
+   "category": "primitive-cast",
+   "text": "u16 *storedChecksum = ((u16 *)&saveBuf[curSlotNo][SAVE_BOX_SIZE]);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/game/saveload.c",
+     "text": "result = SLFileRead(SAVE_BUF_SIZE, &saveBuf[curSlotNo][0]);"
+    },
+    {
+     "path": "src/game/saveload.c",
+     "text": "u16 calculatedChecksum = SLCheckSumGet(0, SAVE_BOX_SIZE);"
+    },
+    {
+     "path": "src/game/saveload.c",
+     "text": "u8 ATTRIBUTE_ALIGN(32) saveBuf[2][SAVE_BUF_SIZE];"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 567. The card read uses the byte buffer and retail then explicitly reads the checksum as a halfword even though the comparison does not affect the function's return value.",
+   "class": "mixed-width-storage"
+  },
+  {
+   "path": "src/game/saveload.c",
+   "category": "primitive-cast",
+   "text": "u16 *storedChecksum = (u16 *)&saveBuf[slotNo][boxDataOffset+SAVE_BOX_SIZE-2];",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/game/saveload.c",
+     "text": "BOOL SLCheckSumBoxSlotCheck(s16 slotNo, s16 boxNo)"
+    },
+    {
+     "path": "src/game/saveload.c",
+     "text": "u16 calculatedChecksum = SLCheckSumSlotGet(slotNo, boxDataOffset, SAVE_BOX_SIZE-2);"
+    },
+    {
+     "path": "src/game/saveload.c",
+     "text": "u8 ATTRIBUTE_ALIGN(32) saveBuf[2][SAVE_BUF_SIZE];"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 646. The checksum check reads a halfword from the save box tail. The checksum routine reads bytes from the same buffer.",
+   "class": "mixed-width-storage"
+  },
+  {
+   "path": "src/game/sprman.c",
+   "category": "primitive-cast",
+   "text": "bmp->data = (void *)((u32)bmp->data+(u32)data);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/animdata.h",
+     "text": "void *data;"
+    },
+    {
+     "path": "src/game/sprman.c",
+     "text": "ANIMDATA *HuSprAnimRead(void *data)"
+    },
+    {
+     "path": "src/game/sprman.c",
+     "text": "ANIMDATA *anim = data;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 259. The data slot in this record is loaded as an offset, added without scaling to the input blob address, and overwritten in place with the resulting pointer.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/sprman.c",
+   "category": "primitive-cast",
+   "text": "bmp->palData = (void *)((u32)bmp->palData+(u32)data);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/animdata.h",
+     "text": "void *palData;"
+    },
+    {
+     "path": "src/game/sprman.c",
+     "text": "ANIMDATA *HuSprAnimRead(void *data)"
+    },
+    {
+     "path": "src/game/sprman.c",
+     "text": "ANIMDATA *anim = data;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 258. The palData slot in this record is loaded as an offset, added without scaling to the input blob address, and overwritten in place with the resulting pointer.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/sprman.c",
+   "category": "primitive-cast",
+   "text": "sprite->data = (void *)1;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/game/sprman.c",
+     "text": "sprite->data = NULL;"
+    },
+    {
+     "path": "src/game/sprman.c",
+     "text": "sprite->data = anim;"
+    },
+    {
+     "path": "src/game/sprman.c",
+     "text": "void HuSprInit(void)"
+    },
+    {
+     "path": "include/game/sprite_types.h",
+     "text": "ANIMDATA *data;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 52. Initialization writes 1 to the reserved sprite's data slot. The allocator treats zero at that member offset as free and writes an animation pointer there for a new sprite.",
+   "class": "pointer-sentinel"
+  },
+  {
+   "path": "src/game/sprman.c",
+   "category": "typed-cast",
+   "text": "bank = (ANIMBANK *)((u32)anim->bank+(u32)data);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/animdata.h",
+     "text": "ANIMBANK *bank;"
+    },
+    {
+     "path": "src/game/sprman.c",
+     "text": "ANIMDATA *HuSprAnimRead(void *data)"
+    },
+    {
+     "path": "src/game/sprman.c",
+     "text": "ANIMDATA *anim = data;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 245. The bank slot in this record is loaded as an offset, added without scaling to the input blob address, and overwritten in place with the resulting pointer.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/sprman.c",
+   "category": "typed-cast",
+   "text": "bank->frame = (ANIMFRAME *)((u32)bank->frame+(u32)data);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/animdata.h",
+     "text": "ANIMFRAME *frame;"
+    },
+    {
+     "path": "src/game/sprman.c",
+     "text": "ANIMDATA *HuSprAnimRead(void *data)"
+    },
+    {
+     "path": "src/game/sprman.c",
+     "text": "ANIMDATA *anim = data;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 252. The frame slot in this record is loaded as an offset, added without scaling to the input blob address, and overwritten in place with the resulting pointer.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/sprman.c",
+   "category": "typed-cast",
+   "text": "bmp = (ANIMBMP *)((u32)anim->bmp+(u32)data);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/animdata.h",
+     "text": "ANIMBMP *bmp;"
+    },
+    {
+     "path": "src/game/sprman.c",
+     "text": "ANIMDATA *HuSprAnimRead(void *data)"
+    },
+    {
+     "path": "src/game/sprman.c",
+     "text": "ANIMDATA *anim = data;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 249. The bmp slot in this record is loaded as an offset, added without scaling to the input blob address, and overwritten in place with the resulting pointer.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/sprman.c",
+   "category": "typed-cast",
+   "text": "data3D->st = (HuVec2f *)&data3D->vtx[gridSize];",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/game/sprman.c",
+     "text": "(gridSize * sizeof(HuVec2f)));"
+    },
+    {
+     "path": "src/game/sprman.c",
+     "text": "data3D = HuSpr3DDataCreate(sprId, sizeof(HUSPR_3DDATA) + (gridSize * sizeof(HuVecF)) +"
+    },
+    {
+     "path": "src/game/sprman.c",
+     "text": "gridSize = (columnCount+1)*(rowCount+1);"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 866. The texture-coordinate pointer follows all vertices. Retail multiplies the vertex count by 0x0C and stores the boundary in the next header member.",
+   "class": "heterogeneous-allocation"
+  },
+  {
+   "path": "src/game/sprman.c",
+   "category": "typed-cast",
+   "text": "data3D->vtx = (HuVecF *)&data3D[1];",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/game/sprman.c",
+     "text": "(gridSize * sizeof(HuVec2f)));"
+    },
+    {
+     "path": "src/game/sprman.c",
+     "text": "data3D = HuSpr3DDataCreate(sprId, sizeof(HUSPR_3DDATA) + (gridSize * sizeof(HuVecF)) +"
+    },
+    {
+     "path": "src/game/sprman.c",
+     "text": "gridSize = (columnCount+1)*(rowCount+1);"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 865. The vertex pointer is the allocated header address plus 0x20, the header's full extent.",
+   "class": "heterogeneous-allocation"
+  },
+  {
+   "path": "src/game/sprman.c",
+   "category": "typed-cast",
+   "text": "pat = (ANIMPAT *)((u32)anim->pat+(u32)data);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/animdata.h",
+     "text": "ANIMPAT *pat;"
+    },
+    {
+     "path": "src/game/sprman.c",
+     "text": "ANIMDATA *HuSprAnimRead(void *data)"
+    },
+    {
+     "path": "src/game/sprman.c",
+     "text": "ANIMDATA *anim = data;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 247. The pat slot in this record is loaded as an offset, added without scaling to the input blob address, and overwritten in place with the resulting pointer.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/sprman.c",
+   "category": "typed-cast",
+   "text": "pat->layer = (ANIMLAYER *)((u32)pat->layer+(u32)data);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/animdata.h",
+     "text": "ANIMLAYER *layer;"
+    },
+    {
+     "path": "src/game/sprman.c",
+     "text": "ANIMDATA *HuSprAnimRead(void *data)"
+    },
+    {
+     "path": "src/game/sprman.c",
+     "text": "ANIMDATA *anim = data;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 255. The layer slot in this record is loaded as an offset, added without scaling to the input blob address, and overwritten in place with the resulting pointer.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/window.c",
+   "category": "primitive-cast",
+   "text": "messData = (char *)messNum;",
+   "count": 2,
+   "requires": [
+    {
+     "path": "src/game/window.c",
+     "text": "#define WIN_INLINE_MESSAGE_POINTER_BIT_PATTERN 0x80000000U"
+    },
+    {
+     "path": "src/game/window.c",
+     "text": "char *messData;"
+    },
+    {
+     "path": "src/game/window.c",
+     "text": "s16 HuWinKeyWaitNumGet(u32 messNum)"
+    },
+    {
+     "path": "src/game/window.c",
+     "text": "static s32 GetMesMaxSizeSub(u32 messNum)"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 2133. The unsigned threshold selects argument passthrough to the byte reader. The other arm decomposes the same argument as an archive ID. Line 2328. The unsigned threshold selects argument passthrough to the byte loop. The other arm decomposes the same argument as an archive ID.",
+   "class": "integer-address"
+  },
+  {
+   "path": "src/game/window.c",
+   "category": "primitive-cast",
+   "text": "winP->messData = (void *)messNum;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/window.h",
+     "text": "char *messData; //0x98"
+    },
+    {
+     "path": "src/game/window.c",
+     "text": "#define WIN_INLINE_MESSAGE_POINTER_BIT_PATTERN 0x80000000U"
+    },
+    {
+     "path": "src/game/window.c",
+     "text": "void HuWinMesSet(HUWINID winId, u32 messNum)"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 1623. The top bit selects a raw pointer stored at the window message field. The other arm splits the numeric archive ID.",
+   "class": "integer-address"
+  },
+  {
+   "path": "src/game/window.c",
+   "category": "primitive-cast",
+   "text": "winP->messDataInsert[insertMesNo] = (void *)messNum;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/window.h",
+     "text": "char *messDataInsert[HUWIN_INSERTMES_MAX]; //0xDC"
+    },
+    {
+     "path": "src/game/window.c",
+     "text": "#define WIN_INLINE_MESSAGE_POINTER_BIT_PATTERN 0x80000000U"
+    },
+    {
+     "path": "src/game/window.c",
+     "text": "void HuWinInsertMesSet(HUWINID winId, u32 messNum, s16 insertMesNo)"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 1657. The top bit selects a raw pointer stored at the indexed insert-message field. The other arm splits the numeric archive ID.",
+   "class": "integer-address"
+  },
+  {
+   "path": "src/gssdk_lib/asrpho/common/blocks/isoword.c",
+   "category": "cast-index",
+   "text": "Phenom = ((",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/isoword.c",
+     "text": "const u16 *) pLngSpeechUnitLex)[pLngSpeechUnitLex[pFolNode->PhoID] + 2];"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/blocks/isoword.c",
+     "text": "if (pFolNode->PhoID < LngNbrSpeechUnits)"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Line 636. Retail uses r25 as the common base for a PhoID-indexed word read followed by a halfword read. It doubles the offset word and adds four bytes before loading the phoneme-state ID.",
+   "class": "mixed-width-storage"
   }
  ]
 }
