@@ -28703,6 +28703,141 @@
     }
    ],
    "basis": "__va_arg indirect argument. The MSL cursor members are character pointers, as confirmed for input_arg_area and reg_save_area by July 2004 DWARF. The EABI indirect argument slot contains an address, so a pointer view is needed to fetch it."
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/game/mgscore.c",
+   "category": "typed-cast",
+   "text": "mode = ((MGSCORE *)fn_8000DD9C()->property)->mode;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/process.h",
+     "text": "void *property;"
+    }
+   ],
+   "basis": "Immediate member access through HUPROCESS.property: a conversion is required under every declaration the evidence admits for the slot (void *, another non-record pointer, u32 or s32), and the separate getter call per access in retail rules out one typed local. Retail DOL 0x800703d0: bl fn_8000DD9C, lwz 300(r3), then the member access at the record offset. Ruling: staging-property-20261130/RULING.md."
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/game/mgscore.c",
+   "category": "typed-cast",
+   "text": "prevMode = ((MGSCORE *)fn_8000DD9C()->property)->prevMode;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/process.h",
+     "text": "void *property;"
+    }
+   ],
+   "basis": "Immediate member access through HUPROCESS.property: a conversion is required under every declaration the evidence admits for the slot (void *, another non-record pointer, u32 or s32), and the separate getter call per access in retail rules out one typed local. Retail DOL 0x800703e0: bl fn_8000DD9C, lwz 300(r3), then the member access at the record offset. Ruling: staging-property-20261130/RULING.md."
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/game/mgscore.c",
+   "category": "typed-cast",
+   "text": "((MGSCORE *)fn_8000DD9C()->property)->prevMode = mode;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/process.h",
+     "text": "void *property;"
+    }
+   ],
+   "basis": "Immediate member access through HUPROCESS.property: a conversion is required under every declaration the evidence admits for the slot (void *, another non-record pointer, u32 or s32), and the separate getter call per access in retail rules out one typed local. Retail DOL 0x800703f4: bl fn_8000DD9C, lwz 300(r3), then the member access at the record offset. Ruling: staging-property-20261130/RULING.md."
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/game/mgtimer.c",
+   "category": "typed-cast",
+   "text": "currentMode = ((MGTIMER *)fn_8000DD9C()->property)->mode;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/process.h",
+     "text": "void *property;"
+    }
+   ],
+   "basis": "Immediate member access through HUPROCESS.property: a conversion is required under every declaration the evidence admits for the slot (void *, another non-record pointer, u32 or s32), and the separate getter call per access in retail rules out one typed local. Retail DOL 0x8006eebc: bl fn_8000DD9C, lwz 300(r3), then the member access at the record offset. Ruling: staging-property-20261130/RULING.md."
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/game/mgtimer.c",
+   "category": "typed-cast",
+   "text": "previousMode = ((MGTIMER *)fn_8000DD9C()->property)->prevMode;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/process.h",
+     "text": "void *property;"
+    }
+   ],
+   "basis": "Immediate member access through HUPROCESS.property: a conversion is required under every declaration the evidence admits for the slot (void *, another non-record pointer, u32 or s32), and the separate getter call per access in retail rules out one typed local. Retail DOL 0x8006eecc: bl fn_8000DD9C, lwz 300(r3), then the member access at the record offset. Ruling: staging-property-20261130/RULING.md."
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/game/mgtimer.c",
+   "category": "typed-cast",
+   "text": "((MGTIMER *)fn_8000DD9C()->property)->prevMode = currentMode;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/process.h",
+     "text": "void *property;"
+    }
+   ],
+   "basis": "Immediate member access through HUPROCESS.property: a conversion is required under every declaration the evidence admits for the slot (void *, another non-record pointer, u32 or s32), and the separate getter call per access in retail rules out one typed local. Retail DOL 0x8006eee0: bl fn_8000DD9C, lwz 300(r3), then the member access at the record offset. Ruling: staging-property-20261130/RULING.md."
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/game/mgtimer.c",
+   "category": "typed-cast",
+   "text": "currentMode = ((MGTIMER*)fn_8000DD9C()->property)->mode;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/process.h",
+     "text": "void *property;"
+    }
+   ],
+   "basis": "Immediate member access through HUPROCESS.property: a conversion is required under every declaration the evidence admits for the slot (void *, another non-record pointer, u32 or s32), and the separate getter call per access in retail rules out one typed local. Retail DOL 0x8006ef7c: bl fn_8000DD9C, lwz 300(r3), then the member access at the record offset. Ruling: staging-property-20261130/RULING.md."
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/game/mgtimer.c",
+   "category": "typed-cast",
+   "text": "previousMode = ((MGTIMER*)fn_8000DD9C()->property)->prevMode;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/process.h",
+     "text": "void *property;"
+    }
+   ],
+   "basis": "Immediate member access through HUPROCESS.property: a conversion is required under every declaration the evidence admits for the slot (void *, another non-record pointer, u32 or s32), and the separate getter call per access in retail rules out one typed local. Retail DOL 0x8006ef8c: bl fn_8000DD9C, lwz 300(r3), then the member access at the record offset. Ruling: staging-property-20261130/RULING.md."
+  },
+  {
+   "class": "slot",
+   "decision": "slot-conversions",
+   "path": "src/game/mgtimer.c",
+   "category": "typed-cast",
+   "text": "((MGTIMER*)fn_8000DD9C()->property)->prevMode = currentMode;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/process.h",
+     "text": "void *property;"
+    }
+   ],
+   "basis": "Immediate member access through HUPROCESS.property: a conversion is required under every declaration the evidence admits for the slot (void *, another non-record pointer, u32 or s32), and the separate getter call per access in retail rules out one typed local. Retail DOL 0x8006efa0: bl fn_8000DD9C, lwz 300(r3), then the member access at the record offset. Ruling: staging-property-20261130/RULING.md."
   }
  ]
 }
