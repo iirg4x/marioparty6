@@ -1098,7 +1098,10 @@
       "apploaderOffsetInTGC",
       "tgcHeader"
      ],
-     "types": []
+     "types": [],
+     "statics": [
+      "apploaderPosition$52"
+     ]
     },
     "LoadApploader": {
      "params": [],
@@ -1250,7 +1253,10 @@
     "OSGetFontEncode": {
      "params": [],
      "locals": [],
-     "types": []
+     "types": [],
+     "statics": [
+      "fontEncode$57"
+     ]
     },
     "ReadROM": {
      "params": [
@@ -3875,7 +3881,10 @@
       "idTmpBuf",
       "state"
      ],
-     "types": []
+     "types": [],
+     "statics": [
+      "block$17"
+     ]
     }
    }
   },
@@ -4103,6 +4112,9 @@
      ],
      "types": [
       "OSContext *"
+     ],
+     "statics": [
+      "dbgCount$20"
      ]
     },
     "getTiming": {
@@ -4330,7 +4342,10 @@
     "PrintDebugPalCaution": {
      "params": [],
      "locals": [],
-     "types": []
+     "types": [],
+     "statics": [
+      "message$139"
+     ]
     },
     "VIConfigure": {
      "params": [
@@ -5100,6 +5115,9 @@
      ],
      "types": [
       "int"
+     ],
+     "statics": [
+      "recalibrated$216"
      ]
     },
     "SamplingHandler": {
@@ -7600,6 +7618,11 @@
      ],
      "types": [
       "int"
+     ],
+     "statics": [
+      "peCount$39",
+      "time$40",
+      "calledOnce$41"
      ]
     },
     "GXInit": {
@@ -7618,6 +7641,9 @@
      "types": [
       "void *",
       "unsigned long"
+     ],
+     "statics": [
+      "resetFuncRegistered$54"
      ]
     },
     "__GXInitGX": {
@@ -7913,7 +7939,12 @@
       "vl",
       "vlm"
      ],
-     "types": []
+     "types": [],
+     "statics": [
+      "tbl1$222",
+      "tbl2$223",
+      "tbl3$224"
+     ]
     },
     "GXGetVtxDesc": {
      "params": [
@@ -9435,6 +9466,9 @@
       "_GXTexCoordID",
       "_GXTexMapID",
       "_GXChannelID"
+     ],
+     "statics": [
+      "c2r$327"
      ]
     },
     "GXSetNumTevStages": {
@@ -9582,6 +9616,9 @@
      "types": [
       "_GXPixelFmt",
       "_GXZFmt16"
+     ],
+     "statics": [
+      "p2f$321"
      ]
     },
     "GXSetDither": {
@@ -11065,6 +11102,9 @@
      "types": [
       "signed short",
       "OSContext *"
+     ],
+     "statics": [
+      "cmdTypeAndStatus$48"
      ]
     },
     "SIEnablePollingInterrupt": {
@@ -11292,6 +11332,9 @@
      "types": [
       "long",
       "unsigned long"
+     ],
+     "statics": [
+      "cmdFixDevice$203"
      ]
     },
     "SIGetType": {
@@ -11305,6 +11348,9 @@
      ],
      "types": [
       "long"
+     ],
+     "statics": [
+      "cmdTypeAndStatus$224"
      ]
     },
     "SIGetTypeAsync": {

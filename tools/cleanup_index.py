@@ -257,8 +257,8 @@ COUNTER_DRIFT = ("compiler-counter", "compiler counter differs", "invented-struc
                  "advance. Nintendo's link map shows another number: the file or its headers are shaped differently "
                  "from Nintendo's, though the bytes match.")
 SDK_DEBUG = ("sdk-debug-name", "name differs from Nintendo's debug info", "placeholders",
-             "An SDK or MSL parameter, local or struct member named otherwise than in Nintendo's own DWARF: the debug "
-             "SDK libraries on the Interactive Multi-Game Demo Disk (July 2004) were built with debug info.")
+             "An SDK or MSL parameter, local, function static or struct member named otherwise than in Nintendo's own "
+             "DWARF: the debug SDK libraries on the Interactive Multi-Game Demo Disk (July 2004) were built with debug info.")
 STRUCTURE = ("original-structure", "structure differs from the original build", "invented-structure",
              "Linkage, scope or header placement the original builds show otherwise: a function static or global "
              "in the original, a variable declared inside a function there, an inline its SDK header defines.")
@@ -401,8 +401,8 @@ def scan_counter_drift(texts: Mapping[str, str]) -> List[dict]:
 
 FUNCTION_DEFINITION = re.compile(r"^[A-Za-z_][\w \t\*]*?\b([A-Za-z_]\w*)\s*\(([^;{}()]*(?:\([^;{}()]*\)[^;{}()]*)*)\)"
                                  r"\s*\{", re.MULTILINE)
-LOCAL_DECLARATION = re.compile(r"^\s*(?:(?:const|volatile|static|register|unsigned|signed|struct|union|enum)\s+)*"
-                               r"([A-Za-z_]\w*)(?:\s+|\s*\*+\s*)([A-Za-z_]\w*(?:\s*\[[^\]]*\])*(?:\s*=[^,;]*)?"
+LOCAL_DECLARATION = re.compile(r"^\s*(?P<qualifiers>(?:(?:const|volatile|static|register|unsigned|signed|struct|union|enum)\s+)*)"
+                               r"(?P<type>[A-Za-z_]\w*)(?:\s+|\s*\*+\s*)(?P<declarators>[A-Za-z_]\w*(?:\s*\[[^\]]*\])*(?:\s*=[^,;]*)?"
                                r"(?:\s*,\s*\**\s*[A-Za-z_]\w*(?:\s*\[[^\]]*\])*(?:\s*=[^,;]*)?)*)\s*;", re.MULTILINE)
 STRUCT_DEFINITION = re.compile(r"\b(?:typedef\s+)?struct\s+([A-Za-z_]\w*)?\s*\{")
 NOT_A_TYPE = {"return", "goto", "case", "else", "do", "while", "if", "for", "switch", "break", "continue", "sizeof"}
@@ -459,7 +459,7 @@ def _block_end(code: str, brace: int) -> int:
 
 
 def scan_sdk_debug_names(texts: Mapping[str, str]) -> List[dict]:
-    """SDK and MSL parameters, locals and struct members named otherwise than in Nintendo's DWARF."""
+    """SDK and MSL parameters, locals, function statics and struct members that differ from Nintendo's DWARF."""
     path = Path(__file__).resolve().with_name(SDK_DEBUG_FILE)
     if not path.is_file():
         return []
@@ -497,21 +497,28 @@ def scan_sdk_debug_names(texts: Mapping[str, str]) -> List[dict]:
                     if differing:
                         site(file, match.start(), text, "{}: Nintendo's debug info types {}".format(
                             match.group(1), "; ".join(f"{n} as {b}, here {a}" for a, b, n in differing)))
-                if not original["locals"]:
+                original_names = {
+                    "locals": original["locals"],
+                    "statics": [re.sub(r"\$[0-9]+$", "", name) for name in original.get("statics", [])],
+                }
+                if not any(original_names.values()):
                     continue
                 body = code[match.end():_block_end(code, match.end() - 1)]
-                extra = set()
+                names = {"locals": set(), "statics": set()}
                 for declaration in LOCAL_DECLARATION.finditer(body):
-                    if declaration.group(1) in NOT_A_TYPE:
+                    if declaration["type"] in NOT_A_TYPE:
                         continue
-                    for part in declaration.group(2).split(","):
+                    kind = "statics" if "static" in declaration["qualifiers"].split() else "locals"
+                    for part in declaration["declarators"].split(","):
                         found = re.match(r"\s*\**\s*([A-Za-z_]\w*)", part)
                         if found and found.group(1) not in NOT_A_TYPE:
-                            extra.add(found.group(1))
-                extra -= set(original["locals"]) | set(original["params"])
-                if extra:
-                    site(file, match.start(), text, "{}: locals {} are not Nintendo's; its debug info has {}".format(
-                        match.group(1), ", ".join(sorted(extra)), ", ".join(original["locals"])))
+                            names[kind].add(found.group(1))
+                names["locals"].difference_update(original["params"])
+                for kind, expected in original_names.items():
+                    extra = names[kind].difference(expected)
+                    if expected and extra:
+                        site(file, match.start(), text, "{}: {} {} are not Nintendo's; its debug info has {}".format(
+                            match.group(1), kind, ", ".join(sorted(extra)), ", ".join(expected)))
         for match in STRUCT_DEFINITION.finditer(code):
             end = _block_end(code, match.end() - 1)
             tail = re.match(r"\s*([A-Za-z_]\w*)", code[end + 1:end + 80])
