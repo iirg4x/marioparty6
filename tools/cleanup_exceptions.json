@@ -28838,6 +28838,1290 @@
     }
    ],
    "basis": "Immediate member access through HUPROCESS.property: a conversion is required under every declaration the evidence admits for the slot (void *, another non-record pointer, u32 or s32), and the separate getter call per access in retail rules out one typed local. Retail DOL 0x8006efa0: bl fn_8000DD9C, lwz 300(r3), then the member access at the record offset. Ruling: staging-property-20261130/RULING.md."
+  },
+  {
+   "path": "include/dolphin/os.h",
+   "category": "cast-offset",
+   "text": "#define OSRoundUpPtr(x, align) ((void*)((((u32)(x)) + (align)-1) & (~((align)-1))))",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/os/OSArena.c",
+     "text": "void *OSAllocFromArenaLo(u32 size, u32 align)"
+    },
+    {
+     "path": "src/dolphin/os/OSArena.c",
+     "text": "void *ptr;"
+    },
+    {
+     "path": "src/dolphin/os/OSArena.c",
+     "text": "u8 *arenaLo;"
+    },
+    {
+     "path": "src/dolphin/os/OSArena.c",
+     "text": "arenaLo = ptr = OSRoundUpPtr(ptr, align);"
+    },
+    {
+     "path": "src/dolphin/os/OSArena.c",
+     "text": "arenaLo = OSRoundUpPtr(arenaLo, align);"
+    },
+    {
+     "path": "src/dolphin/os/OS.c",
+     "text": "OSSetArenaLo(OSRoundUpPtr(_stack_addr, 32));"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "OSRoundUpPtr adds N = align - 1 to the integer address and clears the corresponding bits. OSAllocFromArenaLo applies the dynamic mask to its void pointer and byte pointer. OSInit shows the same operation with constant alignment 32.",
+   "class": "integer-address"
+  },
+  {
+   "path": "src/dolphin/os/OSArena.c",
+   "category": "cast-offset",
+   "text": "void *__OSArenaLo = (void *)-1;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/os/OSArena.c",
+     "text": "void *__OSArenaLo = (void *)-1;"
+    },
+    {
+     "path": "src/dolphin/os/OSArena.c",
+     "text": "void OSSetArenaLo(void *newLo)"
+    },
+    {
+     "path": "src/dolphin/os/OSArena.c",
+     "text": "__OSArenaLo = newLo;"
+    },
+    {
+     "path": "src/dolphin/os/OSArena.c",
+     "text": "void *ptr;"
+    },
+    {
+     "path": "src/dolphin/os/OSArena.c",
+     "text": "ptr = OSGetArenaLo();"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "The linked arena pointer slot contains the all-ones initial marker. OSInit installs a real arena pointer into the same slot before the allocator loads and advances it.",
+   "class": "pointer-sentinel"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "(HSF_CENV_DUAL_WEIGHT *) ((u32) envelopeWeightBase + (u32) dualFile[j].weight);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "HSF_CENV_DUAL_WEIGHT *weight;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "u8 *envelopeWeightBase;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "dualNew = dualFile = cenvNew[i].dualData;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "CenvLoad reads the serialized dual weight field, adds the shared base in bytes and writes the result back to that field through an alias. The same base serves different record types.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "multiNew[j].weight = (HSF_CENV_MULTI_WEIGHT *) ((u32) envelopeWeightBase +",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "HSF_CENV_MULTI_WEIGHT *weight;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "u8 *envelopeWeightBase;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "multiNew = multiFile = cenvNew[i].multiData;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "CenvLoad reads the serialized multi weight field, adds the shared base in bytes and writes the result back to that field through an alias. The same base serves different record types.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "primitive-cast",
+   "text": "data = (u16 *)&partFile[head.part.num];",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "u16 *data;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_PART *partFile;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "u16 *data;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "The HSF_PART record array and the following u16 array occupy one HSF block. Retail scales the header count by the first record size to locate the trailing array and adds the resulting boundary to the record's u16 data reference.",
+   "class": "heterogeneous-allocation"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "primitive-cast",
+   "text": "data = (u16 *)&mapAttrBase[head.mapAttr.num];",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "u16 *data;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "HSF_MAPATTR *mapAttrBase;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "u16 *data;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "The HSF_MAPATTR record array and the following u16 array occupy one HSF block. Retail scales the header count by the first record size to locate the trailing array and adds the resulting boundary to the record's u16 data reference.",
+   "class": "heterogeneous-allocation"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "primitive-cast",
+   "text": "resolvedObject->mesh.vtxtop = (void *)((u32)fileptr+(u32)meshData->vtxtop);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "HuVecF *vtxtop;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "meshData = &object->mesh;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "resolvedObject = rootCandidate = object;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "The incoming mesh and the resolved object's mesh alias the same bytes. DispObject adds the HSF file base to the offset in this slot and writes into the same slot. The HuVecF pointer slot and the shared base serve distinct layouts.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "primitive-cast",
+   "text": "resolvedObject->mesh.normtop = (void *)((u32)fileptr+(u32)meshData->normtop);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "HuVecF *normtop;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *fileptr;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "meshData = &object->mesh;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "resolvedObject = rootCandidate = object;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "The incoming mesh and the resolved object's mesh alias the same bytes. DispObject adds the HSF file base to the offset in this slot and writes into the same slot. The HuVecF pointer slot and the shared base serve distinct layouts.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "primitive-cast",
+   "text": "stepData = (float *)((u32)data+(u32)track->data);",
+   "count": 5,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "void *data;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "static inline void MotionLoadTransform(HSF_TRACK *track, void *data)"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "outTrack = track;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *trackData;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "trackData = &trackStart[fileMotion->numTracks];"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "outTrack->data = stepData;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "static inline void MotionLoadCluster(HSF_TRACK *track, void *data)"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "static inline void MotionLoadClusterWeight(HSF_TRACK *track, void *data)"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "static inline void MotionLoadMaterial(HSF_TRACK *track, void *data)"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "static inline void MotionLoadAttribute(HSF_TRACK *track, void *data)"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "The track slot holds a byte offset into the common motion payload. MotionLoad reads that slot, adds the shared payload base without scaling and writes the typed key-data pointer back into the slot.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "primitive-cast",
+   "text": "linearData = (float *)((u32)data+(u32)track->data);",
+   "count": 5,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "void *data;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "static inline void MotionLoadTransform(HSF_TRACK *track, void *data)"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "outTrack = track;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *trackData;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "trackData = &trackStart[fileMotion->numTracks];"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "outTrack->data = linearData;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "static inline void MotionLoadCluster(HSF_TRACK *track, void *data)"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "static inline void MotionLoadClusterWeight(HSF_TRACK *track, void *data)"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "static inline void MotionLoadMaterial(HSF_TRACK *track, void *data)"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "static inline void MotionLoadAttribute(HSF_TRACK *track, void *data)"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "The track slot holds a byte offset into the common motion payload. MotionLoad reads that slot, adds the shared payload base without scaling and writes the typed key-data pointer back into the slot.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "primitive-cast",
+   "text": "bezierData = (float *)((u32)data+(u32)track->data);",
+   "count": 5,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "void *data;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "static inline void MotionLoadTransform(HSF_TRACK *track, void *data)"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "outTrack = track;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *trackData;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "trackData = &trackStart[fileMotion->numTracks];"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "outTrack->data = bezierData;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "static inline void MotionLoadCluster(HSF_TRACK *track, void *data)"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "static inline void MotionLoadClusterWeight(HSF_TRACK *track, void *data)"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "static inline void MotionLoadMaterial(HSF_TRACK *track, void *data)"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "static inline void MotionLoadAttribute(HSF_TRACK *track, void *data)"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "The track slot holds a byte offset into the common motion payload. MotionLoad reads that slot, adds the shared payload base without scaling and writes the typed key-data pointer back into the slot.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/game/hsfload.c",
+   "category": "typed-cast",
+   "text": "newBitmap = fileBitmap = (HSF_BITMAP_KEY *)((u32)data+(u32)track->data);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/hsfformat.h",
+     "text": "void *data;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "static inline void MotionLoadAttribute(HSF_TRACK *track, void *data)"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "outTrack = track;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "void *trackData;"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "trackData = &trackStart[fileMotion->numTracks];"
+    },
+    {
+     "path": "src/game/hsfload.c",
+     "text": "outTrack->data = fileBitmap;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "The bitmap-key array shares a payload with float-key arrays. MotionLoad reads the track slot, adds the shared base without scaling and uses the result to fix up the bitmap keys in place.",
+   "class": "serialized-offset"
+  },
+  {
+   "path": "src/gssdk_lib/asrpho/common/tos/tinyos.c",
+   "category": "typed-cast",
+   "text": "input = (struct _INPUTQUEUE *)(allocation + BlockSize);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/gssdk/tos.h",
+     "text": "struct _INPUTQUEUE *InputQueues;"
+    },
+    {
+     "path": "include/gssdk/tos.h",
+     "text": "struct _OUTPUTQUEUE *OutputQueues;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/tos/tinyos.c",
+     "text": "struct _BLOCK *pBaseBlock;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/tos/tinyos.c",
+     "text": "u8 *allocation;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/tos/tinyos.c",
+     "text": "struct _INPUTQUEUE *input;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/tos/tinyos.c",
+     "text": "BlockSize +"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/tos/tinyos.c",
+     "text": "NbrInputs * sizeof(struct _INPUTQUEUE) +"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/tos/tinyos.c",
+     "text": "NbrOutputs * sizeof(struct _OUTPUTQUEUE));"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "One heap_Calloc block contains the instance record, its input queue array and its output queue array. Retail adds the aligned instance extent and input queue extent to reach consecutive differently typed record regions.",
+   "class": "heterogeneous-allocation"
+  },
+  {
+   "path": "src/gssdk_lib/asrpho/common/tos/tinyos.c",
+   "category": "typed-cast",
+   "text": "pBaseBlock->OutputQueues = (struct _OUTPUTQUEUE *)(input + NbrInputs);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/gssdk/tos.h",
+     "text": "struct _INPUTQUEUE *InputQueues;"
+    },
+    {
+     "path": "include/gssdk/tos.h",
+     "text": "struct _OUTPUTQUEUE *OutputQueues;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/tos/tinyos.c",
+     "text": "struct _BLOCK *pBaseBlock;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/tos/tinyos.c",
+     "text": "u8 *allocation;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/tos/tinyos.c",
+     "text": "struct _INPUTQUEUE *input;"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/tos/tinyos.c",
+     "text": "BlockSize +"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/tos/tinyos.c",
+     "text": "NbrInputs * sizeof(struct _INPUTQUEUE) +"
+    },
+    {
+     "path": "src/gssdk_lib/asrpho/common/tos/tinyos.c",
+     "text": "NbrOutputs * sizeof(struct _OUTPUTQUEUE));"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "One heap_Calloc block contains the instance record, its input queue array and its output queue array. Retail adds the aligned instance extent and input queue extent to reach consecutive differently typed record regions.",
+   "class": "heterogeneous-allocation"
+  },
+  {
+   "path": "src/dolphin/os/OSThread.c",
+   "category": "cast-offset",
+   "text": "thread->val = (void*)-1;",
+   "count": 2,
+   "requires": [
+    {
+     "path": "include/dolphin/os/OSThread.h",
+     "text": "void* val;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Both thread initialization and thread creation store the all-ones marker in OSThread.val. OSExitThread stores its incoming pointer in the same slot.",
+   "class": "pointer-sentinel"
+  },
+  {
+   "path": "src/game/hsfmotion.c",
+   "category": "cast-offset",
+   "text": "#define OBJ_TRX_NONE ((float *)-1)",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/game/hsfmotion.c",
+     "text": "float *trxP = fn_8002F114(objP, trackP->channel);"
+    },
+    {
+     "path": "src/game/hsfmotion.c",
+     "text": "float *trxP = fn_8002F114(obj, channel);"
+    },
+    {
+     "path": "include/game/hu3d.h",
+     "text": "float *fn_8002F114(HSF_OBJECT *objPtr, u16 channel);"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "The all-ones sentinel has the same float-pointer type as both receiving pointers. The accessor can return either an object float address or the marker. Both callers compare its return against the marker before using the float address.",
+   "class": "pointer-sentinel"
+  },
+  {
+   "path": "src/REL/fileseldll/saveload.c",
+   "category": "primitive-cast",
+   "text": "p = (u16 *)(saveBuf[curSlotNo] + SAVE_ICONBANNER_CHECKSUM_OFS);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/REL/fileseldll/saveload.c",
+     "text": "extern u8 saveBuf[][SAVE_BUF_SIZE];"
+    },
+    {
+     "path": "src/game/saveload.c",
+     "text": "u8 ATTRIBUTE_ALIGN(32) saveBuf[2][SAVE_BUF_SIZE];"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "The save image arrives in a u8 array and the checksum loop reads the array byte by byte. The file-select reader interprets the checksum field as a halfword. The cast preserves that width while leaving the save image byte-addressed.",
+   "class": "mixed-width-storage"
+  },
+  {
+   "path": "src/REL/fileseldll/saveload.c",
+   "category": "primitive-cast",
+   "text": "p = (u16 *)&saveBuf[curSlotNo][SAVE_BOX_SIZE];",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/REL/fileseldll/saveload.c",
+     "text": "extern u8 saveBuf[][SAVE_BUF_SIZE];"
+    },
+    {
+     "path": "src/game/saveload.c",
+     "text": "u8 ATTRIBUTE_ALIGN(32) saveBuf[2][SAVE_BUF_SIZE];"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "The save image arrives in a u8 array and the checksum loop reads the array byte by byte. The file-select reader interprets the checksum field as a halfword. The cast preserves that width while leaving the save image byte-addressed.",
+   "class": "mixed-width-storage"
+  },
+  {
+   "path": "src/dolphin/gx/GXLight.c",
+   "category": "deref-cast",
+   "text": "#define GXCOLOR_AS_U32(color) (*(u32*)&(color))",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "u8 r;"
+    },
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "u8 g;"
+    },
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "u8 b;"
+    },
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "u8 a;"
+    },
+    {
+     "path": "include/dolphin/gx/GXStruct.h",
+     "text": "} GXColor;"
+    },
+    {
+     "path": "src/dolphin/gx/GXLight.c",
+     "text": "void GXSetChanAmbColor(GXChannelID chan, GXColor amb_color)"
+    },
+    {
+     "path": "src/dolphin/gx/GXLight.c",
+     "text": "void GXSetChanMatColor(GXChannelID chan, GXColor mat_color)"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "The SDK GXColor input has four u8 members. Ambient and material channel setters each load the packed word and use individual byte loads to update channels.",
+   "class": "mixed-width-storage"
+  },
+  {
+   "path": "src/dolphin/gx/GXDisplayList.c",
+   "category": "deref-cast",
+   "text": "if (*(u32 *)&gx->vNumNot == 0) { // Tests vNumNot and bpSentNot together.",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/gx/GXPriv.h",
+     "text": "u16 vNumNot;"
+    },
+    {
+     "path": "include/dolphin/gx/GXPriv.h",
+     "text": "u16 bpSentNot;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "The SDK keeps vNumNot and bpSentNot as adjacent halfwords. Retail tests both with one word load and updates bpSentNot separately with a halfword store through the same __GXData pointer.",
+   "class": "mixed-width-storage"
+  },
+  {
+   "path": "src/dolphin/gx/GXGeometry.c",
+   "category": "deref-cast",
+   "text": "if (*(u32 *)&gx->vNumNot == 0) { // Tests vNumNot and bpSentNot together.",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/gx/GXPriv.h",
+     "text": "u16 vNumNot;"
+    },
+    {
+     "path": "include/dolphin/gx/GXPriv.h",
+     "text": "u16 bpSentNot;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "The SDK keeps vNumNot and bpSentNot as adjacent halfwords. Retail tests both with one word load and updates bpSentNot separately with a halfword store through the same __GXData pointer.",
+   "class": "mixed-width-storage"
+  },
+  {
+   "path": "src/dolphin/card/CARDFormat.c",
+   "category": "deref-cast",
+   "text": "*(u32 *)&id->serial[20] = sram->counterBias;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 serial[32]; // flashID[12] + timebase[8] + counterBias[4] + language[4] + XXX[4]"
+    },
+    {
+     "path": "src/dolphin/card/CARDFormat.c",
+     "text": "id->serial[i] = (u8)(sramEx->flashID[chan][i] + rand);"
+    },
+    {
+     "path": "src/dolphin/card/CARDFormat.c",
+     "text": "__CARDCheckSum(id, sizeof(CARDID) - sizeof(u32), &id->checkSum, &id->checkSumInv);"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "The SDK declares the card ID serial image as 32 bytes. The formatter writes individual flash-ID bytes and stores the indicated data in words. The checksum reads the same image in halfwords, including all of the serial bytes.",
+   "class": "mixed-width-storage"
+  },
+  {
+   "path": "src/dolphin/card/CARDFormat.c",
+   "category": "deref-cast",
+   "text": "*(u32 *)&id->serial[24] = sram->language;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 serial[32]; // flashID[12] + timebase[8] + counterBias[4] + language[4] + XXX[4]"
+    },
+    {
+     "path": "src/dolphin/card/CARDFormat.c",
+     "text": "id->serial[i] = (u8)(sramEx->flashID[chan][i] + rand);"
+    },
+    {
+     "path": "src/dolphin/card/CARDFormat.c",
+     "text": "__CARDCheckSum(id, sizeof(CARDID) - sizeof(u32), &id->checkSum, &id->checkSumInv);"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "The SDK declares the card ID serial image as 32 bytes. The formatter writes individual flash-ID bytes and stores the indicated data in words. The checksum reads the same image in halfwords, including all of the serial bytes.",
+   "class": "mixed-width-storage"
+  },
+  {
+   "path": "src/dolphin/card/CARDFormat.c",
+   "category": "deref-cast",
+   "text": "*(u32 *)&id->serial[28] = viDTVStatus;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 serial[32]; // flashID[12] + timebase[8] + counterBias[4] + language[4] + XXX[4]"
+    },
+    {
+     "path": "src/dolphin/card/CARDFormat.c",
+     "text": "id->serial[i] = (u8)(sramEx->flashID[chan][i] + rand);"
+    },
+    {
+     "path": "src/dolphin/card/CARDFormat.c",
+     "text": "__CARDCheckSum(id, sizeof(CARDID) - sizeof(u32), &id->checkSum, &id->checkSumInv);"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "The SDK declares the card ID serial image as 32 bytes. The formatter writes individual flash-ID bytes and stores the indicated data in words. The checksum reads the same image in halfwords, including all of the serial bytes.",
+   "class": "mixed-width-storage"
+  },
+  {
+   "path": "src/dolphin/card/CARDFormat.c",
+   "category": "deref-cast",
+   "text": "*(OSTime *)&id->serial[12] = time;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/CARDPriv.h",
+     "text": "u8 serial[32]; // flashID[12] + timebase[8] + counterBias[4] + language[4] + XXX[4]"
+    },
+    {
+     "path": "src/dolphin/card/CARDFormat.c",
+     "text": "id->serial[i] = (u8)(sramEx->flashID[chan][i] + rand);"
+    },
+    {
+     "path": "src/dolphin/card/CARDFormat.c",
+     "text": "__CARDCheckSum(id, sizeof(CARDID) - sizeof(u32), &id->checkSum, &id->checkSumInv);"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "The SDK declares the card ID serial image as 32 bytes. The formatter writes individual flash-ID bytes and stores the indicated data in words. The checksum reads the same image in halfwords, including all of the serial bytes.",
+   "class": "mixed-width-storage"
+  },
+  {
+   "path": "include/dolphin/CARDPriv.h",
+   "category": "typed-cast",
+   "text": "#define __CARDGetDirCheck(dir) ((CARDDirCheck*)&(dir)[CARD_MAX_FILE])",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/card.h",
+     "text": "#define CARD_MAX_FILE 127"
+    },
+    {
+     "path": "src/dolphin/card/CARDDir.c",
+     "text": "check = __CARDGetDirCheck(dir);"
+    },
+    {
+     "path": "src/dolphin/card/CARDFormat.c",
+     "text": "check = __CARDGetDirCheck(dir);"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "A card directory block contains 127 directory entries of 0x40 bytes each followed by a differently typed check record. Retail forms that boundary at 0x1FC0 and reads or writes the check generation field within the trailing record at 0x1FFA.",
+   "class": "heterogeneous-allocation"
+  },
+  {
+   "path": "src/dolphin/os/OSRtc.c",
+   "category": "typed-cast",
+   "text": "OSSramEx *sram = (OSSramEx *)(Scb.sram + sizeof(OSSram));",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/dolphin/os/OSRtc.h",
+     "text": "} OSSram;"
+    },
+    {
+     "path": "include/dolphin/os/OSRtc.h",
+     "text": "} OSSramEx;"
+    },
+    {
+     "path": "include/dolphin/os/OSRtc.h",
+     "text": "u8 sram[SRAM_SIZE];"
+    },
+    {
+     "path": "src/dolphin/os/OSRtc.c",
+     "text": "static SramControl Scb ATTRIBUTE_ALIGN(32);"
+    },
+    {
+     "path": "src/dolphin/os/OSRtc.c",
+     "text": "return LockSram(sizeof(OSSram));"
+    },
+    {
+     "path": "src/dolphin/os/OSRtc.c",
+     "text": "OSSram *sram = (OSSram *)Scb.sram;"
+    },
+    {
+     "path": "src/dolphin/os/OSRtc.c",
+     "text": "sram->gbs = 0;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "The SRAM buffer contains OSSram followed by OSSramEx at 0x14. The normal and extended lockers expose the distinct regions. UnlockSram uses the second base to access the extended gbs field at 0x28 within its own record.",
+   "class": "heterogeneous-allocation"
+  },
+  {
+   "path": "src/dolphin/thp/THPDec.c",
+   "category": "cast-offset",
+   "text": "__THPHuffmanCodeTab = (u16 *)(__THPWorkArea + 256 + 1);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/dolphin/thp/THPDec.c",
+     "text": "static u8 *__THPHuffmanSizeTab;"
+    },
+    {
+     "path": "src/dolphin/thp/THPDec.c",
+     "text": "static u16 *__THPHuffmanCodeTab;"
+    },
+    {
+     "path": "src/dolphin/thp/THPDec.c",
+     "text": "static u8 *__THPWorkArea;"
+    },
+    {
+     "path": "src/dolphin/thp/THPDec.c",
+     "text": "__THPHuffmanSizeTab = __THPWorkArea;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "The same THP work area holds a byte size table followed by a halfword code table. The first table starts at the work base and retail adds 0x101 for the distinct second table.",
+   "class": "heterogeneous-allocation"
+  },
+  {
+   "path": "src/game/THPSimple.c",
+   "category": "cast-offset",
+   "text": "componentData = (u8 *) (",
+   "count": 1,
+   "requires": [
+    {
+     "path": "include/game/THPSimple.h",
+     "text": "/* 0x00 */ s32 *frameData;"
+    },
+    {
+     "path": "src/game/THPSimple.c",
+     "text": "u8 *componentData;"
+    },
+    {
+     "path": "src/game/THPSimple.c",
+     "text": "s32 *componentSizes;"
+    },
+    {
+     "path": "src/game/THPSimple.c",
+     "text": "componentSizes = SimpleControl.readBuffers[SimpleControl.decodeFrameSlot].frameData + 2;"
+    },
+    {
+     "path": "src/game/THPSimple.c",
+     "text": "&SimpleControl.readBuffers[SimpleControl.decodeFrameSlot].frameData["
+    },
+    {
+     "path": "src/game/THPSimple.c",
+     "text": "SimpleControl.componentInfo.mNumComponents] + 2);"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "Each buffered THP frame contains a header and an array of signed word component lengths followed by the compressed byte payload. Retail scales the component count by four and skips the two header words to reach the payload passed to the decoder.",
+   "class": "heterogeneous-allocation"
+  },
+  {
+   "path": "src/REL/framework/hu_archive.cpp",
+   "category": "primitive-cast",
+   "text": "relocations = (unsigned long *)((char *)loadedImage + offset);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/REL/framework/hu_archive.cpp",
+     "text": "int HuArchive::Load(ArchiveHeader *loadedImage, int mode)"
+    },
+    {
+     "path": "src/REL/framework/hu_archive.cpp",
+     "text": "offset += sizeof(ArchiveHeader);"
+    },
+    {
+     "path": "src/REL/framework/hu_archive.cpp",
+     "text": "offset += header.resourceSize;"
+    },
+    {
+     "path": "src/REL/framework/hu_archive.cpp",
+     "text": "offset += header.relocationCount * sizeof(unsigned long);"
+    },
+    {
+     "path": "src/REL/framework/hu_archive.cpp",
+     "text": "offset += header.publicCount * sizeof(ArchiveEntry);"
+    },
+    {
+     "path": "src/REL/framework/hu_archive.cpp",
+     "text": "offset += header.privateCount * sizeof(ArchiveEntry);"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "The typed incoming archive header shares its image with resource bytes, a relocation-offset array and entry arrays. The relocation-offset array starts at the accumulated byte boundary. Retail uses the archive base with the runtime region sizes, including four-byte relocation records and eight-byte entry records.",
+   "class": "heterogeneous-allocation"
+  },
+  {
+   "path": "src/REL/framework/hu_archive.cpp",
+   "category": "typed-cast",
+   "text": "publicEntries = (ArchiveEntry *)((char *)loadedImage + offset);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/REL/framework/hu_archive.cpp",
+     "text": "int HuArchive::Load(ArchiveHeader *loadedImage, int mode)"
+    },
+    {
+     "path": "src/REL/framework/hu_archive.cpp",
+     "text": "offset += sizeof(ArchiveHeader);"
+    },
+    {
+     "path": "src/REL/framework/hu_archive.cpp",
+     "text": "offset += header.resourceSize;"
+    },
+    {
+     "path": "src/REL/framework/hu_archive.cpp",
+     "text": "offset += header.relocationCount * sizeof(unsigned long);"
+    },
+    {
+     "path": "src/REL/framework/hu_archive.cpp",
+     "text": "offset += header.publicCount * sizeof(ArchiveEntry);"
+    },
+    {
+     "path": "src/REL/framework/hu_archive.cpp",
+     "text": "offset += header.privateCount * sizeof(ArchiveEntry);"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "The typed incoming archive header shares its image with resource bytes, a relocation-offset array and entry arrays. The public-entry array starts at the accumulated byte boundary. Retail uses the archive base with the runtime region sizes, including four-byte relocation records and eight-byte entry records.",
+   "class": "heterogeneous-allocation"
+  },
+  {
+   "path": "src/REL/framework/hu_archive.cpp",
+   "category": "typed-cast",
+   "text": "privateEntries = (ArchiveEntry *)((char *)loadedImage + offset);",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/REL/framework/hu_archive.cpp",
+     "text": "int HuArchive::Load(ArchiveHeader *loadedImage, int mode)"
+    },
+    {
+     "path": "src/REL/framework/hu_archive.cpp",
+     "text": "offset += sizeof(ArchiveHeader);"
+    },
+    {
+     "path": "src/REL/framework/hu_archive.cpp",
+     "text": "offset += header.resourceSize;"
+    },
+    {
+     "path": "src/REL/framework/hu_archive.cpp",
+     "text": "offset += header.relocationCount * sizeof(unsigned long);"
+    },
+    {
+     "path": "src/REL/framework/hu_archive.cpp",
+     "text": "offset += header.publicCount * sizeof(ArchiveEntry);"
+    },
+    {
+     "path": "src/REL/framework/hu_archive.cpp",
+     "text": "offset += header.privateCount * sizeof(ArchiveEntry);"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "The typed incoming archive header shares its image with resource bytes, a relocation-offset array and entry arrays. The private-entry array starts at the accumulated byte boundary. Retail uses the archive base with the runtime region sizes, including four-byte relocation records and eight-byte entry records.",
+   "class": "heterogeneous-allocation"
+  },
+  {
+   "path": "src/MSL_C.PPCEABI.bare.H/mem_funcs.c",
+   "category": "cast-offset",
+   "text": "lps = ((unsigned long*)(cps + 1)) - 1;",
+   "count": 2,
+   "requires": [
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/mem_funcs.c",
+     "text": "#define cps               ((const unsigned char*)src)"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/mem_funcs.c",
+     "text": "#define lps               ((const unsigned long*)src)"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/mem_funcs.c",
+     "text": "void __copy_longs_aligned(void* dst, const void* src, size_t n)"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/mem_funcs.c",
+     "text": "cps = src;"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/mem_funcs.c",
+     "text": "void __copy_longs_unaligned(void* dst, const void* src, size_t n)"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "This byte-copy path traverses the same caller buffer first by bytes for alignment, then by words for the bulk copy, then by bytes for the tail. The cast is the transition to the word cursor.",
+   "class": "mixed-width-storage"
+  },
+  {
+   "path": "src/MSL_C.PPCEABI.bare.H/mem_funcs.c",
+   "category": "cast-offset",
+   "text": "lpd = ((unsigned long*)(cpd + 1)) - 1;",
+   "count": 2,
+   "requires": [
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/mem_funcs.c",
+     "text": "#define cpd               ((unsigned char*)dst)"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/mem_funcs.c",
+     "text": "#define lpd               ((unsigned long*)dst)"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/mem_funcs.c",
+     "text": "void __copy_longs_aligned(void* dst, const void* src, size_t n)"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/mem_funcs.c",
+     "text": "cpd = dst;"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/mem_funcs.c",
+     "text": "void __copy_longs_unaligned(void* dst, const void* src, size_t n)"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "This byte-copy path traverses the same caller buffer first by bytes for alignment, then by words for the bulk copy, then by bytes for the tail. The cast is the transition to the word cursor.",
+   "class": "mixed-width-storage"
+  },
+  {
+   "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+   "category": "primitive-cast",
+   "text": "w = *((int*)(fromb));",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+     "text": "char* strcpy(char* dst, const char* src)"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+     "text": "register unsigned char *destb, *fromb;"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+     "text": "fromb = (unsigned char*)src;"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+     "text": "destb = (unsigned char*)dst;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "The standard strcpy interface takes byte strings. Its source cursor uses byte and word accesses in different paths. The cast selects the word width for the aligned bulk copy.",
+   "class": "mixed-width-storage"
+  },
+  {
+   "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+   "category": "deref-cast",
+   "text": "l1 = *(int*)left;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+     "text": "int strcmp(const char* str1, const char* str2)"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+     "text": "register unsigned char* left  = (unsigned char*)str1;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "The standard strcmp parameters point to byte strings. Retail reads the same string in bytes, compares aligned words, then resumes the byte scan. The cast selects the word access while the declared input stays byte-addressed.",
+   "class": "mixed-width-storage"
+  },
+  {
+   "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+   "category": "deref-cast",
+   "text": "r1 = *(int*)right;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+     "text": "int strcmp(const char* str1, const char* str2)"
+    },
+    {
+     "path": "src/MSL_C.PPCEABI.bare.H/string.c",
+     "text": "register unsigned char* right = (unsigned char*)str2;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "The standard strcmp parameters point to byte strings. Retail reads the same string in bytes, compares aligned words, then resumes the byte scan. The cast selects the word access while the declared input stays byte-addressed.",
+   "class": "mixed-width-storage"
+  },
+  {
+   "path": "src/TRK_MINNOW_DOLPHIN/mem_TRK.c",
+   "category": "cast-offset",
+   "text": "lDest = (unsigned long *)(cDest + 1) - 1;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/TRK_MINNOW_DOLPHIN/mem_TRK.c",
+     "text": "static void TRK_fill_mem(void *dest, int value, unsigned long length)"
+    },
+    {
+     "path": "src/TRK_MINNOW_DOLPHIN/mem_TRK.c",
+     "text": "#define cDest ((unsigned char *)dest)"
+    },
+    {
+     "path": "src/TRK_MINNOW_DOLPHIN/mem_TRK.c",
+     "text": "#define lDest ((unsigned long *)dest)"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "TRK_fill_mem writes into the incoming byte buffer. Retail advances the byte cursor with stbu, sets the word cursor from the aligned byte position and writes using stw and stwu before resuming byte stores.",
+   "class": "mixed-width-storage"
+  },
+  {
+   "path": "src/TRK_MINNOW_DOLPHIN/nubinit.c",
+   "category": "deref-cast",
+   "text": "if (*(u32*)bendian == 0x12345678) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/TRK_MINNOW_DOLPHIN/nubinit.c",
+     "text": "u8 bendian[4];"
+    },
+    {
+     "path": "src/TRK_MINNOW_DOLPHIN/nubinit.c",
+     "text": "bendian[0] = 0x12;"
+    },
+    {
+     "path": "src/TRK_MINNOW_DOLPHIN/nubinit.c",
+     "text": "bendian[1] = 0x34;"
+    },
+    {
+     "path": "src/TRK_MINNOW_DOLPHIN/nubinit.c",
+     "text": "bendian[2] = 0x56;"
+    },
+    {
+     "path": "src/TRK_MINNOW_DOLPHIN/nubinit.c",
+     "text": "bendian[3] = 0x78;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "The endian probe constructs the known byte sequence in a u8 array. Retail writes four individual bytes into one stack slot and loads the same four bytes as a word, which it compares with both endian interpretations.",
+   "class": "mixed-width-storage"
+  },
+  {
+   "path": "src/TRK_MINNOW_DOLPHIN/nubinit.c",
+   "category": "deref-cast",
+   "text": "} else if (*(u32*)bendian == 0x78563412) {",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/TRK_MINNOW_DOLPHIN/nubinit.c",
+     "text": "u8 bendian[4];"
+    },
+    {
+     "path": "src/TRK_MINNOW_DOLPHIN/nubinit.c",
+     "text": "bendian[0] = 0x12;"
+    },
+    {
+     "path": "src/TRK_MINNOW_DOLPHIN/nubinit.c",
+     "text": "bendian[1] = 0x34;"
+    },
+    {
+     "path": "src/TRK_MINNOW_DOLPHIN/nubinit.c",
+     "text": "bendian[2] = 0x56;"
+    },
+    {
+     "path": "src/TRK_MINNOW_DOLPHIN/nubinit.c",
+     "text": "bendian[3] = 0x78;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "The endian probe constructs the known byte sequence in a u8 array. Retail writes four individual bytes into one stack slot and loads the same four bytes as a word, which it compares with both endian interpretations.",
+   "class": "mixed-width-storage"
+  },
+  {
+   "path": "src/musyx/runtime/hw_aramdma.c",
+   "category": "typed-cast",
+   "text": "arq = (ARQRequest*)ptr;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/musyx/runtime/hw_aramdma.c",
+     "text": "static void aramQueueCallback(unsigned long ptr) {"
+    },
+    {
+     "path": "src/musyx/runtime/hw_aramdma.c",
+     "text": "ARQRequest* arq;              // r29"
+    },
+    {
+     "path": "src/musyx/runtime/hw_aramdma.c",
+     "text": "aramQueue->queue[aramQueue->write].arq.callback = aramQueueCallback;"
+    },
+    {
+     "path": "src/musyx/runtime/hw_aramdma.c",
+     "text": "ARQPostRequest(&aramQueue->queue[aramQueue->write].arq,"
+    },
+    {
+     "path": "src/musyx/runtime/hw_aramdma.c",
+     "text": "aramQueue->queue[aramQueue->write].arq.callback);"
+    },
+    {
+     "path": "include/dolphin/arq.h",
+     "text": "void ARQPostRequest(ARQRequest* request, u32 owner, u32 type, u32 priority, u32 source, u32 dest,"
+    },
+    {
+     "path": "include/dolphin/arq.h",
+     "text": "u32 length, ARQCallback callback);"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "July 2004 DWARF for ARQPostRequest records request as ARQRequest * (DIE 0x6da55) and callback as void (*)(unsigned long) (DIE 0x6db58). aramUploadData registers aramQueueCallback. The interrupt path passes the pending ARQRequest address in r3, which the callback reads at the priority offset and compares against queue request addresses.",
+   "class": "sdk-callback-address"
+  },
+  {
+   "path": "src/game/decode.c",
+   "category": "primitive-cast",
+   "text": "u32 *compressedWords = (u32 *)decode->src;",
+   "count": 1,
+   "requires": [
+    {
+     "path": "src/game/decode.c",
+     "text": "u8 *src; // Current byte in the packed source data."
+    },
+    {
+     "path": "src/game/decode.c",
+     "text": "void fn_8000A384(void *src, void *dst, u32 size, s32 decodeType)"
+    },
+    {
+     "path": "src/game/decode.c",
+     "text": "stream.avail_in = compressedWords[1];"
+    },
+    {
+     "path": "src/game/decode.c",
+     "text": "compressedWords += 2;"
+    },
+    {
+     "path": "src/game/decode.c",
+     "text": "stream.next_in = (Bytef *)compressedWords;"
+    }
+   ],
+   "absent": [],
+   "decision": "retained-casts",
+   "basis": "The packed source arrives in DECODE.src as a byte buffer. HuDecodeZlib reads a word at offset 4 for avail_in and passes the bytes starting at offset 8 as next_in. Retail inflate loads next_in and reads the byte at that address.",
+   "class": "mixed-width-storage"
   }
  ]
 }
