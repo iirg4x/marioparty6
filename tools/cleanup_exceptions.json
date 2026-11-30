@@ -27649,7 +27649,7 @@
    "class": "A",
    "path": "src/gssdk_lib/asrpho/rec1600/crsptrch.c",
    "category": "primitive-cast",
-   "text": "const unsigned short *source = (const unsigned short *)pSpeechUnitLex",
+   "text": "const unsigned short *pPhenom = (const unsigned short *)pSpeechUnitLex",
    "count": 1,
    "requires": [
     {
@@ -27664,7 +27664,7 @@
    "class": "A",
    "path": "src/gssdk_lib/asrpho/rec1600/crsptrch.c",
    "category": "primitive-cast",
-   "text": "const unsigned short *end = (const unsigned short *)pSpeechUnitLex",
+   "text": "const unsigned short *pPhenomEnd = (const unsigned short *)pSpeechUnitLex",
    "count": 1,
    "requires": [
     {
