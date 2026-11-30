@@ -1168,14 +1168,19 @@ def _cast_candidates(source: str, masked: str, starts: Sequence[int]) -> List[Ca
         type_text, primitive = type_info
         operand = right + 1
         if operand >= len(tokens) or tokens[operand].value in {
+            "=",
+            "{",
             ")",
             "]",
             ",",
             ";",
             ":",
             "}",
+            "const",
+            "volatile",
         }:
-            # A type in a declaration/prototype has no cast operand.
+            # A function's parameter list can end in an unnamed pointer type.
+            # A body, initializer or declaration suffix is no cast operand.
             continue
         end_token, has_index, offset = _consume_expression(tokens, pairs, operand, left)
         if end_token < operand:
