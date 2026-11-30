@@ -2,8 +2,8 @@
 #undef NDEBUG
 #include "PowerPC_EABI_Support/Msl/MSL_C/MSL_Common/assert.h"
 #include "math.h"
+#include "REL/m699Dll.h"
 #include "REL/m699Dll/effect.h"
-
 #include "REL/m699Dll/m699_natural_views.h"
 #include "humath.h"
 void fn_1_16CC8(void);
@@ -48,7 +48,7 @@ void fn_1_157C4(HU3D_MODEL *modelP, Mtx *mtx);
 
 #include "dolphin/types.h"
 
-extern Mtx *fn_1_14790(s32 index);
+
 
 struct M699RingWork_s;
 extern void fn_1_166F8(struct M699RingWork_s *work, s32 modelId);
@@ -57,7 +57,7 @@ extern void fn_1_16D78(OMOBJ *object);
 
 extern Vec lbl_1_bss_A40[2];
 
-extern void *fn_1_14ACC(Vec *position, Vec *rotation);
+
 
 extern void fn_1_1617C(M699RingContact *vertex);
 
@@ -85,25 +85,25 @@ void fn_1_17B8C(HU3D_MODEL *model, Mtx *matrix);
 
 
 
-typedef struct M699EffectRecord {
-    s16 active;
-    u8 unk_2[6]; /* No code names this field. */
-    f32 unknown_008;
-    f32 unknown_00C;
-    f32 unknown_010;
-    Vec previousPosition;
-    s32 unknown_020;
-    u8 unk_24[0x14]; /* No code names this field. */
-    Vec position;
-    u8 unk_44[4]; /* No code names this field. */
-} M699EffectRecord;
 
-typedef struct M699EffectHookWork {
-    u8 unk_0[0x30]; /* No code names this field. */
-    s16 count;
-    u8 unk_32[0x16]; /* No code names this field. */
-    M699EffectRecord *records;
-} M699EffectHookWork;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -134,7 +134,6 @@ extern OMOBJ *lbl_1_bss_A38[2];
 
 
 
-extern Vec *fn_1_14778(s32 index);
 
 
 
@@ -166,10 +165,11 @@ extern Vec *fn_1_14778(s32 index);
 
 
 
-static inline f32 RingDrop166F8(void)
-{
-    return 0.125f;
-}
+
+
+
+
+
 
 
 
@@ -208,6 +208,7 @@ void fn_1_15130(OMOBJ *obj) {
     fn_1_17B34(obj);
 }
 
+/* Load and initialize the particles in model slot 0. */
 void fn_1_15170(OMOBJ *object)
 {
     HU3D_PARTICLE_DATA *entry;
@@ -216,8 +217,7 @@ void fn_1_15170(OMOBJ *object)
     HU3D_PARTICLE *particle;
     s32 index;
 
-    animation = HuSprAnimRead(fn_80008DD0(fn_1_10B8(0xC), 0x10000000,
-                                                    2));
+    animation = HuSprAnimDataRead(fn_1_10B8(0xC));
     modelId = fn_8003216C(animation, 0x100);
     object->mdlId[0] = modelId;
     particle = lbl_802C01C8[(s16)modelId].hookData;
@@ -273,7 +273,7 @@ void fn_1_1527C(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx matrix)
                        particle->maxCnt * sizeof(HU3D_PARTICLE_DATA));
     PPCSync();
 }
-
+/* Load and initialize the particles in model slot 1. */
 void fn_1_15470(OMOBJ *object)
 {
     HU3D_PARTICLE_DATA *entry;
@@ -282,7 +282,7 @@ void fn_1_15470(OMOBJ *object)
     HU3D_PARTICLE *particle;
     s32 index;
 
-    animation = HuSprAnimRead(fn_80008DD0(fn_1_10B8(0xC), 0x10000000, 2));
+    animation = HuSprAnimDataRead(fn_1_10B8(0xC));
     modelId = fn_8003216C(animation, 0x100);
     object->mdlId[1] = modelId;
     particle = (HU3D_PARTICLE *)lbl_802C01C8[(s16)modelId].hookData;
@@ -605,7 +605,7 @@ void fn_1_16570(M699MotionPointRecord *records, s32 matrixIndex)
         fn_1_15D08(record, &position, 1);
     }
 }
-
+/* Place the ring points and link adjacent points for contact checks. */
 void fn_1_166F8(M699RingWork *work, s32 modelId)
 {
     Mtx *matrix;
@@ -626,7 +626,7 @@ void fn_1_166F8(M699RingWork *work, s32 modelId)
     fn_1_16570(work->particles[0], modelId);
 
     for (ring = 1; ring < 9; ring++) {
-        height = -(70.0f * ring) * RingDrop166F8();
+        height = -(70.0f * ring) / 8.0f;
         for (index = 0; index < 12; index++) {
             point = &work->particles[ring][index];
             angle = ((M_PI * 360.0 / 180.0) * (index - 0.5 * ring)) / 12.0;
@@ -1068,24 +1068,24 @@ void fn_1_17B8C(HU3D_MODEL *owner, Mtx *matrix)
 
 
 
-
+/* Start a particle in the first effect model. */
 void fn_1_17EB0(Vec *position, Vec *previousPosition)
 {
     OMOBJ *object;
     HU3D_MODELID modelId;
-    M699EffectHookWork *work;
-    M699EffectRecord *record;
+    HU3D_PARTICLE *work;
+    HU3D_PARTICLE_DATA *record;
     s32 index;
 
     object = lbl_1_bss_A58;
     modelId = object->mdlId[0];
     work = lbl_802C01C8[modelId].hookData;
-    record = work->records;
-    for (index = 0; index < work->count; index++, record++) {
-        if (record->active < 0) {
-            record->active = 0;
-            record->position = *position;
-            record->previousPosition = *previousPosition;
+    record = work->data;
+    for (index = 0; index < work->maxCnt; index++, record++) {
+        if (record->time < 0) {
+            record->time = 0;
+            record->pos = *position;
+            record->accel = *previousPosition;
             break;
         }
     }
@@ -1096,24 +1096,24 @@ void fn_1_17EB0(Vec *position, Vec *previousPosition)
 
 
 
-
+/* Start a particle in the second effect model. */
 void fn_1_17F74(Vec *position, Vec *previousPosition)
 {
     OMOBJ *object;
     HU3D_MODELID modelId;
-    M699EffectHookWork *work;
-    M699EffectRecord *record;
+    HU3D_PARTICLE *work;
+    HU3D_PARTICLE_DATA *record;
     s32 index;
 
     object = lbl_1_bss_A58;
     modelId = object->mdlId[1];
     work = lbl_802C01C8[modelId].hookData;
-    record = work->records;
-    for (index = 0; index < work->count; index++, record++) {
-        if (record->active < 0) {
-            record->active = 0;
-            record->position = *position;
-            record->previousPosition = *previousPosition;
+    record = work->data;
+    for (index = 0; index < work->maxCnt; index++, record++) {
+        if (record->time < 0) {
+            record->time = 0;
+            record->pos = *position;
+            record->accel = *previousPosition;
             break;
         }
     }
@@ -1124,7 +1124,7 @@ void fn_1_17F74(Vec *position, Vec *previousPosition)
 
 
 
-
+/* Create a ring and scatter particles around the supplied position. */
 void fn_1_18038(Vec *position)
 {
     M699RingDisplay *initialRecords;
@@ -1147,7 +1147,7 @@ void fn_1_18038(Vec *position)
         }
     }
 
-    for (index = 0; index < 0x80; index++) {
+    for (index = 0; index < 128; index++) {
         samplePosition.x = (f32)((f64)position->x +
             (400.0 * (3.0517578125e-05 *
                 (f32)((u16)frand() - 0x8000))));
